@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { L, P } from '../line';
+import { L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -18,6 +18,27 @@ const text: LineText = {
     P('u11-reposez', 'Reposez-vous bien .', 'Descanse bien', 'En el imperativo de los verbos pronominales, el pronombre va detrás con guion. Con tu: repose-toi.'),
     P('u11-prenez', 'Prenez {ce|cette|cet} médicament trois fois par jour .', 'Tome este medicamento tres veces al día', 'Par jour: «al día»; par semaine, «a la semana». Médicament es masculino y empieza por consonante: ce.'),
     P('u11-ordonnance', 'Voici votre ordonnance .', 'Aquí tiene su receta', 'L’ordonnance es la receta. Sin ella, la farmacia no da muchos medicamentos.'),
+    // Vocabulario: palabras sueltas, con su artículo.
+    W('u11-w-bras', 'le bras', 'el brazo', 'La s no suena.'),
+    W('u11-w-jambe', 'la jambe', 'la pierna'),
+    W('u11-w-main', 'la main', 'la mano', 'Femenino, como en español.'),
+    W('u11-w-pied', 'le pied', 'el pie', 'La d no suena.'),
+    W('u11-w-cou', 'le cou', 'el cuello'),
+    W('u11-w-epaule', 'l’épaule', 'el hombro', 'Femenino: «une épaule».'),
+    W('u11-w-genou', 'le genou', 'la rodilla', 'Masculino. En plural, les genoux.'),
+    W('u11-w-gorge', 'la gorge', 'la garganta', '«J’ai mal à la gorge».'),
+    W('u11-w-nez', 'le nez', 'la nariz', 'Masculino, al revés que en español.'),
+    W('u11-w-dent', 'la dent', 'el diente', 'Femenino, al revés que en español.'),
+    W('u11-w-comprime', 'le comprimé', 'la pastilla'),
+    W('u11-w-sirop', 'le sirop', 'el jarabe', '«Du sirop pour la toux»: jarabe para la tos.'),
+    W('u11-w-piqure', 'la piqûre', 'la inyección', 'También la picadura de un insecto.'),
+    W('u11-w-allergie', 'l’allergie', 'la alergia', 'Femenino: «une allergie».'),
+    W('u11-w-grippe', 'la grippe', 'la gripe'),
+    W('u11-w-blesse', 'blessé', 'herido', 'En femenino, blessée.'),
+    W('u11-w-enceinte', 'enceinte', 'embarazada', 'Falso amigo: embarrassée es «avergonzada».'),
+    W('u11-w-urgences', 'les urgences', 'urgencias', 'Femenino plural: «aller aux urgences».'),
+    W('u11-w-pansement', 'le pansement', 'la tirita', 'También el vendaje.'),
+    W('u11-w-eternuer', 'éternuer', 'estornudar', 'Cuando alguien estornuda: «À tes souhaits !».'),
   ],
   respond: {
     'u11-l1': [

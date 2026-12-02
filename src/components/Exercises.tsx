@@ -53,7 +53,8 @@ export function IntroEx({ ex }: ExerciseProps<'intro'>) {
   useAutoSpeak(ex.phrase);
   return (
     <div className="ex ex-intro">
-      <div className="ex-kicker"><span className="kicker-tag">Nouveau</span> Frase nueva</div>
+      {/* Las palabras sueltas (vocabulario y curiosidades) son una sola ficha, sin puntuación. */}
+      <div className="ex-kicker"><span className="kicker-tag">Nouveau</span> {ex.phrase.tokens.length === 1 ? 'Palabra nueva' : 'Frase nueva'}</div>
       <div className="intro-card">
         <SpeakButton line={ex.phrase} big />
         <FrLine line={ex.phrase} size="xl" />

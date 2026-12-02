@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { L, P } from '../line';
+import { L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -18,6 +18,27 @@ const text: LineText = {
     P('u15-espere', 'J’espère que tout ira bien .', 'Espero que todo vaya bien', 'Detrás de espérer que va el indicativo (aquí, el futuro), no el subjuntivo como en español.'),
     P('u15-reve', 'Mon rêve , c’est d’ouvrir un restaurant .', 'Mi sueño es abrir un restaurante', 'Para presentar un plan o un deseo: «mon rêve, c’est de + infinitivo».'),
     P('u15-chance', 'Bonne chance !', '¡Buena suerte!', 'Chance es «suerte», no «oportunidad». En el teatro, en vez de bonne chance se dice «merde !».'),
+    // Vocabulario: palabras sueltas, con su artículo.
+    W('u15-w-avenir', 'l’avenir', 'el futuro', 'Masculino: «à l’avenir», en el futuro.'),
+    W('u15-w-permisdeconduire', 'le permis de conduire', 'el carné de conducir', 'En la calle, «le permis».'),
+    W('u15-w-diplome', 'le diplôme', 'el título', '«J’ai un diplôme d’ingénieur».'),
+    W('u15-w-fac', 'la fac', 'la universidad', 'Abreviatura de «la faculté», que es como se dice en la calle.'),
+    W('u15-w-stage', 'le stage', 'las prácticas', 'Masculino y singular: «je fais un stage».'),
+    W('u15-w-entreprise', 'l’entreprise', 'la empresa', 'Femenino: «une entreprise».'),
+    W('u15-w-salaire', 'le salaire', 'el sueldo'),
+    W('u15-w-patron', 'le patron', 'el jefe', 'En femenino, la patronne.'),
+    W('u15-w-gagner', 'gagner', 'ganar', 'Dinero o un partido: «gagner sa vie», ganarse la vida.'),
+    W('u15-w-economiser', 'économiser', 'ahorrar'),
+    W('u15-w-monde', 'le monde', 'el mundo', '«Il y a du monde»: hay mucha gente.'),
+    W('u15-w-etranger', 'l’étranger', 'el extranjero', 'Masculino: «partir à l’étranger», irse al extranjero.'),
+    W('u15-w-montagne', 'la montagne', 'la montaña'),
+    W('u15-w-mer', 'la mer', 'el mar', 'Femenino, al revés que en español. Suena igual que mère.'),
+    W('u15-w-ile', 'l’île', 'la isla', 'Femenino: «une île».'),
+    W('u15-w-tourdumonde', 'le tour du monde', 'la vuelta al mundo'),
+    W('u15-w-vie', 'la vie', 'la vida'),
+    W('u15-w-reussir', 'réussir', 'tener éxito', '«Réussir un examen»: aprobarlo.'),
+    W('u15-w-rever', 'rêver', 'soñar', '«Rêver de quelque chose»: soñar con algo.'),
+    W('u15-w-devenir', 'devenir', 'llegar a ser', 'Con être en pasado: «il est devenu médecin».'),
   ],
   respond: {
     'u15-l1': [

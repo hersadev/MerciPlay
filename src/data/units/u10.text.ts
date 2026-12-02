@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { L, P } from '../line';
+import { L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -17,6 +17,27 @@ const text: LineText = {
     P('u10-passorti', 'Je ne suis pas {sorti|sortir|sors} .', 'No salí', 'Con être, ne… pas rodea a être: je ne suis pas sorti. Sortir (salir) también va con être.', ['Je ne suis pas sortie .']),
     P('u10-avecqui', 'Tu es partie avec qui ?', '¿Con quién te fuiste?', 'Se lo preguntas a una chica, así que partie. Al hablar, la pregunta va al final: avec qui ?', ['Tu es parti avec qui ?', 'Avec qui tu es partie ?']),
     P('u10-danser', 'Et après , on est allés danser .', 'Y después fuimos a bailar', 'Con on, el participio suele concordar con quienes son de verdad: on est allés (nosotros), on est allées (nosotras).', ['Et après , on est allé danser .', 'Et après , on est allées danser .']),
+    // Vocabulario: palabras sueltas, con su artículo.
+    W('u10-w-monter', 'monter', 'subir', 'Con être: «je suis monté(e)».'),
+    W('u10-w-descendre', 'descendre', 'bajar', 'Con être: «je suis descendu(e)».'),
+    W('u10-w-entrer', 'entrer', 'entrar', 'Con être: «je suis entré(e)».'),
+    W('u10-w-sortir', 'sortir', 'salir', 'Con être: «je suis sorti(e)».'),
+    W('u10-w-arriver', 'arriver', 'llegar', 'Con être: «je suis arrivé(e)».'),
+    W('u10-w-partir', 'partir', 'irse', 'Con être: «je suis parti(e)».'),
+    W('u10-w-naitre', 'naître', 'nacer', 'Con être: «je suis né(e) en 1998».'),
+    W('u10-w-mourir', 'mourir', 'morir', 'Con être: «il est mort».'),
+    W('u10-w-tomber', 'tomber', 'caerse', 'Con être: «je suis tombé(e)».'),
+    W('u10-w-retourner', 'retourner', 'volver (a un lugar)', 'Con être: «je suis retourné(e) à Lyon».'),
+    W('u10-w-fete', 'la fête', 'la fiesta', '«Faire la fête»: irse de fiesta.'),
+    W('u10-w-anniversaire', 'l’anniversaire', 'el cumpleaños', 'Masculino: «Joyeux anniversaire !».'),
+    W('u10-w-concert', 'le concert', 'el concierto'),
+    W('u10-w-mariage', 'le mariage', 'la boda', 'Masculino. También el matrimonio.'),
+    W('u10-w-cadeau', 'le cadeau', 'el regalo', 'En plural, les cadeaux.'),
+    W('u10-w-inviter', 'inviter', 'invitar', '«Je t’invite»: también quiere decir que pagas tú.'),
+    W('u10-w-boitedenuit', 'la boîte de nuit', 'la discoteca', 'En la calle, «la boîte».'),
+    W('u10-w-exposition', 'l’exposition', 'la exposición', 'Femenino: «une exposition», o «une expo».'),
+    W('u10-w-spectacle', 'le spectacle', 'el espectáculo'),
+    W('u10-w-balade', 'la balade', 'el paseo', '«Faire une balade»: dar un paseo.'),
   ],
   respond: {
     'u10-l1': [

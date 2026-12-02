@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { L, P } from '../line';
+import { L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -17,6 +17,27 @@ const text: LineText = {
     P('u4-sympa', 'Ma sœur est très {sympa|sympas|sympathie} .', 'Mi hermana es muy maja', 'Sympa (de sympathique) es igual en masculino y en femenino; en plural, sympas.'),
     P('u4-retraite', 'Mes parents {sont|est|ont} à la retraite .', 'Mis padres están jubilados', 'Être à la retraite, «estar jubilado». Parents son los padres; los parientes, la famille.'),
     P('u4-yeux', 'Elle a les yeux bleus .', 'Tiene los ojos azules', 'Un œil, des yeux: el plural de «ojo» es irregular. Los ojos se «tienen», con avoir.'),
+    // Vocabulario: palabras sueltas, con su artículo.
+    W('u4-w-grandpere', 'le grand-père', 'el abuelo', 'Con los nietos, papi o pépé.'),
+    W('u4-w-grandmere', 'la grand-mère', 'la abuela', 'Con los nietos, mamie o mémé.'),
+    W('u4-w-oncle', 'l’oncle', 'el tío', 'Masculino: «mon oncle».'),
+    W('u4-w-tante', 'la tante', 'la tía'),
+    W('u4-w-cousin', 'le cousin', 'el primo'),
+    W('u4-w-cousine', 'la cousine', 'la prima'),
+    W('u4-w-mari', 'le mari', 'el marido', 'La mujer, ma femme: la misma palabra que «mujer».'),
+    W('u4-w-neveu', 'le neveu', 'el sobrino', 'En plural, les neveux.'),
+    W('u4-w-niece', 'la nièce', 'la sobrina'),
+    W('u4-w-petitsenfants', 'les petits-enfants', 'los nietos', 'Masculino plural. Un nieto, le petit-fils; una nieta, la petite-fille.'),
+    W('u4-w-petit', 'petit', 'pequeño', 'En femenino, petite. Con personas, «bajo»: il est petit.'),
+    W('u4-w-blond', 'blond', 'rubio', 'En femenino, blonde.'),
+    W('u4-w-roux', 'roux', 'pelirrojo', 'En femenino, rousse.'),
+    W('u4-w-mince', 'mince', 'delgado', 'Igual en masculino y femenino.'),
+    W('u4-w-gros', 'gros', 'gordo', 'En femenino, grosse. Dicho de una persona suena feo; mejor «fort» o «rond».'),
+    W('u4-w-jeune', 'jeune', 'joven', 'Igual en masculino y femenino.'),
+    W('u4-w-vieux', 'vieux', 'viejo', 'En femenino, vieille. Delante de vocal, vieil: «un vieil ami».'),
+    W('u4-w-beau', 'beau', 'guapo', 'En femenino, belle. Delante de vocal, bel: «un bel homme».'),
+    W('u4-w-drole', 'drôle', 'gracioso', 'Igual en masculino y femenino. «Un drôle de…» es «un… raro»: un drôle de type.'),
+    W('u4-w-serieux', 'sérieux', 'serio', 'En femenino, sérieuse.'),
   ],
   respond: {
     'u4-l1': [

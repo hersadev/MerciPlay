@@ -13,8 +13,10 @@ export const u9: Unit = {
   lessons: [
     { id: 'u9-l1', title: 'En la estación', kind: 'learn', phrases: ['u9-billet', 'u9-train', 'u9-voie'] },
     { id: 'u9-l2', title: 'En el hotel', kind: 'learn', phrases: ['u9-reservation', 'u9-chambre', 'u9-petitdej', 'u9-wifi'] },
+    { id: 'u9-v1', title: 'Estación y aeropuerto', kind: 'vocab', phrases: ['u9-w-quai', 'u9-w-avion', 'u9-w-aeroport', 'u9-w-vol', 'u9-w-guichet', 'u9-w-depart', 'u9-w-arrivee', 'u9-w-passeport', 'u9-w-bagages', 'u9-w-correspondance'] },
     { id: 'u9-l3', title: 'Lo que he hecho', kind: 'learn', phrases: ['u9-visite', 'u9-pris', 'u9-tuasfait', 'u9-pasdormi'] },
     { id: 'u9-l4', title: 'Problemas', kind: 'learn', phrases: ['u9-retard', 'u9-rate', 'u9-valise', 'u9-attendu'] },
+    { id: 'u9-v2', title: 'En el hotel', kind: 'vocab', phrases: ['u9-w-cle', 'u9-w-ascenseur', 'u9-w-etage', 'u9-w-reception', 'u9-w-lit', 'u9-w-serviette', 'u9-w-oreiller', 'u9-w-climatisation', 'u9-w-chauffage', 'u9-w-complet'] },
     {
       id: 'u9-c',
       title: 'Un hotel en Estrasburgo',

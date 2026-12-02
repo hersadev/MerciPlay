@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { L, P } from '../line';
+import { L, P, W } from '../line';
 
 /** Texto de la línea u1: sus frases, las respuestas de cada lección y el diálogo de la conversación. */
 const text: LineText = {
@@ -19,6 +19,27 @@ const text: LineText = {
     P('u1-bonnejournee', 'Bonne {journée|jour|journal} !', '¡Que tenga un buen día!', 'Journée es el día entero, el tiempo que pasa. Se dice al despedirse por la mañana o a mediodía.'),
     P('u1-abientot', 'À bientôt !', '¡Hasta pronto!'),
     P('u1-ademain', 'À demain !', '¡Hasta mañana!'),
+    // Vocabulario: palabras sueltas, con su artículo.
+    W('u1-w-matin', 'le matin', 'la mañana'),
+    W('u1-w-apresmidi', 'l’après-midi', 'la tarde', 'Masculino o femenino: valen los dos, aunque lo más común es masculino («un après-midi»).'),
+    W('u1-w-soir', 'le soir', 'la tarde-noche', 'Desde las seis o las siete hasta la hora de dormir: por eso se dice «bonsoir».'),
+    W('u1-w-nuit', 'la nuit', 'la noche', 'La de dormir: «bonne nuit» es «buenas noches» al irse a la cama.'),
+    W('u1-w-monsieur', 'monsieur', 'señor (al dirigirse a alguien)', '«Bonjour, monsieur !»: en Francia se añade mucho al saludar. Por escrito, M.'),
+    W('u1-w-madame', 'madame', 'señora (al dirigirse a alguien)', '«Bonsoir, madame !». Por escrito, Mme.'),
+    W('u1-w-homme', 'un homme', 'un hombre', 'La h no suena: [œ̃ nɔm], con la n del un unida.'),
+    W('u1-w-femme', 'une femme', 'una mujer', 'También es «esposa»: ma femme, mi mujer. Se pronuncia [fam], como si fuera «famme».'),
+    W('u1-w-ami', 'un ami', 'un amigo', 'Con liaison: [œ̃ na-mi].'),
+    W('u1-w-amie', 'une amie', 'una amiga', 'Suena igual que ami: la e final no se pronuncia.'),
+    W('u1-w-oui', 'oui', 'sí'),
+    W('u1-w-non', 'non', 'no', 'La n final no suena: es una o nasal.'),
+    W('u1-w-daccord', 'd’accord', 'de acuerdo', 'Para aceptar algo. Coloquial: «OK» o «ça marche».'),
+    W('u1-w-biensur', 'bien sûr', 'claro (por supuesto)'),
+    W('u1-w-desole', 'désolé', 'lo siento', 'En femenino, désolée (suena igual).'),
+    W('u1-w-peutetre', 'peut-être', 'quizá', 'Con guion: «a lo mejor». Sin guion, «peut être» es «puede ser» (del verbo pouvoir).'),
+    W('u1-w-silteplait', 's’il te plaît', 'por favor (con tú)', 'Con vous, s’il vous plaît. En los mensajes se abrevia STP y SVP.'),
+    W('u1-w-bienvenue', 'bienvenue', 'bienvenido', 'Como saludo no cambia: «Bienvenue à Paris !».'),
+    W('u1-w-felicitations', 'félicitations', 'enhorabuena'),
+    W('u1-w-aplus', 'à plus', 'hasta luego (informal)', 'Muy coloquial; por escrito, «A+». La s se pronuncia: [a plys].'),
   ],
   respond: {
     'u1-l1': [

@@ -69,8 +69,12 @@ export interface Conversation {
 export interface Lesson {
   id: string;
   title: string;
-  kind: 'learn' | 'conversation';
-  /** Frases que se presentan en esta lección (ids). */
+  /**
+   * learn: frases con situaciones de diálogo. vocab: palabras sueltas del tema de la línea
+   * (frases de una sola ficha, con su artículo). conversation: el diálogo final.
+   */
+  kind: 'learn' | 'vocab' | 'conversation';
+  /** Frases (o palabras, en una lección de vocabulario) que se presentan en esta lección (ids). */
   phrases?: string[];
   respond?: Respond[];
   conversation?: Conversation;

@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { L, P } from '../line';
+import { L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -18,6 +18,27 @@ const text: LineText = {
     P('u7-cher', 'C’est trop cher !', '¡Es demasiado caro!', 'Cher es «caro» y también «querido»: así empiezan las cartas, «Cher Paul».'),
     P('u7-solde', 'C’est en solde ?', '¿Está rebajado?', 'Les soldes son las rebajas. En Francia tienen fechas fijas: en enero y en verano.'),
     P('u7-sac', 'Je n’ai pas besoin {de|du|des} sac .', 'No necesito bolsa', 'Avoir besoin de es «necesitar». Tras la negación, de: «je n’ai pas besoin de sac».'),
+    // Vocabulario: palabras sueltas, con su artículo.
+    W('u7-w-chemise', 'la chemise', 'la camisa', 'Falso amigo: la camiseta es le tee-shirt.'),
+    W('u7-w-pantalon', 'le pantalon', 'el pantalón', 'En singular, como en español.'),
+    W('u7-w-jupe', 'la jupe', 'la falda'),
+    W('u7-w-veste', 'la veste', 'la chaqueta', 'La de traje o de entretiempo. Un chaleco es un gilet.'),
+    W('u7-w-manteau', 'le manteau', 'el abrigo'),
+    W('u7-w-chaussures', 'les chaussures', 'los zapatos', 'Femenino plural: «des chaussures».'),
+    W('u7-w-chaussettes', 'les chaussettes', 'los calcetines', 'Femenino plural.'),
+    W('u7-w-jean', 'le jean', 'los vaqueros', 'En singular: «un jean».'),
+    W('u7-w-teeshirt', 'le tee-shirt', 'la camiseta', 'También se escribe t-shirt.'),
+    W('u7-w-echarpe', 'l’écharpe', 'la bufanda', 'Femenino: «une écharpe».'),
+    W('u7-w-rouge', 'rouge', 'rojo', 'Igual en masculino y femenino.'),
+    W('u7-w-vert', 'vert', 'verde', 'En femenino, verte.'),
+    W('u7-w-jaune', 'jaune', 'amarillo', 'Igual en masculino y femenino.'),
+    W('u7-w-blanc', 'blanc', 'blanco', 'En femenino, blanche.'),
+    W('u7-w-gris', 'gris', 'gris', 'En femenino, grise.'),
+    W('u7-w-marron', 'marron', 'marrón', 'No cambia nunca: «des chaussures marron».'),
+    W('u7-w-rose', 'rose', 'rosa (el color)', 'Concuerda en plural: «des robes roses».'),
+    W('u7-w-violet', 'violet', 'morado', 'En femenino, violette.'),
+    W('u7-w-clair', 'clair', 'claro (de color)', '«Bleu clair»: el color compuesto no cambia, «une robe bleu clair».'),
+    W('u7-w-fonce', 'foncé', 'oscuro (de color)', '«Vert foncé»: tampoco cambia, «des pulls vert foncé».'),
   ],
   respond: {
     'u7-l1': [

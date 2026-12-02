@@ -13,8 +13,10 @@ export const u5: Unit = {
   lessons: [
     { id: 'u5-l1', title: '¿Qué hora es?', kind: 'learn', phrases: ['u5-quelleheure', 'u5-huitheures', 'u5-midi'] },
     { id: 'u5-l2', title: 'Por la mañana', kind: 'learn', phrases: ['u5-jemeleve', 'u5-douche', 'u5-petitdej'] },
+    { id: 'u5-v1', title: 'Los días de la semana', kind: 'vocab', phrases: ['u5-w-lundi', 'u5-w-mardi', 'u5-w-mercredi', 'u5-w-jeudi', 'u5-w-vendredi', 'u5-w-samedi', 'u5-w-dimanche', 'u5-w-semaine', 'u5-w-aujourdhui', 'u5-w-touslesjours'] },
     { id: 'u5-l3', title: 'Durante el día', kind: 'learn', phrases: ['u5-commence', 'u5-dejeune', 'u5-finis', 'u5-lundi'] },
     { id: 'u5-l4', title: 'Por la noche', kind: 'learn', phrases: ['u5-dabord', 'u5-mecouche', 'u5-tutecouches', 'u5-fatigue'] },
+    { id: 'u5-v2', title: 'La rutina', kind: 'vocab', phrases: ['u5-w-sereveiller', 'u5-w-reveil', 'u5-w-shabiller', 'u5-w-sebrosserlesdents', 'u5-w-secoiffer', 'u5-w-cuisiner', 'u5-w-fairelavaisselle', 'u5-w-fairelemenage', 'u5-w-rentrer', 'u5-w-sendormir'] },
     {
       id: 'u5-c',
       title: 'Un piso compartido en Lyon',

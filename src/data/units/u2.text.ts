@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { L, P } from '../line';
+import { L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -17,6 +17,27 @@ const text: LineText = {
     P('u2-jesuisetudiant', 'Je {suis|es|est} étudiant .', 'Soy estudiante', 'Sin artículo: «Je suis étudiant», no «un étudiant». En femenino, étudiante.', ['Je suis étudiante .']),
     P('u2-jetravaille', 'Je travaille {dans|à|en} un hôtel .', 'Trabajo en un hotel', 'Con un lugar cerrado (un hotel, una tienda), dans: «dentro de».'),
     P('u2-ettoi', 'Et toi ?', '¿Y tú?', 'Toi es la forma de tú que va sola, después de y o en respuestas cortas: «Moi aussi», «Et toi ?».'),
+    // Vocabulario: palabras sueltas, con su artículo.
+    W('u2-w-france', 'la France', 'Francia', 'Femenino: «en France». Los países en -e suelen ser femeninos.'),
+    W('u2-w-espagne', 'l’Espagne', 'España', 'Femenino: «en Espagne», «je viens d’Espagne».'),
+    W('u2-w-allemagne', 'l’Allemagne', 'Alemania', 'Femenino: «en Allemagne».'),
+    W('u2-w-italie', 'l’Italie', 'Italia', 'Femenino: «en Italie».'),
+    W('u2-w-angleterre', 'l’Angleterre', 'Inglaterra', 'Femenino: «en Angleterre».'),
+    W('u2-w-belgique', 'la Belgique', 'Bélgica', 'En Bélgica también se habla francés, sobre todo en el sur y en Bruselas.'),
+    W('u2-w-suisse', 'la Suisse', 'Suiza', 'El francés es una de sus cuatro lenguas nacionales.'),
+    W('u2-w-portugal', 'le Portugal', 'Portugal', 'Masculino, así que «au Portugal» (no «en»).'),
+    W('u2-w-mexique', 'le Mexique', 'México', 'Masculino, aunque acabe en -e: «au Mexique».'),
+    W('u2-w-etatsunis', 'les États-Unis', 'Estados Unidos', 'Masculino plural: «aux États-Unis».'),
+    W('u2-w-serveur', 'un serveur', 'un camarero', 'En femenino, une serveuse. La profesión va sin artículo: «je suis serveur».'),
+    W('u2-w-infirmier', 'un infirmier', 'un enfermero', 'En femenino, une infirmière.'),
+    W('u2-w-avocat', 'un avocat', 'un abogado', 'En femenino, une avocate. Ojo: un avocat es también un aguacate.'),
+    W('u2-w-ingenieur', 'un ingénieur', 'un ingeniero', 'En femenino, une ingénieure (suena igual).'),
+    W('u2-w-cuisinier', 'un cuisinier', 'un cocinero', 'En femenino, une cuisinière.'),
+    W('u2-w-vendeur', 'un vendeur', 'un dependiente', 'En femenino, une vendeuse.'),
+    W('u2-w-professeur', 'un professeur', 'un profesor', 'En femenino, une professeure. En la calle, «le prof».'),
+    W('u2-w-coiffeur', 'un coiffeur', 'un peluquero', 'En femenino, une coiffeuse.'),
+    W('u2-w-policier', 'un policier', 'un policía (la persona)', 'También se dice un agent de police.'),
+    W('u2-w-facteur', 'un facteur', 'un cartero', 'En femenino, une factrice.'),
   ],
   respond: {
     'u2-l1': [

@@ -46,6 +46,18 @@ export const P = (id: string, src: string, es: string, note?: string, accept?: s
   ...(accept?.length ? { accept } : {}),
 });
 
+/**
+ * Palabra suelta de una lección de vocabulario: una sola ficha, con su artículo para que se
+ * aprenda el género («la tête», «l’hôtel»). La nota dice el género cuando el artículo no lo
+ * muestra (l’, les) o cuando no coincide con el del español.
+ */
+export const W = (id: string, fr: string, es: string, note?: string): Phrase => ({
+  id,
+  tokens: [{ fr }],
+  es,
+  ...(note ? { note } : {}),
+});
+
 /** ¿Va pegado a la palabra anterior? La puntuación y lo que empieza por guion (-t-il). */
 const attaches = (t: Token) => !!t.punct;
 

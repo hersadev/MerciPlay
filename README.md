@@ -8,8 +8,13 @@ La ruta es un plano de metro de París: cada nivel del MCER es una **zona** (A1,
 unidad una **línea** numerada con el color de una línea real (1, 2, 3…) y cada lección una
 **estación** (1·01, 1·02…). Al terminar, un billete *Validé* (o *Sans faute* si no hubo fallos).
 
-**Ahora mismo:** zonas A1 y A2 completas · 16 líneas · 80 estaciones · 235 frases · 2 historias ·
-6 curiosidades · 31 fiestas y temas del calendario francés · 40 expresiones del día.
+**Ahora mismo:** temario de A1 y A2 recorrido · 16 líneas · 112 estaciones · 235 frases ·
+320 palabras de vocabulario · 2 historias · 6 curiosidades · 31 fiestas y temas del calendario
+francés · 40 expresiones del día.
+
+Recorrer una zona es ver todo su temario, no tener ya ese nivel: un A2 de verdad pide entre 1.500 y
+2.000 palabras, y la ruta enseña unas 550 entre frases y palabras sueltas. El vocabulario de cada
+línea irá creciendo.
 
 ```bash
 npm install
@@ -30,37 +35,39 @@ Cada `push` a `main` comprueba tipos, ejecuta `verify`, compila y publica en Git
 
 ## La ruta
 
-| Línea | | Situación | Gramática de la guía |
-|---|---|---|---|
-| 1 | *Bonjour !* | Saludar, preguntar qué tal, gracias y perdón, despedirse | tu / vous, *bonjour* / *bonsoir*, letras mudas, puntuación |
-| 2 | *Je m’appelle…* | Nombre, origen, idiomas, a qué te dedicas | *être*, verbos en -er, elisión, masculino y femenino, preguntas |
-| 3 | *Au café* | Pedir, preguntar el precio, pagar | artículos, partitivo, *ne… pas*, pedir con educación, *avoir faim* |
-| 4 | *Ma famille* | Familia, edades, descripciones | *avoir*, posesivos, números, concordancia del adjetivo |
-| 5 | *Ma journée* | La hora, la rutina de la mañana a la noche | la hora con *il est*, verbos pronominales, *à* + hora, *le lundi*, *d’abord / ensuite* |
-| 6 | *En ville* | Preguntar dónde está algo, indicaciones, el metro | *aller*, *au / à la / aux*, *il y a*, imperativo, *il faut* |
-| 7 | *Faire les courses* | El mercado, ropa y colores, tallas y precios | *ce / cet / cette / ces*, cantidades con *de*, concordancia de los colores, *trop / très / assez* |
-| 8 | *Le week-end* | Gustos, deportes y aficiones, el tiempo, planes | *aimer* + infinitivo, *jouer à / de*, *faire de*, *il fait*, futuro próximo |
-| 9 | *En voyage* | Billetes de tren, el hotel, problemas en el viaje | *passé composé* con *avoir*, participios, negación en pasado |
-| 10 | *Le week-end dernier* | Contar adónde fuiste y qué hiciste | *passé composé* con *être*, concordancia, pronominales en pasado, *hier / dernier / il y a* |
-| 11 | *Chez le médecin* | Pedir cita, qué te duele, síntomas, consejos | *avoir mal à*, *depuis* + presente, *il faut*, imperativo de los pronominales |
-| 12 | *Chercher un appart* | Describir un piso, el alquiler, comparar | *plus / moins / aussi… que*, *meilleur / mieux*, *depuis / il y a / pendant* |
-| 13 | *Quand j’étais petit* | La infancia, costumbres, antes y ahora | *imparfait*, *il y avait*, *c’était*, *ne… plus* |
-| 14 | *Au restaurant* | Reservar, pedir, un error en la cuenta | *le / la / les*, *lui / leur*, *en* |
-| 3bis | *Les projets* | Planes, condiciones, sueños | futuro simple y sus irregulares, *si* + presente, *dans* + tiempo |
-| 7bis | *Raconter une histoire* | Contar una anécdota y reaccionar | *imparfait* frente a *passé composé*, *y*, *ne… jamais* |
+| Línea | | Situación | Gramática de la guía | Vocabulario |
+|---|---|---|---|---|
+| 1 | *Bonjour !* | Saludar, preguntar qué tal, gracias y perdón, despedirse | tu / vous, *bonjour* / *bonsoir*, letras mudas, puntuación | personas y momentos del día · palabras de cortesía |
+| 2 | *Je m’appelle…* | Nombre, origen, idiomas, a qué te dedicas | *être*, verbos en -er, elisión, masculino y femenino, preguntas | países · profesiones |
+| 3 | *Au café* | Pedir, preguntar el precio, pagar | artículos, partitivo, *ne… pas*, pedir con educación, *avoir faim* | bebidas y mesa · desayuno y merienda |
+| 4 | *Ma famille* | Familia, edades, descripciones | *avoir*, posesivos, números, concordancia del adjetivo | la familia · cómo es |
+| 5 | *Ma journée* | La hora, la rutina de la mañana a la noche | la hora con *il est*, verbos pronominales, *à* + hora, *le lundi*, *d’abord / ensuite* | los días de la semana · la rutina |
+| 6 | *En ville* | Preguntar dónde está algo, indicaciones, el metro | *aller*, *au / à la / aux*, *il y a*, imperativo, *il faut* | lugares de la ciudad · moverse por la ciudad |
+| 7 | *Faire les courses* | El mercado, ropa y colores, tallas y precios | *ce / cet / cette / ces*, cantidades con *de*, concordancia de los colores, *trop / très / assez* | la ropa · los colores |
+| 8 | *Le week-end* | Gustos, deportes y aficiones, el tiempo, planes | *aimer* + infinitivo, *jouer à / de*, *faire de*, *il fait*, futuro próximo | tiempo libre · el tiempo y las estaciones |
+| 9 | *En voyage* | Billetes de tren, el hotel, problemas en el viaje | *passé composé* con *avoir*, participios, negación en pasado | estación y aeropuerto · en el hotel |
+| 10 | *Le week-end dernier* | Contar adónde fuiste y qué hiciste | *passé composé* con *être*, concordancia, pronominales en pasado, *hier / dernier / il y a* | los verbos con être · salir y celebrar |
+| 11 | *Chez le médecin* | Pedir cita, qué te duele, síntomas, consejos | *avoir mal à*, *depuis* + presente, *il faut*, imperativo de los pronominales | el cuerpo · la salud |
+| 12 | *Chercher un appart* | Describir un piso, el alquiler, comparar | *plus / moins / aussi… que*, *meilleur / mieux*, *depuis / il y a / pendant* | la casa · muebles y alquiler |
+| 13 | *Quand j’étais petit* | La infancia, costumbres, antes y ahora | *imparfait*, *il y avait*, *c’était*, *ne… plus* | el colegio · juegos y recuerdos |
+| 14 | *Au restaurant* | Reservar, pedir, un error en la cuenta | *le / la / les*, *lui / leur*, *en* | en la mesa · la comida |
+| 3bis | *Les projets* | Planes, condiciones, sueños | futuro simple y sus irregulares, *si* + presente, *dans* + tiempo | estudios y trabajo · viajes y sueños |
+| 7bis | *Raconter une histoire* | Contar una anécdota y reaccionar | *imparfait* frente a *passé composé*, *y*, *ne… jamais* | sucesos · palabras para contar |
 
-Cada línea tiene 4 lecciones y una **conversación** final, y una **guía** con lo que trabaja
-(«Lo que trabaja esta línea») y la gramática con ejemplos que se pueden escuchar.
+Cada línea tiene 7 estaciones: 4 lecciones de frases, 2 de **vocabulario** (10 palabras sueltas
+del tema cada una, con su artículo para fijar el género) y una **conversación** final. Tiene
+además una **guía** con lo que trabaja («Lo que trabaja esta línea») y la gramática con ejemplos
+que se pueden escuchar.
 
 Quien ya sabe algo puede **saltar una línea con un examen**: 12 preguntas, con 2 fallos como mucho.
-Sus frases entran en el repaso repartidas en los días siguientes.
+Sus frases y palabras entran en el repaso repartidas en los días siguientes.
 
 ### Hoja de ruta
 
 Las líneas siguen el plano de París. El A1 y el A2 recorren las 16 líneas del metro (de la 1 a la
 14, más la 3bis y la 7bis). El B1 pasa al RER (A–E) y lo que queda del B1 y el B2 va en tranvía
 (T1, T2…): cada línea lleva su nombre en `line` (ver `src/types.ts`). Cada tema es una línea con 4
-estaciones y una conversación.
+estaciones de frases, 2 de vocabulario y una conversación.
 
 **B1**
 
@@ -100,6 +107,19 @@ P('u3-jevoudrais', 'Je {voudrais|voudrait|voudrons} un café , s’il_vous_plaî
   para que nunca haya dos respuestas válidas.
 - El último argumento (`accept`) son otras formas que valen al escribir.
 - En las historias, `palabra=significado` da el significado al tocar la palabra.
+
+Las palabras de las estaciones de vocabulario van al final de `phrases`, cada una en una sola
+ficha y con su artículo; el esqueleto (`uN.ts`) las lista en una lección `kind: 'vocab'`:
+
+```ts
+W('u11-w-epaule', 'l’épaule', 'el hombro', 'Femenino: «une épaule».')
+```
+
+- El id es `uN-w-` y la palabra sin artículo ni tildes.
+- Con *l’* o *les* el artículo no dice el género: la nota tiene que decirlo (verify lo exige).
+  También conviene avisar cuando el género no coincide con el del español (*le lait*, *la dent*).
+- Los adjetivos van en masculino, con el femenino en la nota.
+- Una palabra solo compite con palabras en las opciones: nunca sale entre frases.
 - La tipografía francesa (espacio fino antes de `? ! : ;`) la pone la app; no se escribe a mano.
 
 Al escribir se aceptan las mayúsculas, los apóstrofos rectos o tipográficos y la puntuación de
@@ -117,6 +137,8 @@ las tildes.
 - Ids y traducciones únicas, huecos bien formados y frases que solo usan lo ya enseñado.
 - Genera cada lección, repaso, desafío y examen con 40 semillas y comprueba que cada ejercicio
   tiene una única solución (ningún hueco ni ficha forma otra frase del curso).
+- Cada línea tiene 4 lecciones de frases y 2 de vocabulario (de 8 a 10 palabras, una sola ficha
+  cada una, con el género en la nota si el artículo no lo dice).
 - Toda palabra de las lecciones tiene significado en [src/data/glossary.ts](src/data/glossary.ts) y
   toda palabra de las historias se puede tocar.
 - Lo del día: algo cada día del año y ninguna expresión repetida en un mes.

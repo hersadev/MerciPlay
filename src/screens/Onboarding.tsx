@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Stamp, LoadError } from '../components/ui';
 import { Deferred, NeedsContent } from '../components/Deferred';
 import { VoiceCheck } from '../components/VoiceCheck';
-import { LESSON_UNIT, LESSONS } from '../data';
+import { LESSON_UNIT, LESSONS, sessionKind } from '../data';
 import { cleanName, NAME_MAX } from '../engine/cheer';
 import { buildLesson } from '../engine/lessonBuilder';
 import { GOALS } from '../engine/progress';
@@ -221,7 +221,7 @@ function TrialLesson({ onDone, onQuit }: { onDone: () => void; onQuit: () => voi
   return (
     <Session
       exercises={exercises}
-      kind={FIRST.kind}
+      kind={sessionKind(FIRST)}
       lessonId={FIRST.id}
       color={LESSON_UNIT[FIRST.id].color}
       title={FIRST.title}

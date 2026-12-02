@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { LESSON_UNIT, lessonById, lessonIndex, LESSONS } from '../data';
+import { LESSON_UNIT, lessonById, lessonIndex, LESSONS, sessionKind } from '../data';
 import { buildLesson, buildPractice } from '../engine/lessonBuilder';
 import { exerciseOptions } from '../services/exerciseOptions';
 import { goBack, Redirect } from '../state/router';
@@ -29,7 +29,7 @@ export function LessonRoute({ id }: { id: string }) {
     <Session
       key={`${id}-${attempt}`}
       exercises={exercises}
-      kind={lesson.kind}
+      kind={sessionKind(lesson)}
       lessonId={id}
       color={LESSON_UNIT[id].color}
       title={lesson.title}

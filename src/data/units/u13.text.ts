@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { L, P } from '../line';
+import { L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -18,6 +18,27 @@ const text: LineText = {
     P('u13-timide', 'J’étais très timide .', 'Era muy tímido', 'Timide es igual en masculino y en femenino.'),
     P('u13-cheveux', 'J’avais les cheveux {longs|long|longues} .', 'Tenía el pelo largo', 'Les cheveux (el pelo) va en plural, así que el adjetivo también: longs.'),
     P('u13-quelage', 'Tu avais quel âge ?', '¿Cuántos años tenías?', 'La edad en el pasado también va en imparfait: j’avais dix ans.'),
+    // Vocabulario: palabras sueltas, con su artículo.
+    W('u13-w-maitresse', 'la maîtresse', 'la maestra', 'La de primaria. El maestro es le maître.'),
+    W('u13-w-cahier', 'le cahier', 'el cuaderno'),
+    W('u13-w-stylo', 'le stylo', 'el bolígrafo'),
+    W('u13-w-crayon', 'le crayon', 'el lápiz'),
+    W('u13-w-recreation', 'la récréation', 'el recreo', 'En la calle, «la récré».'),
+    W('u13-w-cour', 'la cour', 'el patio', '«Dans la cour de l’école».'),
+    W('u13-w-cartable', 'le cartable', 'la cartera del colegio', 'La de cuero que se lleva a la espalda o en la mano.'),
+    W('u13-w-devoirs', 'les devoirs', 'los deberes', 'Masculino plural: «faire ses devoirs».'),
+    W('u13-w-note', 'la note', 'la nota', 'En Francia, sobre 20.'),
+    W('u13-w-copain', 'le copain', 'el colega', 'Coloquial. En femenino, la copine. «Mon copain» también es «mi novio».'),
+    W('u13-w-jouet', 'le jouet', 'el juguete'),
+    W('u13-w-poupee', 'la poupée', 'la muñeca', 'La de juguete. La del brazo es le poignet.'),
+    W('u13-w-ballon', 'le ballon', 'el balón'),
+    W('u13-w-jeu', 'le jeu', 'el juego', 'En plural, les jeux.'),
+    W('u13-w-souvenir', 'le souvenir', 'el recuerdo', 'También el recuerdo que se compra en un viaje.'),
+    W('u13-w-grimper', 'grimper', 'trepar', '«Grimper aux arbres»: trepar a los árboles.'),
+    W('u13-w-secacher', 'se cacher', 'esconderse', '«Jouer à cache-cache»: jugar al escondite.'),
+    W('u13-w-campagne', 'la campagne', 'el campo', 'El de fuera de la ciudad. Un campo de fútbol es un terrain.'),
+    W('u13-w-village', 'le village', 'el pueblo'),
+    W('u13-w-grenier', 'le grenier', 'el desván'),
   ],
   respond: {
     'u13-l1': [

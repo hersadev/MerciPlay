@@ -121,6 +121,13 @@ export function phrasesBefore(lessonId: string): string[] {
   return out;
 }
 
+/** Palabras sueltas de las lecciones de vocabulario (frases de una sola ficha). */
+export const WORD_IDS = new Set(LESSONS.filter((l) => l.kind === 'vocab').flatMap((l) => l.phrases ?? []));
+export const isWord = (id: string) => WORD_IDS.has(id);
+
+/** Tipo de sesión de una lección: una de vocabulario cuenta como una de aprender (puntos, sellos y ánimos). */
+export const sessionKind = (l: Lesson) => (l.kind === 'vocab' ? 'learn' : l.kind);
+
 /** Ids de frases presentadas en las lecciones completadas. */
 export function learnedPhrases(completed: Record<string, unknown>): string[] {
   return LESSONS.filter((l) => completed[l.id]).flatMap((l) => l.phrases ?? []);

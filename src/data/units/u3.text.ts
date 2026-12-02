@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { L, P } from '../line';
+import { L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -17,6 +17,27 @@ const text: LineText = {
     P('u3-jaifaim', 'J’ai faim .', 'Tengo hambre', 'Como en español, con avoir (tener): «j’ai faim», «j’ai soif», «j’ai froid».'),
     P('u3-jaisoif', 'J’ai soif .', 'Tengo sed'),
     P('u3-delicieux', 'C’est délicieux !', '¡Está buenísimo!', 'C’est (es / está) sirve para casi todo: «c’est bon», «c’est cher», «c’est loin».'),
+    // Vocabulario: palabras sueltas, con su artículo.
+    W('u3-w-eau', 'l’eau', 'el agua', 'Femenino: «de l’eau», «une bouteille d’eau». El grifo: «une carafe d’eau», gratis en los restaurantes.'),
+    W('u3-w-biere', 'la bière', 'la cerveza', 'Una caña es «un demi».'),
+    W('u3-w-vin', 'le vin', 'el vino', '«Du vin rouge, du vin blanc».'),
+    W('u3-w-lait', 'le lait', 'la leche', 'Masculino, al revés que en español.'),
+    W('u3-w-sucre', 'le sucre', 'el azúcar', 'Siempre masculino.'),
+    W('u3-w-chocolatchaud', 'le chocolat chaud', 'el chocolate caliente'),
+    W('u3-w-tasse', 'la tasse', 'la taza'),
+    W('u3-w-verre', 'le verre', 'el vaso', 'También la copa: «un verre de vin». «Prendre un verre» es tomar algo.'),
+    W('u3-w-glacon', 'le glaçon', 'el cubito de hielo'),
+    W('u3-w-carte', 'la carte', 'la carta (del restaurante)', 'También es la tarjeta: «payer par carte».'),
+    W('u3-w-beurre', 'le beurre', 'la mantequilla', 'Masculino, al revés que en español.'),
+    W('u3-w-confiture', 'la confiture', 'la mermelada'),
+    W('u3-w-oeuf', 'l’œuf', 'el huevo', 'Masculino: «un œuf». En plural, des œufs, y la f no suena.'),
+    W('u3-w-jambon', 'le jambon', 'el jamón', 'Sin más, es jamón cocido; el serrano es «jambon cru».'),
+    W('u3-w-sandwich', 'le sandwich', 'el bocadillo', 'En Francia, con pan de baguette.'),
+    W('u3-w-tartine', 'la tartine', 'la tostada', 'Pan con mantequilla o mermelada, a menudo sin tostar.'),
+    W('u3-w-cereales', 'les céréales', 'los cereales', 'Femenino plural: «des céréales».'),
+    W('u3-w-yaourt', 'le yaourt', 'el yogur', 'Masculino: «un yaourt nature».'),
+    W('u3-w-fruit', 'le fruit', 'la fruta', 'Masculino y contable: «un fruit», una pieza de fruta; «des fruits», fruta.'),
+    W('u3-w-croquemonsieur', 'le croque-monsieur', 'el sándwich caliente de jamón y queso', 'Con un huevo frito encima, croque-madame.'),
   ],
   respond: {
     'u3-l1': [

@@ -276,11 +276,14 @@ function MilestoneView({ milestone: m, name }: { milestone: Milestone; name: str
     return (
       <div className="milestone">
         <Stamp text={level.id} size={110} tone="blue" animate />
-        <h1>{personalize(`¡Zona ${level.id} completada{n}!`, name)}</h1>
+        <h1>{personalize(`¡Zona ${level.id} recorrida{n}!`, name)}</h1>
         <p className="muted">
-          Has terminado todas las líneas del nivel {level.id} ({level.name.toLowerCase()}): {level.detail.charAt(0).toLowerCase() + level.detail.slice(1)}
+          Has recorrido el temario del {level.id} ({level.name.toLowerCase()}): {level.detail.charAt(0).toLowerCase() + level.detail.slice(1)}
         </p>
-        {next && <p className="note-line">Siguiente zona: {next.id} · {next.name}.</p>}
+        <p className="note-line">
+          Para que se quede, sigue con el repaso y escucha y lee francés de verdad: el nivel llega con el uso.
+          {next && <> Siguiente zona: {next.id} · {next.name}.</>}
+        </p>
       </div>
     );
   }

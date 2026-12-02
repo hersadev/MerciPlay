@@ -14,8 +14,10 @@ export const u15: Unit = {
   lessons: [
     { id: 'u15-l1', title: 'El futuro simple', kind: 'learn', phrases: ['u15-travaillerai', 'u15-apprendrai', 'u15-partirons', 'u15-tuferas'] },
     { id: 'u15-l2', title: 'Futuros irregulares', kind: 'learn', phrases: ['u15-serai', 'u15-aurai', 'u15-irai', 'u15-verra'] },
+    { id: 'u15-v1', title: 'Estudios y trabajo', kind: 'vocab', phrases: ['u15-w-avenir', 'u15-w-permisdeconduire', 'u15-w-diplome', 'u15-w-fac', 'u15-w-stage', 'u15-w-entreprise', 'u15-w-salaire', 'u15-w-patron', 'u15-w-gagner', 'u15-w-economiser'] },
     { id: 'u15-l3', title: 'Si…', kind: 'learn', phrases: ['u15-sibeau', 'u15-sitemps', 'u15-situ'] },
     { id: 'u15-l4', title: 'Sueños y deseos', kind: 'learn', phrases: ['u15-dans', 'u15-espere', 'u15-reve', 'u15-chance'] },
+    { id: 'u15-v2', title: 'Viajes y sueños', kind: 'vocab', phrases: ['u15-w-monde', 'u15-w-etranger', 'u15-w-montagne', 'u15-w-mer', 'u15-w-ile', 'u15-w-tourdumonde', 'u15-w-vie', 'u15-w-reussir', 'u15-w-rever', 'u15-w-devenir'] },
     {
       id: 'u15-c',
       title: 'Fin de curso',

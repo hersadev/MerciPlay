@@ -3,7 +3,7 @@ import { recognitionSupported } from '../services/recognition';
 import { StreakWeek } from '../components/StreakWeek';
 import { CloverIcon, ProgressBar, Sheet, StreakBadge, Toggle } from '../components/ui';
 import { VoiceCheck } from '../components/VoiceCheck';
-import { LESSONS, LEVELS, learnedPhrases, UNITS } from '../data';
+import { isWord, LESSONS, LEVELS, learnedPhrases, UNITS } from '../data';
 import { cleanName, NAME_MAX } from '../engine/cheer';
 import { dayKey } from '../engine/dates';
 import { GOALS, initialProgress, reconcileOnOpen, type Progress, type Settings } from '../engine/progress';
@@ -60,7 +60,7 @@ export function Profile() {
           </small>
         </div>
         <p className="muted small rank-note">
-          <span lang="fr">{rank.fr}</span> ({rank.es}) es tu rango: sube con los puntos que ganas practicando. Tu nivel de francés lo marcan las zonas de la ruta.
+          <span lang="fr">{rank.fr}</span> ({rank.es}) es tu rango: sube con los puntos que ganas practicando. Las zonas de la ruta marcan el temario del MCER que has recorrido.
         </p>
       </div>
 
@@ -71,7 +71,8 @@ export function Profile() {
         <div><dt>Mejor racha</dt><dd>{progress.streak.best} {progress.streak.best === 1 ? "día" : "días"}</dd></div>
         <div><dt>Puntos</dt><dd>{progress.xp}</dd></div>
         <div><dt>Lecciones</dt><dd>{done}/{LESSONS.length}</dd></div>
-        <div><dt>Frases aprendidas</dt><dd>{learnedPhrases(progress.completed).length}</dd></div>
+        <div><dt>Frases aprendidas</dt><dd>{learnedPhrases(progress.completed).filter((id) => !isWord(id)).length}</dd></div>
+        <div><dt>Palabras de vocabulario</dt><dd>{learnedPhrases(progress.completed).filter(isWord).length}</dd></div>
         <div><dt>Tréboles</dt><dd><CloverIcon /> {progress.streak.freezes}/{MAX_FREEZES}</dd></div>
       </dl>
 
@@ -344,7 +345,7 @@ function LevelProgress() {
           );
         })}
       </ul>
-      <p className="muted small">El B1 y el B2 son los niveles del DELF que buscas. Cada zona trabaja lo que pide su examen: entender, leer, escribir y hablar.</p>
+      <p className="muted small">El B1 y el B2 son los niveles del DELF que buscas. Cada zona recorre el temario de su nivel; para el examen, súmale escuchar, leer y escribir textos más largos.</p>
     </div>
   );
 }

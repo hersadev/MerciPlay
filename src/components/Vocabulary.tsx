@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { PHRASES, UNITS } from '../data';
+import { isWord, PHRASES, UNITS } from '../data';
 import { dayKey } from '../engine/dates';
 import type { PhraseStat } from '../engine/progress';
 import { dueLabel, isDue, mastery, MASTERY_LABEL } from '../engine/srs';
@@ -24,11 +24,13 @@ export function Vocabulary({ learned }: { learned: string[] }) {
   // Solo cuando cambian las frases aprendidas (la lista llega nueva en cada pintado).
   const words = useMemo(() => learnedWords(learned), [learned.join()]);
   const stats = progress.stats;
+  // Las palabras de las lecciones de vocabulario van en la pestaña de palabras.
+  const sentences = learned.filter((id) => !isWord(id));
 
-  const dueCount = learned.filter((id) => isDue(stats[id], today)).length;
-  const failedCount = learned.filter((id) => (stats[id]?.wrong ?? 0) > 0).length;
+  const dueCount = sentences.filter((id) => isDue(stats[id], today)).length;
+  const failedCount = sentences.filter((id) => (stats[id]?.wrong ?? 0) > 0).length;
 
-  let phrases = learned.filter((id) => matchesQuery(query, phraseSearchText(id)));
+  let phrases = sentences.filter((id) => matchesQuery(query, phraseSearchText(id)));
   if (filter === 'repasar') phrases = phrases.filter((id) => isDue(stats[id], today));
   if (filter === 'falladas') phrases = phrases.filter((id) => (stats[id]?.wrong ?? 0) > 0).sort((a, b) => failRate(stats[b]) - failRate(stats[a]));
   const shownWords = words.filter((w) => matchesQuery(query, wordSearchText(w)));
@@ -76,7 +78,7 @@ export function Vocabulary({ learned }: { learned: string[] }) {
       />
       <div className="chips" role="tablist" aria-label="Qué ver">
         <button type="button" className={`chip ${kind === 'frases' ? 'active' : ''}`} onClick={() => setKind('frases')}>
-          Frases <b>{learned.length}</b>
+          Frases <b>{sentences.length}</b>
         </button>
         <button type="button" className={`chip ${kind === 'palabras' ? 'active' : ''}`} onClick={() => setKind('palabras')}>
           Palabras <b>{words.length}</b>

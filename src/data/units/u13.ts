@@ -13,8 +13,10 @@ export const u13: Unit = {
   lessons: [
     { id: 'u13-l1', title: 'De pequeño', kind: 'learn', phrases: ['u13-petit', 'u13-maison', 'u13-chien'] },
     { id: 'u13-l2', title: 'Costumbres', kind: 'learn', phrases: ['u13-jouais', 'u13-ete', 'u13-ecole', 'u13-grandmere'] },
+    { id: 'u13-v1', title: 'El colegio', kind: 'vocab', phrases: ['u13-w-maitresse', 'u13-w-cahier', 'u13-w-stylo', 'u13-w-crayon', 'u13-w-recreation', 'u13-w-cour', 'u13-w-cartable', 'u13-w-devoirs', 'u13-w-note', 'u13-w-copain'] },
     { id: 'u13-l3', title: 'Antes y ahora', kind: 'learn', phrases: ['u13-avant', 'u13-maintenant', 'u13-cetait', 'u13-souviens'] },
     { id: 'u13-l4', title: 'Describir el pasado', kind: 'learn', phrases: ['u13-faisaitbeau', 'u13-timide', 'u13-cheveux', 'u13-quelage'] },
+    { id: 'u13-v2', title: 'Juegos y recuerdos', kind: 'vocab', phrases: ['u13-w-jouet', 'u13-w-poupee', 'u13-w-ballon', 'u13-w-jeu', 'u13-w-souvenir', 'u13-w-grimper', 'u13-w-secacher', 'u13-w-campagne', 'u13-w-village', 'u13-w-grenier'] },
     {
       id: 'u13-c',
       title: 'El álbum de fotos',

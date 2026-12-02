@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { L, P } from '../line';
+import { L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -19,6 +19,27 @@ const text: LineText = {
     P('u12-demenage', 'Je déménage le mois prochain .', 'Me mudo el mes que viene', 'Déménager es «mudarse»; le déménagement, la mudanza. Prochain va detrás: la semaine prochaine.'),
     P('u12-voisins', 'Mes voisins sont très gentils .', 'Mis vecinos son muy amables', 'Gentil es «amable» (falso amigo). En femenino, gentille.'),
     P('u12-bruit', 'Il y a trop de bruit .', 'Hay demasiado ruido', 'Trop de + nombre, sin artículo: trop de bruit, trop de monde.'),
+    // Vocabulario: palabras sueltas, con su artículo.
+    W('u12-w-salledebains', 'la salle de bains', 'el cuarto de baño', 'Donde está la ducha. El váter suele ir aparte: les toilettes.'),
+    W('u12-w-escalier', 'l’escalier', 'la escalera', 'Masculino: «dans l’escalier».'),
+    W('u12-w-jardin', 'le jardin', 'el jardín'),
+    W('u12-w-couloir', 'le couloir', 'el pasillo'),
+    W('u12-w-fenetre', 'la fenêtre', 'la ventana'),
+    W('u12-w-porte', 'la porte', 'la puerta'),
+    W('u12-w-mur', 'le mur', 'la pared', 'Masculino.'),
+    W('u12-w-toit', 'le toit', 'el tejado', 'El de fuera. El de dentro es le plafond.'),
+    W('u12-w-sol', 'le sol', 'el suelo', 'No confundir con le soleil, el sol.'),
+    W('u12-w-plafond', 'le plafond', 'el techo', 'El de dentro de una habitación.'),
+    W('u12-w-canape', 'le canapé', 'el sofá', 'También un canapé de aperitivo.'),
+    W('u12-w-armoire', 'l’armoire', 'el armario', 'Femenino: «une armoire».'),
+    W('u12-w-chaise', 'la chaise', 'la silla', 'Un sillón es un fauteuil.'),
+    W('u12-w-bureau', 'le bureau', 'el escritorio', 'También la oficina: «je vais au bureau».'),
+    W('u12-w-etagere', 'l’étagère', 'la estantería', 'Femenino: «une étagère».'),
+    W('u12-w-frigo', 'le frigo', 'la nevera', 'Masculino. En registro cuidado, le réfrigérateur.'),
+    W('u12-w-machinealaver', 'la machine à laver', 'la lavadora'),
+    W('u12-w-proprietaire', 'le propriétaire', 'el casero', 'El dueño del piso.'),
+    W('u12-w-locataire', 'le locataire', 'el inquilino', 'Igual en masculino y femenino: «la locataire».'),
+    W('u12-w-caution', 'la caution', 'la fianza', 'Suele ser un mes de alquiler.'),
   ],
   respond: {
     'u12-l1': [

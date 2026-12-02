@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { L, P } from '../line';
+import { L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -17,6 +17,27 @@ const text: LineText = {
     P('u6-ticket', 'Un ticket , s’il_vous_plaît .', 'Un billete de metro, por favor', 'El billete de metro y de autobús es un ticket; el de tren o de avión, un billet.'),
     P('u6-ligne', 'C’est quelle ligne pour aller à Montmartre ?', '¿Qué línea va a Montmartre?', 'Las líneas del metro de París tienen número y color, y su dirección es la última estación.'),
     P('u6-changer', 'Il faut changer {à|dans|sur} Châtelet .', 'Hay que hacer transbordo en Châtelet', 'Il faut + infinitivo significa «hay que». Changer es «cambiar»; en el metro, hacer transbordo.'),
+    // Vocabulario: palabras sueltas, con su artículo.
+    W('u6-w-poste', 'la poste', 'correos', 'En femenino: «à la poste». Le poste es otra cosa: un puesto.'),
+    W('u6-w-eglise', 'l’église', 'la iglesia', 'Femenino: «une église».'),
+    W('u6-w-mairie', 'la mairie', 'el ayuntamiento', 'En las ciudades grandes, «l’hôtel de ville».'),
+    W('u6-w-supermarche', 'le supermarché', 'el supermercado'),
+    W('u6-w-hopital', 'l’hôpital', 'el hospital', 'Masculino: «un hôpital». La h no suena.'),
+    W('u6-w-bibliotheque', 'la bibliothèque', 'la biblioteca', 'Falso amigo: la librería es la librairie.'),
+    W('u6-w-librairie', 'la librairie', 'la librería', 'Donde se compran libros. Para sacarlos prestados, la bibliothèque.'),
+    W('u6-w-parc', 'le parc', 'el parque'),
+    W('u6-w-place', 'la place', 'la plaza', 'También el sitio o el asiento: «il y a de la place».'),
+    W('u6-w-pont', 'le pont', 'el puente', 'París tiene 37 sobre el Sena.'),
+    W('u6-w-bus', 'le bus', 'el autobús', 'En registro cuidado, l’autobus.'),
+    W('u6-w-arret', 'l’arrêt', 'la parada', 'Masculino: «l’arrêt de bus».'),
+    W('u6-w-station', 'la station', 'la estación (de metro)', 'La de tren es la gare.'),
+    W('u6-w-carrefour', 'le carrefour', 'el cruce'),
+    W('u6-w-feu', 'le feu', 'el semáforo', 'Literalmente «el fuego»: «au feu rouge», en el semáforo en rojo.'),
+    W('u6-w-coin', 'le coin', 'la esquina', 'Masculino: «au coin de la rue».'),
+    W('u6-w-adroite', 'à droite', 'a la derecha', 'No confundir con «tout droit»: todo recto.'),
+    W('u6-w-enfacede', 'en face de', 'enfrente de', '«En face de la gare»: enfrente de la estación.'),
+    W('u6-w-apied', 'à pied', 'a pie', '«Je vais au travail à pied».'),
+    W('u6-w-traverser', 'traverser', 'cruzar', '«Traversez la rue».'),
   ],
   respond: {
     'u6-l1': [

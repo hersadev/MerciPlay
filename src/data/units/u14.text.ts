@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { L, P } from '../line';
+import { L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -18,6 +18,27 @@ const text: LineText = {
     P('u14-huitres', 'Des huîtres ? {J’en|Je_les|J’y} prends six .', '¿Ostras? Tomo seis', 'Con un número, en es obligatorio: j’en prends six, «tomo seis (de ellas)». En español no se dice nada.'),
     P('u14-nyena', 'Il n’y en a plus .', 'Ya no queda', 'Il n’y en a plus: «ya no queda (de eso)». Lo dirá el camarero cuando se acaba un plato.'),
     P('u14-erreur', 'Excusez-moi , il y a une erreur dans l’addition .', 'Perdone, hay un error en la cuenta', 'Para quejarte con educación, empieza siempre por excusez-moi.'),
+    // Vocabulario: palabras sueltas, con su artículo.
+    W('u14-w-fourchette', 'la fourchette', 'el tenedor'),
+    W('u14-w-cuillere', 'la cuillère', 'la cuchara', 'También se escribe cuiller (suena igual).'),
+    W('u14-w-nappe', 'la nappe', 'el mantel'),
+    W('u14-w-plat', 'le plat', 'el plato (la comida)', '«Le plat du jour»: el plato del día. El de la vajilla es l’assiette.'),
+    W('u14-w-poivre', 'le poivre', 'la pimienta', 'Masculino, al revés que en español.'),
+    W('u14-w-huile', 'l’huile', 'el aceite', 'Femenino: «de l’huile d’olive».'),
+    W('u14-w-vinaigre', 'le vinaigre', 'el vinagre'),
+    W('u14-w-saignant', 'saignant', 'poco hecho (la carne)', 'Literalmente «sangrante». Más hecho: à point y bien cuit.'),
+    W('u14-w-apoint', 'à point', 'en su punto'),
+    W('u14-w-commander', 'commander', 'pedir (en un restaurante)', '«Vous avez choisi ? — Oui, on peut commander».'),
+    W('u14-w-poulet', 'le poulet', 'el pollo'),
+    W('u14-w-poisson', 'le poisson', 'el pescado', 'También el pez: es la misma palabra.'),
+    W('u14-w-boeuf', 'le bœuf', 'la ternera (la carne)', 'La vaca es la vache; su carne, le bœuf.'),
+    W('u14-w-porc', 'le porc', 'el cerdo', 'La c no suena: [pɔʁ].'),
+    W('u14-w-frites', 'les frites', 'las patatas fritas', 'Femenino plural.'),
+    W('u14-w-riz', 'le riz', 'el arroz', 'La z no suena: [ʁi].'),
+    W('u14-w-pates', 'les pâtes', 'la pasta', 'Femenino plural: «des pâtes».'),
+    W('u14-w-salade', 'la salade', 'la ensalada', 'También la lechuga.'),
+    W('u14-w-soupe', 'la soupe', 'la sopa'),
+    W('u14-w-fruitsdemer', 'les fruits de mer', 'el marisco', 'Masculino plural.'),
   ],
   respond: {
     'u14-l1': [

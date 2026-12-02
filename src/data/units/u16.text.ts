@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { L, P } from '../line';
+import { L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -18,6 +18,27 @@ const text: LineText = {
     P('u16-incroyable', 'C’est incroyable !', '¡Es increíble!'),
     P('u16-pauvre', 'Oh là là , mon pauvre !', '¡Ay, pobrecito!', 'Oh là là expresa sorpresa o pena. Mon pauvre, ma pauvre: «pobrecito», «pobrecita», a la persona con la que hablas.', ['Oh là là , ma pauvre !']),
     P('u16-etalors', 'Et alors , qu’est-ce qui s’est passé ?', '¿Y entonces qué pasó?', 'Qu’est-ce qui s’est passé ?: «¿qué pasó?». Se passer (pasar, ocurrir) va con être.'),
+    // Vocabulario: palabras sueltas, con su artículo.
+    W('u16-w-voleur', 'le voleur', 'el ladrón', '«Au voleur !»: ¡al ladrón!'),
+    W('u16-w-voler', 'voler', 'robar', 'También volar: «l’avion vole».'),
+    W('u16-w-accident', 'l’accident', 'el accidente', 'Masculino: «un accident».'),
+    W('u16-w-police', 'la police', 'la policía (el cuerpo)', 'Un policía es un policier.'),
+    W('u16-w-casser', 'casser', 'romper', '«Je me suis cassé la jambe».'),
+    W('u16-w-seperdre', 'se perdre', 'perderse', '«Je me suis perdu(e)».'),
+    W('u16-w-glisser', 'glisser', 'resbalar'),
+    W('u16-w-avoirpeur', 'avoir peur', 'tener miedo', '«J’ai eu peur»: me asusté.'),
+    W('u16-w-portefeuille', 'le portefeuille', 'la cartera', 'La de los billetes. La de clase es le cartable.'),
+    W('u16-w-pompiers', 'les pompiers', 'los bomberos', 'Masculino plural. Su número de emergencias es el 18.'),
+    W('u16-w-toutacoup', 'tout à coup', 'de repente', 'Lo mismo que soudain.'),
+    W('u16-w-finalement', 'finalement', 'al final', '«Finalement, on est restés à la maison»: al final nos quedamos en casa.'),
+    W('u16-w-heureusement', 'heureusement', 'por suerte'),
+    W('u16-w-malheureusement', 'malheureusement', 'por desgracia'),
+    W('u16-w-cejourla', 'ce jour-là', 'aquel día'),
+    W('u16-w-pendantque', 'pendant que', 'mientras', '«Pendant que je dormais…»: mientras dormía…'),
+    W('u16-w-acemomentla', 'à ce moment-là', 'en ese momento'),
+    W('u16-w-enfin', 'enfin', 'por fin', 'También «en fin» para matizar.'),
+    W('u16-w-fois', 'une fois', 'una vez', '«Il était une fois…»: érase una vez…'),
+    W('u16-w-veille', 'la veille', 'el día anterior', '«La veille de Noël»: Nochebuena.'),
   ],
   respond: {
     'u16-l1': [

@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { L, P } from '../line';
+import { L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -17,6 +17,27 @@ const text: LineText = {
     P('u5-mecouche', 'Je me {couche|couches|coucher} vers minuit .', 'Me acuesto sobre las doce de la noche', 'Se coucher es acostarse. Vers + hora significa «hacia, sobre», cuando la hora no es exacta.'),
     P('u5-tutecouches', 'Tu te couches à quelle heure ?', '¿A qué hora te acuestas?', 'Quelle es el femenino de quel, porque heure es femenino.', ['À quelle heure tu te couches ?']),
     P('u5-fatigue', 'Le soir , je suis fatigué .', 'Por la noche estoy cansado', 'Le soir es la tarde-noche, de las seis más o menos en adelante. En femenino, fatiguée (suena igual).', ['Le soir , je suis fatiguée .']),
+    // Vocabulario: palabras sueltas, con su artículo.
+    W('u5-w-lundi', 'lundi', 'lunes', 'Los días van en minúscula y son masculinos. «Lundi», sin artículo: este lunes.'),
+    W('u5-w-mardi', 'mardi', 'martes'),
+    W('u5-w-mercredi', 'mercredi', 'miércoles', 'Muchos niños franceses no tienen clase los miércoles, o solo por la mañana.'),
+    W('u5-w-jeudi', 'jeudi', 'jueves'),
+    W('u5-w-vendredi', 'vendredi', 'viernes'),
+    W('u5-w-samedi', 'samedi', 'sábado'),
+    W('u5-w-dimanche', 'dimanche', 'domingo', '«Le dimanche», con artículo: los domingos, todos.'),
+    W('u5-w-semaine', 'la semaine', 'la semana'),
+    W('u5-w-aujourdhui', 'aujourd’hui', 'hoy', 'Con apóstrofo y todo junto.'),
+    W('u5-w-touslesjours', 'tous les jours', 'todos los días', 'La s de tous no suena aquí: [tu le ʒuʁ].'),
+    W('u5-w-sereveiller', 'se réveiller', 'despertarse', 'Je me réveille. Va antes de se lever: primero te despiertas, luego te levantas.'),
+    W('u5-w-reveil', 'le réveil', 'el despertador'),
+    W('u5-w-shabiller', 's’habiller', 'vestirse', 'Je m’habille.'),
+    W('u5-w-sebrosserlesdents', 'se brosser les dents', 'lavarse los dientes', 'Je me brosse les dents: con el artículo, no con «mes».'),
+    W('u5-w-secoiffer', 'se coiffer', 'peinarse', 'Je me coiffe.'),
+    W('u5-w-cuisiner', 'cuisiner', 'cocinar', 'También «faire la cuisine».'),
+    W('u5-w-fairelavaisselle', 'faire la vaisselle', 'fregar los platos'),
+    W('u5-w-fairelemenage', 'faire le ménage', 'limpiar la casa', '«Une femme de ménage»: una asistenta.'),
+    W('u5-w-rentrer', 'rentrer', 'volver a casa', 'Rentrer es volver a donde vives; retourner, volver a cualquier otro sitio.'),
+    W('u5-w-sendormir', 's’endormir', 'dormirse', 'Je m’endors. Dormir es solo «dormir».'),
   ],
   respond: {
     'u5-l1': [

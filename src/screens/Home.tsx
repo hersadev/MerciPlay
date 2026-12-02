@@ -31,7 +31,7 @@ export const stationCode = (unitIdx: number, lessonIdx: number) => `${lineNumber
 function lessonSubtitle(l: Lesson) {
   if (l.kind === 'conversation') return `Conversación con ${l.conversation!.partner.name}`;
   const n = l.phrases?.length ?? 0;
-  return `${n} frases nuevas`;
+  return l.kind === 'vocab' ? `${n} palabras nuevas` : `${n} frases nuevas`;
 }
 
 export function Home() {
@@ -265,7 +265,7 @@ export function Home() {
       {open && (
         <Sheet onClose={() => setOpen(null)}>
           <div className="sheet-kicker" style={unitTextStyle(LESSON_UNIT[open.lesson.id].color)}>
-            {open.code} · {open.lesson.kind === 'conversation' ? 'Conversación' : 'Lección'}
+            {open.code} · {open.lesson.kind === 'conversation' ? 'Conversación' : open.lesson.kind === 'vocab' ? 'Palabras' : 'Lección'}
           </div>
           <h3>{open.lesson.title}</h3>
           {open.lesson.kind === 'conversation' && <p className="muted">{open.lesson.conversation!.scene}</p>}

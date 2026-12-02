@@ -6,7 +6,7 @@
  *   - simula un recorrido completo, día a día, comprobando puntos, hitos y logros
  * Uso: npm run verify
  */
-import { LESSONS, LEVELS, lineNumber, linesReady, loadContent, loadLines, PHRASES, UNITS, phrasesBefore, resolve } from '../src/data';
+import { isWord, WORD_IDS, LESSON_UNIT, LESSONS, LEVELS, lineNumber, linesReady, loadContent, loadLines, PHRASES, UNITS, phrasesBefore, resolve, sessionKind } from '../src/data';
 import { ACHIEVEMENTS } from '../src/data/achievements';
 import { frText, L, wordTokens } from '../src/data/line';
 import { addDays, dayKey, diffDays } from '../src/engine/dates';
@@ -137,6 +137,22 @@ for (const l of LESSONS) {
       check(r.wrong.length >= 1, `${where}: necesita al menos una opción incorrecta`);
       checkPracticed(r.answer, r.phrase, known, where);
     }
+  } else if (l.kind === 'vocab') {
+    const words = l.phrases ?? [];
+    check(words.length >= 8 && words.length <= 10, `${l.id}: una lección de vocabulario lleva de 8 a 10 palabras (${words.length})`);
+    check(!l.respond?.length, `${l.id}: una lección de vocabulario no lleva situaciones de diálogo`);
+    for (const id of words) {
+      const w = PHRASES[id];
+      if (!w) continue;
+      check(isWord(id) && w.tokens.length === 1 && !w.tokens[0].gap && !w.accept, `${id}: una palabra es una sola ficha, sin hueco ni alternativas`);
+      check(id.startsWith(`${LESSON_UNIT[l.id].id}-w-`), `${id}: el id de una palabra empieza por ${LESSON_UNIT[l.id].id}-w-`);
+      const fr = w.tokens[0].fr;
+      // Con l’ o les el artículo no dice el género: lo dice la nota.
+      if (/^(l’|les )/.test(fr)) check(/masculino|femenino/i.test(w.note ?? ''), `${id}: «${fr}» necesita una nota con su género`);
+      check(!/'/.test(fr), `${id}: apóstrofo recto en «${fr}» (se escribe ’)`);
+      check(!CURIOSITIES.some((c) => c.words.some((cw) => cw.fr === fr)), `${id}: «${fr}» ya está en una curiosidad`);
+      check(writable(w), `${id}: demasiado larga para escribirla`);
+    }
   } else {
     const c = l.conversation!;
     check(c.turns.some((t) => 'me' in t), `${l.id}: la conversación no tiene turnos del alumno`);
@@ -162,6 +178,7 @@ for (const l of LESSONS) {
 }
 for (const u of UNITS) {
   check(u.lessons.at(-1)?.kind === 'conversation', `${u.id}: debería terminar con una conversación`);
+  check(u.lessons.filter((l) => l.kind === 'learn').length === 4 && u.lessons.filter((l) => l.kind === 'vocab').length === 2, `${u.id}: cada línea lleva 4 lecciones de frases y 2 de vocabulario`);
   check((await loadGuide(u.id)).length >= 2, `${u.id}: la guía está vacía`);
   check(u.can.length >= 2 && new Set(u.can).size === u.can.length, `${u.id}: faltan puntos de «lo que trabaja» o están repetidos`);
 }
@@ -402,8 +419,15 @@ for (const l of LESSONS) {
     const all = seed % 4 === 0;
     const exs = buildLesson(l, { audio: seed % 2 === 0, speak: all, write: seed % 4 !== 1, rng: seeded(seed) });
     check(exs.length > 0, `${l.id}: lección vacía`);
-    if (l.kind === 'learn') check(exs.length >= 8 && exs.length <= 26, `${l.id}: ${exs.length} ejercicios (esperado 8–26)`);
-    if (l.kind === 'learn' && all) check(exs.some((e) => e.type === 'speak'), `${l.id}: falta el ejercicio de hablar`);
+    if (l.kind !== 'conversation') check(exs.length >= 8 && exs.length <= 26, `${l.id}: ${exs.length} ejercicios (esperado 8–26)`);
+    if (l.kind !== 'conversation' && all) check(exs.some((e) => e.type === 'speak'), `${l.id}: falta el ejercicio de hablar`);
+    if (l.kind === 'vocab') {
+      check(exs.filter((e) => e.type === 'write').length === (seed % 4 !== 1 ? 2 : 0), `${l.id}: deberían salir dos palabras para escribir`);
+      check((l.phrases ?? []).every((id) => exs.some((e) => e.type === 'intro' && e.phrase.id === id)), `${l.id}: alguna palabra no se presenta`);
+      // Una palabra solo compite con palabras: una frase entre las opciones delataría la respuesta.
+      for (const e of exs)
+        if (e.type === 'pickFrench' || e.type === 'listen') check(e.options.every((o) => "id" in o && isWord(String(o.id))), `${l.id}: opciones que mezclan palabras y frases`);
+    }
     // Producir: con el teclado activado, dos frases para escribir si hay dos que quepan.
     if (l.kind === 'learn' && seed % 4 !== 1 && (l.phrases ?? []).filter((id) => writable(PHRASES[id])).length >= 2)
       check(exs.filter((e) => e.type === 'write').length === 2, `${l.id}: deberían salir dos ejercicios de escribir`);
@@ -537,7 +561,7 @@ for (const [i, l] of LESSONS.entries()) {
   if (i > 0 && i % 2 === 0) day = addDays(day, 1);
   const [y, m, d] = day.split('-').map(Number);
   const r = applySession(p, {
-    kind: l.kind,
+    kind: sessionKind(l),
     lessonId: l.id,
     graded: 10,
     mistakes: i % 3 === 0 ? 0 : 1,
@@ -584,12 +608,12 @@ check(reached.filter((m) => m.kind === 'route').length === 1 && reached.filter((
   }
   // Hacer de verdad una lección saltada le quita la marca y cuenta como hecha una vez.
   const l = LESSONS[0];
-  const r = applySession(q, { kind: l.kind, lessonId: l.id, graded: 10, mistakes: 0, phrases: {}, finishedAt: at });
+  const r = applySession(q, { kind: sessionKind(l), lessonId: l.id, graded: 10, mistakes: 0, phrases: {}, finishedAt: at });
   check(!r.progress.completed[l.id].skipped && r.progress.completed[l.id].times === 1 && r.progress.completed[l.id].best === 1, 'hacer una lección saltada debería quitarle la marca');
   check(examLine(allDone) === null, 'con todo hecho no hay examen');
 }
 // Repetir una lección ya hecha no vuelve a celebrar nada.
-check(!applySession(p, { kind: LESSONS[0].kind, lessonId: LESSONS[0].id, graded: 5, mistakes: 0, phrases: {}, finishedAt: new Date() }).summary.milestones.length, 'repetir una lección no es un hito');
+check(!applySession(p, { kind: sessionKind(LESSONS[0]), lessonId: LESSONS[0].id, graded: 5, mistakes: 0, phrases: {}, finishedAt: new Date() }).summary.milestones.length, 'repetir una lección no es un hito');
 // Repetir lo mismo da menos puntos: la mitad desde la tercera vez, y en el repaso si no había nada pendiente.
 {
   const lesson = LESSONS.find((l) => l.kind === 'learn')!;
@@ -865,7 +889,7 @@ check(new Set(UNITS.map((u) => u.color.toLowerCase())).size === UNITS.length, 'c
   }
 }
 
-console.log(`\n${UNITS.length} líneas · ${LESSONS.length} lecciones · ${Object.keys(PHRASES).length} frases · ${STORIES.length} historias · ${generated} ejercicios generados · ${checks} comprobaciones`);
+console.log(`\n${UNITS.length} líneas · ${LESSONS.length} lecciones · ${Object.keys(PHRASES).length - WORD_IDS.size} frases · ${WORD_IDS.size} palabras de vocabulario · ${STORIES.length} historias · ${generated} ejercicios generados · ${checks} comprobaciones`);
 if (errors) {
   console.error(`✗ ${errors} errores`);
   process.exit(1);

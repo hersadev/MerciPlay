@@ -13,8 +13,10 @@ export const u10: Unit = {
   lessons: [
     { id: 'u10-l1', title: 'Ir y venir', kind: 'learn', phrases: ['u10-suisalle', 'u10-arrives', 'u10-partie', 'u10-rentre'] },
     { id: 'u10-l2', title: 'Lo que hicimos', kind: 'learn', phrases: ['u10-mange', 'u10-film', 'u10-promene'] },
+    { id: 'u10-v1', title: 'Los verbos con être', kind: 'vocab', phrases: ['u10-w-monter', 'u10-w-descendre', 'u10-w-entrer', 'u10-w-sortir', 'u10-w-arriver', 'u10-w-partir', 'u10-w-naitre', 'u10-w-mourir', 'u10-w-tomber', 'u10-w-retourner'] },
     { id: 'u10-l3', title: 'Cuándo', kind: 'learn', phrases: ['u10-hier', 'u10-semaine', 'u10-ilya'] },
     { id: 'u10-l4', title: '¿Qué tal el fin de semana?', kind: 'learn', phrases: ['u10-weekend', 'u10-passorti', 'u10-avecqui', 'u10-danser'] },
+    { id: 'u10-v2', title: 'Salir y celebrar', kind: 'vocab', phrases: ['u10-w-fete', 'u10-w-anniversaire', 'u10-w-concert', 'u10-w-mariage', 'u10-w-cadeau', 'u10-w-inviter', 'u10-w-boitedenuit', 'u10-w-exposition', 'u10-w-spectacle', 'u10-w-balade'] },
     {
       id: 'u10-c',
       title: 'El lunes en la oficina',

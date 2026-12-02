@@ -1,5 +1,5 @@
 import { FUNCTION_GLOSS } from '../data/glossary';
-import { LESSON_UNIT, LESSONS, PHRASES, PHRASE_UNIT, lessonById, phrasesBefore, resolve } from '../data';
+import { LESSON_UNIT, LESSONS, PHRASES, PHRASE_UNIT, isWord, lessonById, phrasesBefore, resolve } from '../data';
 import { frText, wordTokens } from '../data/line';
 import type { Conversation, Exercise, Lesson, Line, Phrase, ResolvedConversation, Respond, Token, Unit } from '../types';
 import { matchesLine } from './answer';
@@ -36,13 +36,18 @@ function phrase(id: string): Phrase {
   return p;
 }
 
-/** Frases para opciones incorrectas: primero las de la misma unidad, luego el resto. */
+/**
+ * Frases para opciones incorrectas: primero las de la misma unidad, luego el resto. Una
+ * palabra suelta solo compite con palabras y una frase con frases: mezclarlas delataría la
+ * respuesta por la longitud.
+ */
 function distractorPool(target: Phrase, preferred: Phrase[]): Phrase[] {
+  const word = isWord(target.id);
   const sameUnit = Object.values(PHRASES).filter((p) => PHRASE_UNIT[p.id] === PHRASE_UNIT[target.id]);
   const seen = new Set<string>([target.id]);
   const out: Phrase[] = [];
   for (const p of [...preferred, ...sameUnit, ...Object.values(PHRASES)]) {
-    if (seen.has(p.id)) continue;
+    if (seen.has(p.id) || isWord(p.id) !== word) continue;
     seen.add(p.id);
     out.push(p);
   }
@@ -202,11 +207,47 @@ function practiceExercise(p: Phrase, preferred: Phrase[], opts: BuildOptions, rn
   return pickMeaning(p, preferred, rng);
 }
 
+/** Palabras para escribir en una lección de vocabulario (con su artículo: así se fija el género). */
+export const VOCAB_WRITES = 2;
+
+/**
+ * Lección de vocabulario: cada palabra se presenta con una comprobación rápida; luego se
+ * escriben dos (con su artículo), se oye o se elige alguna, un verdadero o falso, una para
+ * decir en voz alta y, para terminar, unas parejas.
+ */
+function buildVocab(lesson: Lesson, opts: BuildOptions, rng: Rng): Exercise[] {
+  const fresh = (lesson.phrases ?? []).map(phrase);
+  const unit = LESSON_UNIT[lesson.id];
+  const before = phrasesBefore(lesson.id).filter((id) => isWord(id) && PHRASE_UNIT[id] === unit.id).map(phrase);
+  const preferred = [...fresh, ...before];
+
+  const intro: Exercise[] = [];
+  for (const p of fresh) intro.push({ type: 'intro', phrase: p }, pickMeaning(p, preferred, rng));
+
+  const order = shuffle(fresh, rng);
+  const practice: Exercise[] = [];
+  const toWrite = opts.write ? order.filter(writable).slice(0, VOCAB_WRITES) : [];
+  for (const p of toWrite) practice.push(write(p));
+  // Cada ejercicio, con una palabra distinta: las que no se escriben, por turno.
+  const rest = order.filter((p) => !toWrite.includes(p));
+  // Sin teclado, se eligen en francés las que se habrían escrito.
+  while (practice.length < VOCAB_WRITES) practice.push(pickFrench(rest.shift()!, preferred, rng));
+  const heard = rest.shift()!;
+  practice.push(opts.audio ? listen(heard, preferred, rng) : pickFrench(heard, preferred, rng));
+  practice.push(trueFalse(rest.shift()!, preferred, rng));
+  if (opts.speak) practice.push(speak(rest.shift()!, preferred, rng));
+
+  // Y unas parejas con cinco de ellas.
+  const pairs = match(order, rng);
+  return [...intro, ...shuffle(practice, rng), pairs];
+}
+
 export function buildLesson(lesson: Lesson, opts: BuildOptions): Exercise[] {
   const rng = opts.rng ?? Math.random;
   if (lesson.kind === 'conversation') {
     return [{ type: 'conversation', conversation: resolveConversation(lesson.conversation!, rng) }];
   }
+  if (lesson.kind === 'vocab') return buildVocab(lesson, opts, rng);
 
   const fresh = (lesson.phrases ?? []).map(phrase);
   const unit = LESSON_UNIT[lesson.id];

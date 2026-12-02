@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { L, P } from '../line';
+import { L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -18,6 +18,27 @@ const text: LineText = {
     P('u9-rate', 'J’ai {raté|rate|rater} mon train !', '¡He perdido el tren!', 'Rater es perder un tren o un autobús: no llegar a tiempo. Perdre es perder una cosa.'),
     P('u9-valise', 'J’ai perdu ma valise .', 'He perdido la maleta', 'Los verbos en -re hacen el participio en -u: perdre, perdu; attendre, attendu.'),
     P('u9-attendu', 'J’ai attendu une heure !', '¡He esperado una hora!', 'Attendre es «esperar» (a alguien o algo) y no lleva preposición: j’attends le bus.'),
+    // Vocabulario: palabras sueltas, con su artículo.
+    W('u9-w-quai', 'le quai', 'el andén', '«Le train part du quai 3».'),
+    W('u9-w-avion', 'l’avion', 'el avión', 'Masculino: «prendre l’avion».'),
+    W('u9-w-aeroport', 'l’aéroport', 'el aeropuerto', 'Masculino: «à l’aéroport».'),
+    W('u9-w-vol', 'le vol', 'el vuelo', 'Voler es volar y también robar.'),
+    W('u9-w-guichet', 'le guichet', 'la taquilla', 'Hoy casi todo se compra en las máquinas o en la app de la SNCF.'),
+    W('u9-w-depart', 'le départ', 'la salida', 'En los paneles: «Départs».'),
+    W('u9-w-arrivee', 'l’arrivée', 'la llegada', 'Femenino: en los paneles, «Arrivées».'),
+    W('u9-w-passeport', 'le passeport', 'el pasaporte'),
+    W('u9-w-bagages', 'les bagages', 'el equipaje', 'Masculino plural. Una maleta es une valise.'),
+    W('u9-w-correspondance', 'la correspondance', 'el transbordo', '«J’ai une correspondance à Lyon»: tengo un transbordo en Lyon.'),
+    W('u9-w-cle', 'la clé', 'la llave', 'También se escribe clef (suena igual).'),
+    W('u9-w-ascenseur', 'l’ascenseur', 'el ascensor', 'Masculino: «un ascenseur».'),
+    W('u9-w-etage', 'l’étage', 'la planta (de un edificio)', 'Masculino: «au troisième étage». La planta baja es le rez-de-chaussée.'),
+    W('u9-w-reception', 'la réception', 'la recepción'),
+    W('u9-w-lit', 'le lit', 'la cama', 'Masculino: «un grand lit», una cama de matrimonio.'),
+    W('u9-w-serviette', 'la serviette', 'la toalla', 'También la servilleta.'),
+    W('u9-w-oreiller', 'l’oreiller', 'la almohada', 'Masculino: «un oreiller».'),
+    W('u9-w-climatisation', 'la climatisation', 'el aire acondicionado', 'En la calle, «la clim».'),
+    W('u9-w-chauffage', 'le chauffage', 'la calefacción'),
+    W('u9-w-complet', 'complet', 'completo (sin plazas libres)', 'En femenino, complète: «l’hôtel est complet».'),
   ],
   respond: {
     'u9-l1': [
