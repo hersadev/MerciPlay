@@ -8,6 +8,8 @@ import { recognitionMessage, recognize, RecognitionError } from '../services/rec
 import { speakLine, speakToken, whenQuiet } from '../services/speech';
 import { useStore } from '../state/store';
 import type { Exercise, Line, Token, Voice } from '../types';
+import { TENSE_LABEL } from '../data/verbs';
+import { ConjTable } from './ConjTable';
 import { FrLine, SpeakButton, SpeakerIcon } from './ui';
 
 type Of<T extends Exercise['type']> = Extract<Exercise, { type: T }>;
@@ -514,7 +516,11 @@ export function ConversationEx({ ex, onChange, onMistake, onProgress }: Exercise
   );
 }
 
-export function WriteEx({ ex, locked, onChange }: ExerciseProps<'write'>) {
+/** Teclas para las letras con tilde, que no todos los teclados tienen a mano. */
+const ACCENTS = ['é', 'è', 'ê', 'à', 'ç', 'ù', 'â', 'î', 'ô', 'œ'];
+
+/** Campo para escribir en francés, con las teclas de las tildes debajo. Enter comprueba. */
+function FrInput({ locked, onChange, placeholder, label, short }: { locked: boolean; onChange: (v: unknown) => void; placeholder: string; label: string; short?: boolean }) {
   const [text, setText] = useState('');
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
@@ -525,8 +531,6 @@ export function WriteEx({ ex, locked, onChange }: ExerciseProps<'write'>) {
     setText(v);
     onChange(v.trim() ? v : null);
   };
-  /** Teclas para las letras con tilde, que no todos los teclados tienen a mano. */
-  const ACCENTS = ['é', 'è', 'ê', 'à', 'ç', 'ù', 'â', 'î', 'ô', 'œ'];
   const insert = (ch: string) => {
     const el = input.current;
     if (!el || locked) return;
@@ -540,22 +544,20 @@ export function WriteEx({ ex, locked, onChange }: ExerciseProps<'write'>) {
   };
 
   return (
-    <div className="ex">
-      <h2 className="ex-title">Escríbelo en francés</h2>
-      <p className="prompt-es">«{ex.line.es}»</p>
+    <>
       <input
         ref={input}
-        className="write-input"
+        className={`write-input ${short ? 'write-input-short' : ''}`}
         lang="fr"
         value={text}
         disabled={locked}
-        placeholder="En français…"
+        placeholder={placeholder}
         autoComplete="off"
         autoCorrect="off"
-        autoCapitalize="sentences"
+        autoCapitalize={short ? 'none' : 'sentences'}
         spellCheck={false}
         enterKeyHint="done"
-        aria-label="Tu respuesta en francés"
+        aria-label={label}
         onChange={(e) => set(e.target.value)}
         onKeyDown={(e) => {
           if (e.key !== 'Enter' || e.nativeEvent.isComposing) return;
@@ -570,7 +572,82 @@ export function WriteEx({ ex, locked, onChange }: ExerciseProps<'write'>) {
           </button>
         ))}
       </div>
+    </>
+  );
+}
+
+export function WriteEx({ ex, locked, onChange }: ExerciseProps<'write'>) {
+  return (
+    <div className="ex">
+      <h2 className="ex-title">Escríbelo en francés</h2>
+      <p className="prompt-es">«{ex.line.es}»</p>
+      <FrInput locked={locked} onChange={onChange} placeholder="En français…" label="Tu respuesta en francés" />
       <p className="tap-hint">No importan las mayúsculas ni la puntuación. Si solo fallan las tildes, vale, pero te avisaremos.</p>
+    </div>
+  );
+}
+
+export function ConjTableEx({ ex }: ExerciseProps<'conjTable'>) {
+  const v = ex.verb;
+  return (
+    <div className="ex ex-intro">
+      <div className="ex-kicker">
+        <span className="kicker-tag">Conjugaison</span> Verbo nuevo
+      </div>
+      <div className="intro-card">
+        <div className="conj-head">
+          <span lang="fr" className="conj-inf">{v.inf}</span>
+          <span className="intro-es">{v.es}</span>
+          <span className="conj-tense">{TENSE_LABEL[v.tense]}{v.aux ? ` · con ${v.aux}` : ''}</span>
+        </div>
+        <ConjTable verb={v} />
+        <p className="intro-note">💡 {v.note}</p>
+        <p className="tap-hint">Toca una forma para oírla.</p>
+      </div>
+    </div>
+  );
+}
+
+export function ConjugateEx({ ex, locked, value, onChange }: ExerciseProps<'conjugate'>) {
+  const write = !ex.options;
+  const shown = typeof value === 'string' && value.trim() ? value.trim() : null;
+  return (
+    <div className="ex">
+      <h2 className="ex-title">{write ? 'Escribe el verbo conjugado' : 'Conjuga el verbo'}</h2>
+      <p className="conj-prompt">
+        <b lang="fr">{ex.verb.inf}</b> · {ex.verb.es} · <span className="conj-tense">{TENSE_LABEL[ex.verb.tense]}</span>
+      </p>
+      <div className="prompt-line center">
+        <span className="frline frline-lg" lang="fr">
+          {ex.before}
+          {ex.elided ? '' : ' '}
+          <span className={`tok tok-blank ${shown ? 'filled' : ''}`}>{shown ?? '\u2003\u2003'}</span>
+          {' '}
+          {ex.after}
+        </span>
+      </div>
+      {write ? (
+        <FrInput locked={locked} onChange={onChange} placeholder="La forma del verbo…" label={`${ex.verb.inf} conjugado`} short />
+      ) : (
+        <div className="opts opts-row opts-wrap">
+          {ex.options!.map((o) => (
+            <button
+              key={o}
+              type="button"
+              className={optionClass(o, value, ex.answer, locked) + ' opt-word'}
+              aria-pressed={isPicked(o, value)}
+              disabled={locked}
+              onClick={() => {
+                sfx.tap();
+                onChange(o);
+              }}
+            >
+              <span lang="fr">{o}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      {locked && <ConjTable verb={ex.verb} highlight={ex.slot} />}
     </div>
   );
 }
@@ -682,6 +759,8 @@ export function ExerciseView(props: ExerciseProps) {
     case 'conversation': return <ConversationEx {...(props as ExerciseProps<'conversation'>)} />;
     case 'write': return <WriteEx {...(props as ExerciseProps<'write'>)} />;
     case 'speak': return <SpeakEx {...(props as ExerciseProps<'speak'>)} />;
+    case 'conjTable': return <ConjTableEx {...(props as ExerciseProps<'conjTable'>)} />;
+    case 'conjugate': return <ConjugateEx {...(props as ExerciseProps<'conjugate'>)} />;
   }
 }
 

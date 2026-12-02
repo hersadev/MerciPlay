@@ -121,6 +121,33 @@ export interface Unit {
   /* La guía de gramática va aparte: data/guides.ts. */
 }
 
+// ---------- Conjugación ----------
+
+/** Tiempos que se conjugan en la ruta. pc = passé composé. */
+export type Tense = 'present' | 'pc' | 'imparfait' | 'futur';
+
+/** Un verbo en un tiempo, con su tabla y la frase en la que se practica (data/verbs.ts). */
+export interface Verb {
+  id: string;
+  /** Lección en la que se presenta su tabla. */
+  lesson: string;
+  inf: string;
+  /** Significado del infinitivo. */
+  es: string;
+  tense: Tense;
+  /** Las seis formas sin sujeto (je, tu, il, nous, vous, ils). En passé composé, las del auxiliar. */
+  forms: string[];
+  /** Passé composé: auxiliar y participio (en masculino singular). */
+  aux?: 'avoir' | 'être';
+  pp?: string;
+  /** Lo que va delante del sujeto («Avant ,»), en la notación de las frases. */
+  lead?: string;
+  /** Lo que sigue al verbo, en la notación de las frases. Vale para las seis personas. */
+  rest: string;
+  /** Lo que hay que fijarse en la tabla. */
+  note: string;
+}
+
 // ---------- Ejercicios generados ----------
 
 export type Exercise =
@@ -141,7 +168,27 @@ export type Exercise =
   /** Escribir la frase con el teclado. */
   | { type: 'write'; line: Phrase; phraseId?: string }
   /** Decir la frase en voz alta. Si no se puede hablar ahora, se cambia por `fallback`. */
-  | { type: 'speak'; line: Phrase; fallback: Exercise; phraseId?: string };
+  | { type: 'speak'; line: Phrase; fallback: Exercise; phraseId?: string }
+  /** Presentación de la tabla de un verbo. */
+  | { type: 'conjTable'; verb: Verb }
+  /**
+   * Conjugar: «Nous ___ le métro.» con el infinitivo a la vista. Con `options` se elige la forma;
+   * sin ellas, se escribe. `line` es la frase entera, para oírla y para la solución.
+   */
+  | {
+      type: 'conjugate';
+      verb: Verb;
+      /** Persona: 0 je … 5 ils. */
+      slot: number;
+      /** Lo que va antes del hueco («Avant, nous») y si va pegado a él (j’). */
+      before: string;
+      elided: boolean;
+      after: string;
+      answer: string;
+      options?: string[];
+      line: Line;
+      phraseId: string;
+    };
 
 export type ResolvedTurn =
   | { npc: Line }
@@ -154,10 +201,10 @@ export interface ResolvedConversation {
 }
 
 /** Ejercicios que no se corrigen con «Comprobar» (se completan solos). */
-export const SELF_GRADED: Exercise['type'][] = ['intro', 'match', 'conversation', 'speak'];
+export const SELF_GRADED: Exercise['type'][] = ['intro', 'conjTable', 'match', 'conversation', 'speak'];
 
 /** Ejercicios que se pueden continuar sin hacer nada (solo presentan algo). */
-export const PRESENTATION: Exercise['type'][] = ['intro'];
+export const PRESENTATION: Exercise['type'][] = ['intro', 'conjTable'];
 
 // ---------- Historias ----------
 

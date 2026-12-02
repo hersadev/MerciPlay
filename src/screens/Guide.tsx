@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react';
 import { FrLine, Loading, SpeakButton } from '../components/ui';
 import { loadGuide } from '../data/guides';
 import type { GuideSection } from '../types';
-import { UNITS } from '../data';
+import { LESSON_UNIT, UNITS } from '../data';
+import { TENSE_LABEL, VERBS } from '../data/verbs';
+import { ConjTable } from '../components/ConjTable';
 import { goBack, navigate } from '../state/router';
 import { unitVars } from '../engine/contrast';
 
@@ -22,6 +24,7 @@ export function Guide({ unitId }: { unitId: string }) {
     };
   }, [unitId]);
   if (!unit) return null;
+  const verbs = VERBS.filter((v) => LESSON_UNIT[v.lesson].id === unit.id);
   return (
     <div className="page guide" style={unitVars(unit.color)}>
       <header className="guide-top">
@@ -63,6 +66,21 @@ export function Guide({ unitId }: { unitId: string }) {
         </div>
       ))}
       </div>
+
+      {verbs.length > 0 && (
+        <div className="card">
+          <h3>Verbos de esta línea</h3>
+          {verbs.map((v) => (
+            <div key={v.id} className="guide-verb">
+              <div className="guide-verb-head">
+                <strong lang="fr">{v.inf}</strong> <span className="muted">{v.es} · {TENSE_LABEL[v.tense]}</span>
+              </div>
+              <ConjTable verb={v} />
+              <p className="muted small">{v.note}</p>
+            </div>
+          ))}
+        </div>
+      )}
 
       <button type="button" className="card basics-link" onClick={() => navigate('/basicos')}>
         <span aria-hidden="true">👄</span>

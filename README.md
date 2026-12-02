@@ -9,7 +9,7 @@ unidad una **línea** numerada con el color de una línea real (1, 2, 3…) y ca
 **estación** (1·01, 1·02…). Al terminar, un billete *Validé* (o *Sans faute* si no hubo fallos).
 
 **Ahora mismo:** temario de A1 y A2 recorrido · 16 líneas · 112 estaciones · 235 frases ·
-320 palabras de vocabulario · 2 historias · 6 curiosidades · 31 fiestas y temas del calendario
+320 palabras de vocabulario · 53 tablas de conjugación · 2 historias · 6 curiosidades · 31 fiestas y temas del calendario
 francés · 40 expresiones del día.
 
 Recorrer una zona es ver todo su temario, no tener ya ese nivel: un A2 de verdad pide entre 1.500 y
@@ -58,6 +58,13 @@ Cada línea tiene 7 estaciones: 4 lecciones de frases, 2 de **vocabulario** (10 
 del tema cada una, con su artículo para fijar el género) y una **conversación** final. Tiene
 además una **guía** con lo que trabaja («Lo que trabaja esta línea») y la gramática con ejemplos
 que se pueden escuchar.
+
+Las frases van casi siempre en *je*, así que la conjugación se practica aparte. Cuando una lección
+usa un verbo nuevo, presenta su **tabla** (presente, *passé composé*, *imparfait* o futuro), con una
+nota sobre lo que hay que fijarse. Después pide **conjugarlo** con otras personas:
+«*Nous ___ le petit-déjeuner.* (prendre)», una vez eligiendo la forma y otra escribiéndola. Las
+lecciones sin verbos nuevos repasan dos de los ya vistos. Los verbos también entran en el repaso
+espaciado, y la guía de cada línea muestra sus tablas.
 
 Quien ya sabe algo puede **saltar una línea con un examen**: 12 preguntas, con 2 fallos como mucho.
 Sus frases y palabras entran en el repaso repartidas en los días siguientes.
@@ -122,6 +129,21 @@ W('u11-w-epaule', 'l’épaule', 'el hombro', 'Femenino: «une épaule».')
 - Una palabra solo compite con palabras en las opciones: nunca sale entre frases.
 - La tipografía francesa (espacio fino antes de `? ! : ;`) la pone la app; no se escribe a mano.
 
+Las tablas de conjugación están en [src/data/verbs.ts](src/data/verbs.ts), con la lección en la
+que se presenta cada una:
+
+```ts
+V('u5-l2', 'prendre', 'tomar, coger', 'present', 'prends|prends|prend|prenons|prenez|prennent', 'le petit-déjeuner .', 'Nota')
+PC('u10-l1', 'aller', 'ir', 'être', 'allé', 'à Bordeaux .', 'Nota', 'Hier ,')
+```
+
+- Seis formas sin sujeto (je, tu, il, nous, vous, ils); en los pronominales, con su pronombre.
+- Lo que sigue al verbo tiene que valer para las seis personas (sin posesivos ni adjetivos que
+  concuerden). El último argumento, opcional, va delante del sujeto: un marcador de tiempo.
+- En *passé composé* (`PC`) el hueco es el auxiliar y el participio se escribe ya concordado. Con
+  *être* no se usa *on*, porque su participio puede ir en singular o en plural.
+- Una lección presenta como mucho dos verbos.
+
 Al escribir se aceptan las mayúsculas, los apóstrofos rectos o tipográficos y la puntuación de
 cualquier forma. Si solo fallan las tildes, se da por buena pero se avisa: «Ojo con las tildes».
 
@@ -139,6 +161,9 @@ las tildes.
   tiene una única solución (ningún hueco ni ficha forma otra frase del curso).
 - Cada línea tiene 4 lecciones de frases y 2 de vocabulario (de 8 a 10 palabras, una sola ficha
   cada una, con el género en la nota si el artículo no lo dice).
+- Cada tabla de conjugación forma una frase correcta con cada sujeto (con *j’* cuando toca) y
+  cada ejercicio de conjugar tiene una sola respuesta. Las lecciones presentan la tabla antes de
+  pedir el verbo y nunca conjugan uno que aún no se ha visto.
 - Toda palabra de las lecciones tiene significado en [src/data/glossary.ts](src/data/glossary.ts) y
   toda palabra de las historias se puede tocar.
 - Lo del día: algo cada día del año y ninguna expresión repetida en un mes.

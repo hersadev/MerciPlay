@@ -39,6 +39,9 @@ import { buildCuriosityPractice } from '../src/engine/curiosityBuilder';
 import { accentSlip, matchesLine, normalizeFr, spokenMatches, stripAccents } from '../src/engine/answer';
 import { SOUNDS } from '../src/data/basics';
 import { BACKGROUNDS, contrastRatio, inkFor, MIN_CONTRAST, textOn } from '../src/engine/contrast';
+import { VERBS } from '../src/data/verbs';
+import { conjSentence, conjStatId, conjugate, subjectsOf, SUBJECTS, tableRows } from '../src/engine/conjugation';
+import { CONJ_PER_LESSON } from '../src/engine/lessonBuilder';
 
 let errors = 0;
 let checks = 0;
@@ -330,6 +333,41 @@ console.log('• Escribir y hablar');
   for (const p of Object.values(PHRASES)) for (const a of p.accept ?? []) check(matchesLine(p, a), `${p.id}: la alternativa «${a}» no se acepta`);
 }
 
+// ---------- 1b. Tablas de conjugación ----------
+console.log('• Conjugación');
+{
+  check(new Set(VERBS.map((v) => v.id)).size === VERBS.length, 'verbos: hay ids repetidos');
+  for (const v of VERBS) {
+    const lesson = LESSONS.find((l) => l.id === v.lesson);
+    check(lesson?.kind === 'learn', `${v.id}: su lección ${v.lesson} no existe o no es de frases`);
+    check(v.forms.length === 6 && v.forms.every((f) => f.trim() === f && f.length > 0), `${v.id}: necesita seis formas`);
+    check(new Set(v.forms).size >= 3, `${v.id}: pocas formas distintas para elegir`);
+    check(v.es.length > 0 && v.inf.length > 0, `${v.id}: falta el infinitivo o su significado`);
+    check(v.note.length >= 40 && v.note.length <= 200, `${v.id}: la nota debería tener entre 40 y 200 caracteres (${v.note.length})`);
+    check(![v.inf, v.rest, v.lead ?? '', v.pp ?? '', ...v.forms].some((t) => t.includes("'")), `${v.id}: apóstrofo recto`);
+    check(v.tense === 'pc' ? !!(v.aux && v.pp) : !v.aux && !v.pp, `${v.id}: el passé composé (y solo él) lleva auxiliar y participio`);
+    check(/[.?!]$/.test(v.rest), `${v.id}: la frase debe terminar con su signo`);
+    check(!v.lead || /,$/.test(v.lead), `${v.id}: lo que va delante del sujeto termina en coma`);
+    check(tableRows(v).length === 6, `${v.id}: la tabla debe tener seis filas`);
+    // Cada persona y cada sujeto forman una frase, y cada ejercicio tiene una sola respuesta.
+    for (let slot = 0; slot < 6; slot++) {
+      for (const subject of subjectsOf(v, slot)) {
+        const s = conjSentence(v, slot, subject);
+        const text = normalizeFr(frText(s.line));
+        check(text === normalizeFr(`${s.before}${s.elided ? '' : ' '}${s.answer} ${s.after}`), `${v.id}: la frase no cuadra con el hueco (${text})`);
+        check(!/\bje [aeiouhéèêâîôû]/i.test(text), `${v.id}: falta la elisión en «${text}»`);
+      }
+    }
+    check(subjectsOf(v, 2).length >= 2, `${v.id}: faltan sujetos para il`);
+    // Cada persona, para elegir y para escribir (checkExercise está más abajo).
+    for (let slot = 0; slot < 6; slot++)
+      for (const write of [false, true]) for (let seed = 1; seed <= 4; seed++) checkExercise(conjugate(v, write, seeded(seed * 7 + slot), slot), `${v.id}/${slot}`);
+  }
+  // Las tablas que se presentan en una lección se aprenden en orden: ninguna antes de la línea 2.
+  check(VERBS.every((v) => LESSON_UNIT[v.lesson].id !== 'u1'), 'verbos: la línea 1 no conjuga');
+  check(SUBJECTS.flat().length === 9, 'conjugación: faltan sujetos');
+}
+
 // ---------- 2. Generación de lecciones ----------
 console.log('• Generación de ejercicios');
 function correctValue(ex: Exercise): unknown {
@@ -340,6 +378,7 @@ function correctValue(ex: Exercise): unknown {
     case 'build': case 'dictation': return wordTokens(ex.line);
     case 'trueFalse': return ex.answer;
     case 'write': return frText(ex.line);
+    case 'conjugate': return ex.answer;
     default: return undefined;
   }
 }
@@ -404,6 +443,18 @@ function checkExercise(ex: Exercise, where: string) {
       check(!SELF_GRADED.includes(ex.fallback.type) && ex.fallback.type !== 'speak', `${where} speak: la alternativa debe corregirse`);
       checkExercise(ex.fallback, `${where}>alternativa`);
       break;
+    case 'conjugate': {
+      check(ex.phraseId === conjStatId(ex.verb) && ex.answer === ex.verb.forms[ex.slot], `${where} conjugate: respuesta o id mal`);
+      const wrong = [...new Set(ex.verb.forms)].filter((f) => f !== ex.answer);
+      if (ex.options) {
+        check(ex.options.length === 3 && new Set(ex.options).size === 3 && ex.options.includes(ex.answer), `${where} conjugate: opciones repetidas, escasas o sin la respuesta`);
+        check(ex.options.filter((o) => o !== ex.answer).every((o) => !isCorrect(ex, o)), `${where} conjugate: otra opción también es correcta`);
+      } else {
+        check(isCorrect(ex, stripAccents(ex.answer)) && isCorrect(ex, ex.answer.toUpperCase()), `${where} conjugate: sin tildes o en mayúsculas debería aceptarse`);
+        check(wrong.every((f) => !isCorrect(ex, f)), `${where} conjugate: se acepta la forma de otra persona`);
+      }
+      break;
+    }
     case 'match':
       check(ex.pairs.length >= 3, `${where} match: pocas parejas`);
       check(new Set(ex.pairs.map((p) => p.es)).size === ex.pairs.length, `${where} match: parejas ambiguas`);
@@ -419,7 +470,26 @@ for (const l of LESSONS) {
     const all = seed % 4 === 0;
     const exs = buildLesson(l, { audio: seed % 2 === 0, speak: all, write: seed % 4 !== 1, rng: seeded(seed) });
     check(exs.length > 0, `${l.id}: lección vacía`);
-    if (l.kind !== 'conversation') check(exs.length >= 8 && exs.length <= 26, `${l.id}: ${exs.length} ejercicios (esperado 8–26)`);
+    if (l.kind !== 'conversation') check(exs.length >= 8 && exs.length <= 28, `${l.id}: ${exs.length} ejercicios (esperado 8–28)`);
+    if (l.kind === 'learn') {
+      // Conjugar: cada verbo nuevo con su tabla y su ejercicio; sin verbos nuevos, repaso de los vistos.
+      const fresh = VERBS.filter((v) => v.lesson === l.id);
+      const known = VERBS.filter((v) => LESSONS.findIndex((x) => x.id === v.lesson) < LESSONS.indexOf(l));
+      const tables = exs.filter((e) => e.type === 'conjTable');
+      const conj = exs.filter((e) => e.type === 'conjugate');
+      check(tables.length === fresh.length && fresh.every((v) => tables.some((e) => e.type === 'conjTable' && e.verb === v)), `${l.id}: falta la tabla de algún verbo nuevo`);
+      const expected = fresh.length ? CONJ_PER_LESSON : Math.min(known.length, CONJ_PER_LESSON);
+      check(fresh.length <= CONJ_PER_LESSON, `${l.id}: presenta más verbos de los que practica`);
+      check(conj.length === expected, `${l.id}: ${conj.length} ejercicios de conjugar (esperados ${expected})`);
+      check(fresh.every((v) => conj.some((e) => e.type === 'conjugate' && e.verb === v)), `${l.id}: algún verbo nuevo no se practica`);
+      check(!fresh.length || conj.every((e) => e.type === 'conjugate' && fresh.includes(e.verb)), `${l.id}: con verbos nuevos, se practican ellos`);
+      check(conj.length < 2 || (conj[0].type === 'conjugate' && conj[1].type === 'conjugate' && (conj[0].verb !== conj[1].verb || conj[0].slot !== conj[1].slot)), `${l.id}: dos veces la misma pregunta de conjugar`);
+      if (seed % 4 !== 1 && conj.length === CONJ_PER_LESSON) check(conj.filter((e) => e.type === 'conjugate' && !e.options).length === 1, `${l.id}: con teclado, una forma se escribe`);
+      check(conj.every((e) => e.type === 'conjugate' && (fresh.includes(e.verb) || known.includes(e.verb))), `${l.id}: conjuga un verbo que aún no se ha visto`);
+      // La tabla va antes que cualquier ejercicio de su verbo.
+      for (const e of conj) if (e.type === 'conjugate' && fresh.includes(e.verb)) check(exs.indexOf(e) > exs.findIndex((t) => t.type === 'conjTable' && t.verb === e.verb), `${l.id}: se conjuga ${e.verb.id} antes de ver su tabla`);
+      if (seed % 4 === 1) check(conj.every((e) => e.type === 'conjugate' && e.options), `${l.id}: sin teclado no se escribe`);
+    }
     if (l.kind !== 'conversation' && all) check(exs.some((e) => e.type === 'speak'), `${l.id}: falta el ejercicio de hablar`);
     if (l.kind === 'vocab') {
       check(exs.filter((e) => e.type === 'write').length === (seed % 4 !== 1 ? 2 : 0), `${l.id}: deberían salir dos palabras para escribir`);
@@ -438,7 +508,7 @@ for (const l of LESSONS) {
     generated += exs.length;
   }
 }
-for (const t of ['intro', 'pickMeaning', 'pickFrench', 'listen', 'build', 'fill', 'dictation', 'trueFalse', 'match', 'respond', 'conversation', 'write', 'speak'])
+for (const t of ['intro', 'pickMeaning', 'pickFrench', 'listen', 'build', 'fill', 'dictation', 'trueFalse', 'match', 'respond', 'conversation', 'write', 'speak', 'conjTable', 'conjugate'])
   check(seenTypes.has(t), `ninguna lección genera ejercicios de tipo ${t}`);
 const allDone = Object.fromEntries(LESSONS.map((l) => [l.id, true]));
 for (let seed = 1; seed <= 40; seed++) {
@@ -759,6 +829,13 @@ console.log('• Repaso de todo lo aprendido');
   const everything = Object.fromEntries([...LESSONS, ...CURIOSITIES].map((l) => [l.id, rec]));
   const rids = reviewIds(everything);
   check(rids.some((id) => /^c\d+-\d+$/.test(id)) && rids.some((id) => PHRASES[id]), 'el repaso debe incluir frases y curiosidades');
+  check(VERBS.every((v) => rids.includes(conjStatId(v))), 'el repaso debe incluir los verbos de las tablas vistas');
+  {
+    const lesson = VERBS[0].lesson;
+    const got = reviewIds({ [lesson]: rec }).filter((id) => id.startsWith('conj-'));
+    const want = VERBS.filter((v) => v.lesson === lesson).map(conjStatId);
+    check(JSON.stringify(got) === JSON.stringify(want), 'el repaso solo debe incluir los verbos de las lecciones hechas');
+  }
   check(new Set(rids).size === rids.length, 'el repaso no debe repetir ids');
   // Cada cosa que puede repasarse tiene un ejercicio que se puede resolver.
   for (const [i, id] of rids.entries()) {
@@ -889,7 +966,7 @@ check(new Set(UNITS.map((u) => u.color.toLowerCase())).size === UNITS.length, 'c
   }
 }
 
-console.log(`\n${UNITS.length} líneas · ${LESSONS.length} lecciones · ${Object.keys(PHRASES).length - WORD_IDS.size} frases · ${WORD_IDS.size} palabras de vocabulario · ${STORIES.length} historias · ${generated} ejercicios generados · ${checks} comprobaciones`);
+console.log(`\n${UNITS.length} líneas · ${LESSONS.length} lecciones · ${Object.keys(PHRASES).length - WORD_IDS.size} frases · ${WORD_IDS.size} palabras de vocabulario · ${VERBS.length} tablas de conjugación · ${STORIES.length} historias · ${generated} ejercicios generados · ${checks} comprobaciones`);
 if (errors) {
   console.error(`✗ ${errors} errores`);
   process.exit(1);

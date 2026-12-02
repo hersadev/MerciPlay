@@ -1144,6 +1144,29 @@ kbd {
 .accent-key:disabled { opacity: 0.5; cursor: default; }
 .accent-slip { display: block; margin-top: 4px; color: var(--kin); font-weight: 600; }
 
+/* ---------- Conjugar ---------- */
+.write-input-short { text-align: center; }
+.conj-prompt { margin: 0; text-align: center; font-size: 1.05rem; }
+.conj-prompt b { font-size: 1.15rem; }
+.conj-tense { color: var(--muted); font-weight: 600; font-size: 0.9rem; }
+.conj-head { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.conj-inf { font-size: 1.9rem; font-weight: 800; }
+/* El singular a la izquierda y el plural a la derecha, como en los libros. */
+.conj-table {
+  list-style: none; margin: 0; padding: 0; width: 100%;
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto); grid-auto-flow: column; gap: 6px;
+}
+.conj-row {
+  width: 100%; text-align: left; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--card);
+  color: var(--ink); font-size: 1rem; line-height: 1.3;
+}
+.conj-row:active { background: var(--ai-bg); }
+.conj-row.on { border-color: var(--matcha); background: var(--matcha-bg); }
+.conj-who { color: var(--muted); }
+.conj-form { font-weight: 700; }
+.guide-verb { border-top: 1px dashed var(--line-strong); padding-top: 10px; margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.guide-verb p { margin: 0; }
+
 /* Marcas con emoji */
 .basics-prompt-mark { flex: none; font-size: 1.7rem; line-height: 1.2; }
 .seal-red { color: var(--shu); }

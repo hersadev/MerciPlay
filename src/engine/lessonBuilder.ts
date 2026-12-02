@@ -1,8 +1,10 @@
 import { FUNCTION_GLOSS } from '../data/glossary';
-import { LESSON_UNIT, LESSONS, PHRASES, PHRASE_UNIT, isWord, lessonById, phrasesBefore, resolve } from '../data';
+import { LESSON_UNIT, LESSONS, PHRASES, PHRASE_UNIT, isWord, lessonById, lessonIndex, phrasesBefore, resolve } from '../data';
+import { VERBS } from '../data/verbs';
 import { frText, wordTokens } from '../data/line';
 import type { Conversation, Exercise, Lesson, Line, Phrase, ResolvedConversation, Respond, Token, Unit } from '../types';
 import { matchesLine } from './answer';
+import { conjugate, slots, verbOfStat } from './conjugation';
 import type { PhraseStat } from './progress';
 import { dayKey } from './dates';
 import { sample, shuffle, weightedSample, type Rng } from './random';
@@ -296,11 +298,40 @@ export function buildLesson(lesson: Lesson, opts: BuildOptions): Exercise[] {
   const reviewOpts = toWrite.length ? { ...opts, write: false } : opts;
   for (const p of sample(reviewOthers.length >= 2 ? reviewOthers : reviewPool, 2, rng)) practice.push(practiceExercise(p, preferred, reviewOpts, rng));
 
+  // Conjugar: las tablas nuevas se presentan tras las frases y se practican con otras personas.
+  const { tables, drills } = conjugationFor(lesson, opts, rng);
+  practice.push(...drills);
+
   // 3) Parejas y, para terminar, situaciones de diálogo.
   const pairs = match([...fresh, ...sample(reviewPool, Math.max(0, 5 - fresh.length), rng)], rng);
   const respond = (lesson.respond ?? []).map((r) => resolveRespond(r, rng));
 
-  return [...intro, ...shuffle(practice, rng), ...(pairs.type === 'match' && pairs.pairs.length >= 3 ? [pairs] : []), ...respond];
+  return [...intro, ...tables, ...shuffle(practice, rng), ...(pairs.type === 'match' && pairs.pairs.length >= 3 ? [pairs] : []), ...respond];
+}
+
+/** Ejercicios de conjugar en cada lección de frases (si ya hay verbos vistos). */
+export const CONJ_PER_LESSON = 2;
+
+/**
+ * Conjugación de una lección de frases: dos ejercicios, uno de elegir la forma y otro de
+ * escribirla (si el teclado está activado). Si la lección presenta verbos, antes va la tabla de
+ * cada uno y los ejercicios son de ellos, con personas distintas; si no, repasan verbos ya
+ * vistos, de esta línea si los hay.
+ */
+function conjugationFor(lesson: Lesson, opts: BuildOptions, rng: Rng): { tables: Exercise[]; drills: Exercise[] } {
+  const fresh = VERBS.filter((v) => v.lesson === lesson.id);
+  const idx = lessonIndex(lesson.id);
+  const known = VERBS.filter((v) => lessonIndex(v.lesson) < idx);
+  const unit = LESSON_UNIT[lesson.id].id;
+  const own = known.filter((v) => LESSON_UNIT[v.lesson].id === unit);
+  const verbs = fresh.length
+    ? [...shuffle(fresh, rng), ...sample(fresh, CONJ_PER_LESSON, rng)].slice(0, CONJ_PER_LESSON)
+    : [...shuffle(own, rng), ...shuffle(known.filter((v) => !own.includes(v)), rng)].slice(0, CONJ_PER_LESSON);
+  const persons = slots(CONJ_PER_LESSON, rng);
+  return {
+    tables: fresh.map((verb) => ({ type: 'conjTable', verb })),
+    drills: verbs.map((v, i) => conjugate(v, !!opts.write && i === 1, rng, persons[i])),
+  };
 }
 
 /**
@@ -341,6 +372,8 @@ export function buildPractice(
 /** El ejercicio de repaso de cualquier cosa aprendida, según su id. */
 function reviewExercise(id: string, learned: Phrase[], opts: BuildOptions, rng: Rng): Exercise | null {
   if (PHRASES[id]) return practiceExercise(PHRASES[id], learned, opts, rng);
+  const verb = verbOfStat(id);
+  if (verb) return conjugate(verb, !!opts.write && rng() < 0.5, rng);
   return curiosityReviewExercise(id, { audio: opts.audio, rng });
 }
 
@@ -427,6 +460,8 @@ export function isCorrect(ex: Exercise, value: unknown): boolean {
       return value === ex.line.tokens[ex.blank].fr;
     case 'write':
       return typeof value === 'string' && matchesLine(ex.line, value);
+    case 'conjugate':
+      return ex.options ? value === ex.answer : typeof value === 'string' && matchesLine(formLine(ex.answer), value);
     case 'build':
     case 'dictation': {
       const chosen = (value as Token[] | undefined) ?? [];
@@ -451,8 +486,12 @@ export function solutionOf(ex: Exercise): Line | string | null {
     case 'dictation':
     case 'trueFalse':
     case 'write':
+    case 'conjugate':
       return ex.line;
     default:
       return null;
   }
 }
+
+/** Una forma verbal como línea, para corregirla como lo escrito (sin mayúsculas y con tildes indulgentes). */
+export const formLine = (fr: string): Line => ({ tokens: [{ fr }], es: '' });

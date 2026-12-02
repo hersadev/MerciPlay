@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ExerciseView, MutedIcon } from '../components/Exercises';
 import { FrLine, Segments, Sheet, SpeakButton, SpeakerIcon } from '../components/ui';
-import { isCorrect, solutionOf, withoutAudio, withoutMic } from '../engine/lessonBuilder';
+import { formLine, isCorrect, solutionOf, withoutAudio, withoutMic } from '../engine/lessonBuilder';
 import { accentSlip } from '../engine/answer';
 import { frText } from '../data/line';
 import { AUDIO_PAUSE_MINUTES, type PhraseStat, type SessionResult, type SessionSummary } from '../engine/progress';
@@ -282,7 +282,14 @@ export function Session({
 
   const solution = status === 'wrong' ? solutionOf(item.ex) : null;
   // Escrita bien salvo por las tildes: vale, pero se enseña cómo se escribe.
-  const slip = status === 'correct' && item.ex.type === 'write' && typeof value === 'string' && accentSlip(item.ex.line, value) ? item.ex.line : null;
+  const slip =
+    status !== 'correct' || typeof value !== 'string'
+      ? null
+      : item.ex.type === 'write' && accentSlip(item.ex.line, value)
+        ? item.ex.line
+        : item.ex.type === 'conjugate' && !item.ex.options && accentSlip(formLine(item.ex.answer), value)
+          ? item.ex.line
+          : null;
   /** La frase en francés del ejercicio, para escucharla después de comprobar. */
   const heard: Line | null =
     'line' in item.ex
