@@ -8,8 +8,8 @@ La ruta es un plano de metro de París: cada nivel del MCER es una **zona** (A1,
 unidad una **línea** numerada con el color de una línea real (1, 2, 3…) y cada lección una
 **estación** (1·01, 1·02…). Al terminar, un billete *Validé* (o *Sans faute* si no hubo fallos).
 
-**Ahora mismo:** zona A1 con 4 líneas · 20 estaciones · 57 frases · 2 historias · 6 curiosidades ·
-31 fiestas y temas del calendario francés · 40 expresiones del día.
+**Ahora mismo:** zona A1 completa con 8 líneas · 40 estaciones · 115 frases · 2 historias ·
+6 curiosidades · 31 fiestas y temas del calendario francés · 40 expresiones del día.
 
 ```bash
 npm install
@@ -36,6 +36,10 @@ Cada `push` a `main` comprueba tipos, ejecuta `verify`, compila y publica en Git
 | 2 | *Je m’appelle…* | Nombre, origen, idiomas, a qué te dedicas | *être*, verbos en -er, elisión, masculino y femenino, preguntas |
 | 3 | *Au café* | Pedir, preguntar el precio, pagar | artículos, partitivo, *ne… pas*, pedir con educación, *avoir faim* |
 | 4 | *Ma famille* | Familia, edades, descripciones | *avoir*, posesivos, números, concordancia del adjetivo |
+| 5 | *Ma journée* | La hora, la rutina de la mañana a la noche | la hora con *il est*, verbos pronominales, *à* + hora, *le lundi*, *d’abord / ensuite* |
+| 6 | *En ville* | Preguntar dónde está algo, indicaciones, el metro | *aller*, *au / à la / aux*, *il y a*, imperativo, *il faut* |
+| 7 | *Faire les courses* | El mercado, ropa y colores, tallas y precios | *ce / cet / cette / ces*, cantidades con *de*, concordancia de los colores, *trop / très / assez* |
+| 8 | *Le week-end* | Gustos, deportes y aficiones, el tiempo, planes | *aimer* + infinitivo, *jouer à / de*, *faire de*, *il fait*, futuro próximo |
 
 Cada línea tiene 4 lecciones y una **conversación** final, y una **guía** con lo que trabaja
 («Lo que trabaja esta línea») y la gramática con ejemplos que se pueden escuchar.
@@ -45,12 +49,45 @@ Sus frases entran en el repaso repartidas en los días siguientes.
 
 ### Hoja de ruta
 
-| Zona | Qué falta | Gramática prevista |
+La zona A1 está completa. Lo siguiente, por zonas (cada tema es una línea con 4 estaciones y una
+conversación):
+
+**A2**
+
+| Línea | Situación | Gramática prevista |
 |---|---|---|
-| **A1** | Rutina y horas, la ciudad, compras, el tiempo libre | presente de los verbos frecuentes, *aller* / *faire*, futuro próximo, preguntas |
-| **A2** | Viajes, salud, vivienda, recuerdos, planes | *passé composé* (con *avoir* y *être*), *imparfait*, futuro simple, COD / COI, *y* / *en*, comparativos |
-| **B1** | Trabajo, opiniones, noticias, problemas y quejas | subjuntivo presente, condicional, *plus-que-parfait*, relativos (*qui, que, dont, où*), estilo indirecto, conectores |
-| **B2** | Debate, argumentación, textos formales, preparación del DELF | voz pasiva, gerundio, concordancia de tiempos, cartas formales, matices y registro, comprensión de textos largos |
+| *En voyage* | Tren, hotel, equipaje, problemas en el viaje | *passé composé* con *avoir* |
+| *Le week-end dernier* | Contar lo que hiciste | *passé composé* con *être*, concordancia del participio |
+| *Chez le médecin* | Síntomas, farmacia, pedir cita | *avoir mal à*, *il faut*, imperativo con pronombres |
+| *Chercher un appart* | Vivienda, habitaciones, muebles, el casero | comparativos y superlativos, *depuis* |
+| *Quand j’étais petit* | La infancia, cómo era todo antes | *imparfait* (descripción y costumbres) |
+| *Au restaurant* | Reservar, la carta, quejarse con educación | COD y COI (*le, la, lui, leur*), *en* |
+| *Les projets* | Planes, el año que viene, sueños realistas | futuro simple, *si* + presente |
+| *Raconter une histoire* | Una anécdota con su contexto | *imparfait* frente a *passé composé*, *y* |
+
+**B1**
+
+| Línea | Situación | Gramática prevista |
+|---|---|---|
+| *Chercher du travail* | Currículum, entrevista, tu experiencia | condicional de cortesía, *depuis / il y a / pendant* |
+| *Au bureau* | Correos, reuniones, pedir algo a un compañero | relativos *qui, que, dont, où*, registro formal |
+| *À mon avis* | Dar tu opinión, estar de acuerdo o no | subjuntivo tras *il faut que* y *je ne pense pas que* |
+| *Ça ne va pas !* | Reclamaciones en tiendas, bancos y compañías | *plus-que-parfait*, estilo indirecto en presente |
+| *Les infos* | Contar una noticia y lo que dijo alguien | estilo indirecto en pasado, conectores |
+| *Et si… ?* | Hipótesis y deseos | *si* + *imparfait* → condicional, *j’aimerais que* + subjuntivo |
+| *La planète* | Ecología y costumbres | causa y consecuencia (*grâce à, à cause de, si bien que*) |
+| *Ciné et lecture* | Recomendar una película o un libro | *lequel / auquel*, *ce qui / ce que* |
+
+**B2**
+
+| Línea | Situación | Gramática prevista |
+|---|---|---|
+| *Débattre* | Debatir y conceder | *bien que* + subjuntivo, *même si*, *avoir beau* |
+| *Faits divers* | Sucesos y prensa | voz pasiva, nominalización |
+| *Si j’avais su…* | Arrepentimientos | condicional pasado, *si* + *plus-que-parfait* |
+| *Lettre formelle* | Cartas de reclamación y solicitudes | fórmulas fijas, concordancia de tiempos |
+| *Argumenter* | Ventajas e inconvenientes | gerundio, conectores (*en revanche, d’ailleurs, or*) |
+| *Objectif DELF* | Simulacro por pruebas | comprensión de textos largos, *essai argumenté*, entrevista |
 
 ## Cómo se escriben las frases
 
