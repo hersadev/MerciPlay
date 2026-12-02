@@ -1,0 +1,125 @@
+/**
+ * Significado de las palabras de las lecciones, para la lista de vocabulario. Completa lo que
+ * no sale de una frase de una sola palabra ni del glosario de las historias (ver engine/vocab.ts).
+ *
+ * La clave es la ficha tal como aparece, en minúscula y con apóstrofo recto (conjugada si lo
+ * está), así que el significado dice también la forma: «llamarse (yo me llamo)».
+ * `npm run verify` comprueba que ninguna palabra del curso se queda sin significado.
+ */
+export const GLOSSARY: Record<string, string> = {
+  // Línea 1 · Saludos
+  va: 'ir (él va); en «ça va», ¿qué tal?',
+  merci: 'gracias',
+  comment: 'cómo',
+  'allez-vous': 'va usted (de aller, ir)',
+  beaucoup: 'mucho',
+  rien: 'nada',
+  revoir: 'volver a ver; en «au revoir», adiós',
+  bonne: 'buena',
+  journée: 'día (la jornada entera)',
+  bientôt: 'pronto',
+  demain: 'mañana',
+
+  // Línea 2 · Presentarse
+  "m'appelle": 'me llamo (de s’appeler)',
+  "t'appelles": 'te llamas (de s’appeler)',
+  "s'appelle": 'se llama (de s’appeler)',
+  lucía: 'Lucía (nombre)',
+  carmen: 'Carmen (nombre)',
+  viens: 'vengo, vienes (de venir)',
+  "d'où": 'de dónde',
+  espagnol: 'español',
+  madrid: 'Madrid',
+  "j'habite": 'vivo (de habiter)',
+  séville: 'Sevilla',
+  parle: 'hablo (de parler)',
+  parles: 'hablas (de parler)',
+  peu: 'poco',
+  français: 'francés',
+  anglais: 'inglés',
+  "j'apprends": 'aprendo (de apprendre)',
+  "qu'est-ce": 'qué (en «qu’est-ce que…?»)',
+  fais: 'hago, haces (de faire)',
+  dans: 'en, dentro de',
+  vie: 'vida',
+  étudiant: 'estudiante',
+  travaille: 'trabajo (de travailler)',
+  hôtel: 'hotel',
+  toi: 'tú (tras preposición o solo: «et toi ?»)',
+
+  // Línea 3 · En el café
+  voudrais: 'querría, quisiera (de vouloir)',
+  café: 'café',
+  "s'il vous plaît": 'por favor (de usted)',
+  croissant: 'cruasán',
+  jus: 'zumo',
+  "d'orange": 'de naranja',
+  pour: 'para',
+  moi: 'yo, mí (forma tónica)',
+  thé: 'té',
+  matin: 'mañana (parte del día)',
+  bois: 'bebo, bebes (de boire)',
+  'de la': 'partitivo femenino: «algo de»',
+  limonade: 'gaseosa, limonada',
+  lait: 'leche',
+  "l'addition": 'la cuenta',
+  "c'est": 'es, está (ce + est)',
+  combien: 'cuánto',
+  peux: 'puedo, puedes (de pouvoir)',
+  payer: 'pagar',
+  par: 'por, con (par carte: con tarjeta)',
+  carte: 'tarjeta; también carta',
+  gardez: 'quédese, guarde (de garder)',
+  monnaie: 'cambio, monedas',
+  table: 'mesa',
+  deux: 'dos',
+  "j'ai": 'tengo (de avoir)',
+  faim: 'hambre',
+  soif: 'sed',
+  délicieux: 'delicioso, buenísimo',
+
+  // Línea 4 · Familia
+  frère: 'hermano',
+  sœurs: 'hermanas',
+  sœur: 'hermana',
+  mère: 'madre',
+  père: 'padre',
+  médecin: 'médico',
+  quel: 'qué, cuál (masculino)',
+  âge: 'edad',
+  'vingt-cinq': 'veinticinco',
+  ans: 'años',
+  trente: 'treinta',
+  marié: 'casado',
+  enfants: 'hijos, niños',
+  fille: 'hija; también chica',
+  fils: 'hijo',
+  "n'ai": 'no tengo (ne + ai)',
+  "d'enfants": 'de hijos (tras negación)',
+  grand: 'alto, grande',
+  brun: 'moreno',
+  sympa: 'majo, simpático',
+  parents: 'padres',
+  retraite: 'jubilación',
+  yeux: 'ojos',
+  bleus: 'azules',
+};
+
+/**
+ * Palabras gramaticales (artículos, pronombres, preposiciones, formas de être y avoir): no
+ * salen en la lista de vocabulario, pero se pueden tocar en las historias.
+ */
+export const FUNCTION_GLOSS: Record<string, string> = {
+  je: 'yo', "j'": 'yo (ante vocal)', tu: 'tú', il: 'él', elle: 'ella', on: 'se, nosotros (coloquial)', nous: 'nosotros',
+  vous: 'vosotros, usted', ils: 'ellos', elles: 'ellas', me: 'me', "m'": 'me (ante vocal)', te: 'te', "t'": 'te (ante vocal)',
+  se: 'se', "s'": 'se (ante vocal)', le: 'el; lo', la: 'la', "l'": 'el, la (ante vocal)', les: 'los, las', un: 'un', une: 'una',
+  des: 'unos, unas', du: 'del; algo de (partitivo)', de: 'de', "d'": 'de (ante vocal)', au: 'al, en el', aux: 'a los, en los',
+  à: 'a, en', en: 'en; de eso', y: 'allí', et: 'y', ou: 'o', mais: 'pero', que: 'que', "qu'": 'que (ante vocal)', qui: 'quién, que',
+  ne: 'no (con pas)', "n'": 'no (ante vocal)', pas: 'no (con ne)', ce: 'este, ese; ello', "c'": 'ello (ante vocal)', ça: 'eso',
+  cette: 'esta, esa', ces: 'estos, esos', mon: 'mi', ma: 'mi', mes: 'mis', ton: 'tu', ta: 'tu', tes: 'tus', son: 'su; son (de être)',
+  sa: 'su', ses: 'sus', notre: 'nuestro', votre: 'vuestro, su (de usted)', nos: 'nuestros', vos: 'vuestros, sus (de usted)',
+  leur: 'su (de ellos)', leurs: 'sus (de ellos)', est: 'es, está (de être)', suis: 'soy, estoy (de être)', es: 'eres, estás (de être)',
+  sont: 'son, están (de être)', sommes: 'somos, estamos (de être)', êtes: 'sois, es usted (de être)', a: 'tiene (de avoir)',
+  ai: 'tengo (de avoir)', as: 'tienes (de avoir)', ont: 'tienen (de avoir)', avez: 'tenéis, tiene usted (de avoir)',
+  avons: 'tenemos (de avoir)', très: 'muy', bien: 'bien', oui: 'sí', non: 'no',
+};

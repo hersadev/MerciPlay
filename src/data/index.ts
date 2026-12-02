@@ -1,0 +1,106 @@
+import type { Cefr, Lesson, Line, LineRef, LineText, Phrase, Unit } from '../types';
+import { u1 } from './units/u1';
+import { u2 } from './units/u2';
+import { u3 } from './units/u3';
+import { u4 } from './units/u4';
+
+/** Las líneas de la ruta, en orden. Cada una pertenece a un nivel del MCER (A1, A2, B1, B2). */
+export const UNITS: Unit[] = [u1, u2, u3, u4];
+
+/** Los niveles en orden, con lo que significa cada uno. */
+export const LEVELS: { id: Cefr; name: string; detail: string }[] = [
+  { id: 'A1', name: 'Acceso', detail: 'Presentarte, pedir lo básico y entender frases muy cotidianas.' },
+  { id: 'A2', name: 'Plataforma', detail: 'Contar lo que has hecho, hablar de tu entorno y resolver gestiones sencillas.' },
+  { id: 'B1', name: 'Umbral', detail: 'Desenvolverte en casi cualquier situación de viaje, contar experiencias y dar tu opinión con razones.' },
+  { id: 'B2', name: 'Avanzado', detail: 'Argumentar con matices, entender textos complejos y hablar con nativos con fluidez.' },
+];
+
+/** Cada unidad es una línea de metro numerada: 1, 2, 3… */
+export const lineNumber = (unitIdx: number) => String(unitIdx + 1);
+
+/**
+ * Frases de todas las líneas por id. Se rellena al cargar el texto (loadLines): la ruta solo
+ * necesita el esqueleto de cada línea, y el texto se descarga aparte, antes de la primera lección.
+ */
+export const PHRASES: Record<string, Phrase> = {};
+export const PHRASE_UNIT: Record<string, string> = {};
+
+const TEXT: Record<string, () => Promise<{ default: LineText }>> = {
+  u1: () => import('./units/u1.text'),
+  u2: () => import('./units/u2.text'),
+  u3: () => import('./units/u3.text'),
+  u4: () => import('./units/u4.text'),
+};
+
+let loading: Promise<void> | null = null;
+let ready = false;
+/** Ya está cargado el texto de las líneas (se puede generar cualquier lección). */
+export const linesReady = () => ready;
+
+/**
+ * Carga el texto de todas las líneas y lo pone en su sitio (PHRASES, las frases de cada línea,
+ * las respuestas y los diálogos de cada lección). Se carga todo junto porque una lección usa
+ * frases de las líneas anteriores y de las demás como opciones incorrectas, y el repaso las
+ * mezcla. Llamarla varias veces no repite nada.
+ */
+export function loadLines(): Promise<void> {
+  loading ??= Promise.all(UNITS.map((u) => TEXT[u.id]().then((m) => m.default))).then(
+    (texts) => {
+      if (ready) return;
+      texts.forEach((text, i) => {
+        const unit = UNITS[i];
+        unit.phrases = text.phrases;
+        for (const p of text.phrases) {
+          PHRASES[p.id] = p;
+          PHRASE_UNIT[p.id] = unit.id;
+        }
+        for (const l of unit.lessons) {
+          if (text.respond[l.id]) l.respond = text.respond[l.id];
+          if (l.conversation) l.conversation.turns = text.turns[l.id] ?? [];
+        }
+      });
+      ready = true;
+    },
+    (e) => {
+      loading = null; // sin conexión: se reintenta la próxima vez
+      throw e;
+    },
+  );
+  return loading;
+}
+
+/** Todas las lecciones en el orden del camino. */
+export const LESSONS: Lesson[] = UNITS.flatMap((u) => u.lessons);
+export const LESSON_UNIT: Record<string, Unit> = {};
+for (const unit of UNITS) for (const l of unit.lessons) LESSON_UNIT[l.id] = unit;
+
+export const lessonById = (id: string) => LESSONS.find((l) => l.id === id);
+export const lessonIndex = (id: string) => LESSONS.findIndex((l) => l.id === id);
+
+export function resolve(ref: LineRef): Line {
+  if (typeof ref !== 'string') return ref;
+  const p = PHRASES[ref];
+  if (!p) throw new Error(`Frase desconocida: ${ref}`);
+  return p;
+}
+
+/** Ids de frases presentadas en las lecciones anteriores a `lessonId`. */
+export function phrasesBefore(lessonId: string): string[] {
+  const out: string[] = [];
+  for (const l of LESSONS) {
+    if (l.id === lessonId) break;
+    out.push(...(l.phrases ?? []));
+  }
+  return out;
+}
+
+/** Ids de frases presentadas en las lecciones completadas. */
+export function learnedPhrases(completed: Record<string, unknown>): string[] {
+  return LESSONS.filter((l) => completed[l.id]).flatMap((l) => l.phrases ?? []);
+}
+
+/**
+ * Todo lo que se carga aparte y hace falta para estudiar: el texto de las líneas. Lo que genera
+ * ejercicios o muestra francés espera a esto (NeedsContent); se precarga al abrir la app.
+ */
+export const loadContent = loadLines;

@@ -1,0 +1,29 @@
+import type { Unit } from '../../types';
+
+/* Esqueleto de la línea; el texto está en u4.text.ts. */
+export const u4: Unit = {
+  id: 'u4',
+  title: 'Familia',
+  titleFr: 'Ma famille',
+  description: 'Habla de tu familia, di cuántos años tienes y describe a la gente.',
+  color: '#cf009e',
+  level: 'A1',
+  can: ['Hablar de mi familia', 'Decir y preguntar la edad (avoir)', 'Usar mon, ma, mes', 'Describir a una persona', 'La negación con pas de'],
+  phrases: [],
+  lessons: [
+    { id: 'u4-l1', title: 'Mi familia', kind: 'learn', phrases: ['u4-freres', 'u4-mamere', 'u4-monpere'] },
+    { id: 'u4-l2', title: 'La edad', kind: 'learn', phrases: ['u4-quelage', 'u4-vingtcinq', 'u4-trente'] },
+    { id: 'u4-l3', title: 'Pareja e hijos', kind: 'learn', phrases: ['u4-marie', 'u4-enfants', 'u4-fille', 'u4-pasdenfants'] },
+    { id: 'u4-l4', title: 'Describir', kind: 'learn', phrases: ['u4-grand', 'u4-sympa', 'u4-retraite', 'u4-yeux'] },
+    {
+      id: 'u4-c',
+      title: 'Las fotos del móvil',
+      kind: 'conversation',
+      conversation: {
+        scene: 'Estás en casa de tu amiga Sophie. Ve una foto en tu móvil y te pregunta quién es.',
+        partner: { name: 'Sophie', avatar: '👩', voice: 'f' },
+        turns: [],
+      },
+    },
+  ],
+};

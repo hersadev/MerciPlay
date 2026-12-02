@@ -1,0 +1,19 @@
+import type { GuideSection } from '../types';
+
+/**
+ * Guías de gramática de cada línea. Solo se leen en la pantalla Guía, así que cada una va en
+ * su propio fichero (guides/<id>.ts) y se descarga al abrirla.
+ */
+const GUIDES: Record<string, () => Promise<{ default: GuideSection[] }>> = {
+  u1: () => import('./guides/u1'),
+  u2: () => import('./guides/u2'),
+  u3: () => import('./guides/u3'),
+  u4: () => import('./guides/u4'),
+};
+
+export const hasGuide = (unitId: string) => unitId in GUIDES;
+
+export async function loadGuide(unitId: string): Promise<GuideSection[]> {
+  const load = GUIDES[unitId];
+  return load ? (await load()).default : [];
+}
