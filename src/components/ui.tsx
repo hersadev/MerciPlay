@@ -293,3 +293,18 @@ export function LoadError({ onExit }: { onExit: () => void }) {
     </div>
   );
 }
+
+/**
+ * El nombre de la línea para las insignias redondas: «bis» va pequeño y encima, como en los
+ * planos del metro (3bis, 7bis); lo demás (12, A, T1) se escribe tal cual.
+ */
+export function LineMark({ name }: { name: string }) {
+  const bis = /^(\d+)bis$/.exec(name);
+  if (!bis) return <>{name}</>;
+  return (
+    <span className="line-mark" aria-label={name}>
+      {bis[1]}
+      <small>bis</small>
+    </span>
+  );
+}

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { StreakWeek } from '../components/StreakWeek';
-import { Stamp, CloverIcon } from '../components/ui';
+import { Stamp, CloverIcon, LineMark } from '../components/ui';
 import { LEVELS, lineNumber, UNITS } from '../data';
 import { achievementById } from '../data/achievements';
 import { personalize, sessionCheer, streakCheer } from '../engine/cheer';
@@ -254,7 +254,9 @@ function MilestoneView({ milestone: m, name }: { milestone: Milestone; name: str
     const next = UNITS[idx + 1];
     return (
       <div className="milestone" style={unitVars(unit.color)}>
-        <span className="milestone-badge pop-in">{lineNumber(idx)}</span>
+        <span className="milestone-badge pop-in">
+          <LineMark name={lineNumber(idx)} />
+        </span>
         <small className="milestone-kicker" lang="fr">
           {unit.titleFr} · Terminus
         </small>

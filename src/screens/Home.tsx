@@ -4,7 +4,7 @@ import { BackupReminder } from '../components/BackupReminder';
 import { Deferred, deferred } from '../components/Deferred';
 import { StoryCover } from '../components/StoryCover';
 import { StreakWeek } from '../components/StreakWeek';
-import { Sheet, StreakBadge } from '../components/ui';
+import { LineMark, Sheet, StreakBadge } from '../components/ui';
 import { learnedPhrases } from '../data';
 import { reviewIds } from '../engine/reviewItems';
 import { STORIES } from '../data/stories';
@@ -193,7 +193,9 @@ export function Home() {
         return (
           <section key={unit.id} className="line" style={unitVars(unit.color)}>
             <header className="line-head">
-              <span className="line-badge">{lineNumber(ui)}</span>
+              <span className="line-badge">
+                <LineMark name={lineNumber(ui)} />
+              </span>
               <div className="grow">
                 <div className="line-name">
                   Línea {lineNumber(ui)} · <span lang="fr">{unit.titleFr}</span>

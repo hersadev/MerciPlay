@@ -6,7 +6,7 @@
  *   - simula un recorrido completo, día a día, comprobando puntos, hitos y logros
  * Uso: npm run verify
  */
-import { LESSONS, LEVELS, linesReady, loadContent, loadLines, PHRASES, UNITS, phrasesBefore, resolve } from '../src/data';
+import { LESSONS, LEVELS, lineNumber, linesReady, loadContent, loadLines, PHRASES, UNITS, phrasesBefore, resolve } from '../src/data';
 import { ACHIEVEMENTS } from '../src/data/achievements';
 import { frText, L, wordTokens } from '../src/data/line';
 import { addDays, dayKey, diffDays } from '../src/engine/dates';
@@ -151,6 +151,14 @@ for (const l of LESSONS) {
       }
     }
   }
+}
+// Nombre de cada línea en el plano: único, y con nombre propio todas las que vengan tras una que lo tenga.
+{
+  const names = UNITS.map((_, i) => lineNumber(i));
+  check(new Set(names).size === names.length, `líneas con el mismo nombre en el plano: ${names.join(', ')}`);
+  const firstNamed = UNITS.findIndex((u) => u.line);
+  if (firstNamed >= 0) check(UNITS.slice(firstNamed).every((u) => u.line), 'tras una línea con nombre propio (3bis, A…) todas necesitan el suyo');
+  check(UNITS.every((u) => !u.line || /^(\d+bis|[A-E]|T\d+[ab]?)$/.test(u.line)), 'nombre de línea no válido (se espera 3bis, A–E o T1…)');
 }
 for (const u of UNITS) {
   check(u.lessons.at(-1)?.kind === 'conversation', `${u.id}: debería terminar con una conversación`);

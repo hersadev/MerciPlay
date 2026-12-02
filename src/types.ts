@@ -104,6 +104,11 @@ export interface Unit {
   color: string;
   /** Nivel del MCER al que pertenece la línea. */
   level: Cefr;
+  /**
+   * Nombre de la línea en el plano cuando no es su número de orden: '3bis', 'A' (RER), 'T1'
+   * (tranvía). Sin él, la línea se numera por su posición: 1, 2, 3…
+   */
+  line?: string;
   /** Lo que trabaja la línea, como los descriptores «puedo…» del MCER (se ve en la ruta y en la guía). */
   can: string[];
   /** Vacío hasta que se carga el texto de las líneas (loadLines). */

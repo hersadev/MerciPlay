@@ -19,8 +19,11 @@ export const LEVELS: { id: Cefr; name: string; detail: string }[] = [
   { id: 'B2', name: 'Avanzado', detail: 'Argumentar con matices, entender textos complejos y hablar con nativos con fluidez.' },
 ];
 
-/** Cada unidad es una línea de metro numerada: 1, 2, 3… */
-export const lineNumber = (unitIdx: number) => String(unitIdx + 1);
+/**
+ * Nombre de la línea en el plano: su número de orden (1, 2, 3…) o el que lleve la línea
+ * (3bis, las letras del RER, T1…).
+ */
+export const lineNumber = (unitIdx: number) => UNITS[unitIdx]?.line ?? String(unitIdx + 1);
 
 /**
  * Frases de todas las líneas por id. Se rellena al cargar el texto (loadLines): la ruta solo

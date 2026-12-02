@@ -575,6 +575,8 @@ p { margin: 0 0 10px; line-height: 1.5; }
   width: 108px; height: 108px; border-radius: 50%; display: grid; place-items: center;
   background: var(--card); border: 9px solid var(--unit); font-weight: 900; font-size: 2.8rem; color: var(--ink);
 }
+.line-mark { display: inline-flex; align-items: flex-start; line-height: 1; }
+.line-mark small { font-size: 0.5em; font-weight: 800; margin-left: 1px; }
 .milestone-kicker { color: var(--unit-text); font-weight: 800; letter-spacing: 0.06em; margin-top: 6px; }
 .milestone .note-line { margin-top: 10px; }
 

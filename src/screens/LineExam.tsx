@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { lineNumber, UNITS } from '../data';
+import { LineMark } from '../components/ui';
 import { personalize } from '../engine/cheer';
 import { unitVars } from '../engine/contrast';
 import { buildLineExam, EXAM_ALLOWED_MISTAKES, EXAM_LENGTH } from '../engine/lessonBuilder';
@@ -39,7 +40,9 @@ export function LineExam({ unitId, onExit }: { unitId: string; onExit: () => voi
     <div className="complete" style={unitVars(unit.color)}>
       <div className="complete-body">
         <div className="milestone">
-          <span className="milestone-badge" aria-hidden="true">{letter}</span>
+          <span className="milestone-badge" aria-hidden="true">
+            <LineMark name={letter} />
+          </span>
           {phase === 'intro' ? (
             <>
               <small className="milestone-kicker" lang="fr">
