@@ -7,9 +7,17 @@ import { u5 } from './units/u5';
 import { u6 } from './units/u6';
 import { u7 } from './units/u7';
 import { u8 } from './units/u8';
+import { u9 } from './units/u9';
+import { u10 } from './units/u10';
+import { u11 } from './units/u11';
+import { u12 } from './units/u12';
+import { u13 } from './units/u13';
+import { u14 } from './units/u14';
+import { u15 } from './units/u15';
+import { u16 } from './units/u16';
 
 /** Las líneas de la ruta, en orden. Cada una pertenece a un nivel del MCER (A1, A2, B1, B2). */
-export const UNITS: Unit[] = [u1, u2, u3, u4, u5, u6, u7, u8];
+export const UNITS: Unit[] = [u1, u2, u3, u4, u5, u6, u7, u8, u9, u10, u11, u12, u13, u14, u15, u16];
 
 /** Los niveles en orden, con lo que significa cada uno. */
 export const LEVELS: { id: Cefr; name: string; detail: string }[] = [
@@ -41,6 +49,14 @@ const TEXT: Record<string, () => Promise<{ default: LineText }>> = {
   u6: () => import('./units/u6.text'),
   u7: () => import('./units/u7.text'),
   u8: () => import('./units/u8.text'),
+  u9: () => import('./units/u9.text'),
+  u10: () => import('./units/u10.text'),
+  u11: () => import('./units/u11.text'),
+  u12: () => import('./units/u12.text'),
+  u13: () => import('./units/u13.text'),
+  u14: () => import('./units/u14.text'),
+  u15: () => import('./units/u15.text'),
+  u16: () => import('./units/u16.text'),
 };
 
 let loading: Promise<void> | null = null;

@@ -1,0 +1,56 @@
+import type { LineText } from '../../types';
+import { L, P } from '../line';
+
+const text: LineText = {
+  phrases: [
+    P('u15-travaillerai', 'L’année prochaine , je {travaillerai|travaillais|travaillé} à Paris .', 'El año que viene trabajaré en París', 'Futuro simple: infinitivo + -ai, -as, -a, -ons, -ez, -ont. Travailler → je travaillerai.'),
+    P('u15-apprendrai', 'J’apprendrai à conduire .', 'Aprenderé a conducir', 'Los verbos en -re pierden la e final: apprendre → j’apprendrai. Apprendre à + infinitivo.'),
+    P('u15-partirons', 'Nous partirons en vacances en août .', 'Nos iremos de vacaciones en agosto', 'Partir en vacances: «irse de vacaciones». Los meses van en minúscula.'),
+    P('u15-tuferas', 'Qu’est-ce que tu feras après tes études ?', '¿Qué harás cuando acabes los estudios?', 'Faire tiene futuro irregular: je ferai, tu feras.'),
+    P('u15-serai', 'Je {serai|sera|suis} médecin un jour .', 'Algún día seré médico', 'Futuros irregulares: être → je serai; avoir → j’aurai; aller → j’irai; faire → je ferai.'),
+    P('u15-aurai', 'J’aurai plus de temps .', 'Tendré más tiempo', 'Avoir → j’aurai. Plus de + nombre, sin artículo: plus de temps.'),
+    P('u15-irai', 'J’irai au Canada .', 'Iré a Canadá', 'Aller → j’irai. Con los países masculinos, au: au Canada; con los femeninos, en: en France.'),
+    P('u15-verra', 'On verra !', '¡Ya veremos!', 'Voir → on verra. La respuesta típica cuando no quieres prometer nada.'),
+    P('u15-sibeau', 'S’il {fait|fera|ferait} beau , on ira à la plage .', 'Si hace buen tiempo, iremos a la playa', 'Si + presente, y el futuro en la otra parte. Nunca futuro detrás de si: «s’il fait beau», no «s’il fera beau».'),
+    P('u15-sitemps', 'Si {j’ai|j’aurai|j’avais} le temps , je t’appellerai .', 'Si tengo tiempo, te llamaré', 'Appeler dobla la l en futuro: j’appellerai. Si se apostrofa solo delante de il e ils: s’il, pero si elle.'),
+    P('u15-situ', 'Si tu viens à Madrid , je te montrerai la ville .', 'Si vienes a Madrid, te enseñaré la ciudad', 'Montrer es «enseñar, mostrar» algo; enseñar una materia es enseigner.'),
+    P('u15-dans', '{Dans|Il_y_a|Depuis} deux ans , je parlerai bien français .', 'Dentro de dos años hablaré bien francés', 'Dans + tiempo es «dentro de»: mira al futuro. Il y a mira al pasado.'),
+    P('u15-espere', 'J’espère que tout ira bien .', 'Espero que todo vaya bien', 'Detrás de espérer que va el indicativo (aquí, el futuro), no el subjuntivo como en español.'),
+    P('u15-reve', 'Mon rêve , c’est d’ouvrir un restaurant .', 'Mi sueño es abrir un restaurante', 'Para presentar un plan o un deseo: «mon rêve, c’est de + infinitivo».'),
+    P('u15-chance', 'Bonne chance !', '¡Buena suerte!', 'Chance es «suerte», no «oportunidad». En el teatro, en vez de bonne chance se dice «merde !».'),
+  ],
+  respond: {
+    'u15-l1': [
+      { npc: L('Qu’est-ce que tu vas faire l’année prochaine ?', '¿Qué vas a hacer el año que viene?'), answer: 'u15-travaillerai', wrong: ['u10-semaine', 'u13-petit'] },
+      { context: 'Acabas los estudios en julio y quieres descansar.', npc: 'u15-tuferas', answer: 'u15-partirons', wrong: ['u10-passorti', 'u13-jouais'] },
+    ],
+    'u15-l2': [
+      { npc: L('Tu veux faire quoi plus tard ?', '¿Qué quieres ser de mayor?'), answer: 'u15-serai', wrong: ['u2-jesuisetudiant', 'u13-timide'] },
+      { context: 'Un amigo te pregunta si irás a su boda. Aún no lo sabes.', npc: L('Tu viendras à mon mariage ?', '¿Vendrás a mi boda?'), answer: 'u15-verra', wrong: ['u15-irai', 'u14-nom'] },
+    ],
+    'u15-l3': [
+      { context: 'Organizáis el domingo, pero depende del tiempo.', npc: L('On fait quoi dimanche ?', '¿Qué hacemos el domingo?'), answer: 'u15-sibeau', wrong: ['u8-pleut', 'u13-ete'] },
+      { context: 'Tu amiga francesa quiere conocer España.', npc: L('J’aimerais bien voir Madrid !', '¡Me encantaría ver Madrid!'), answer: 'u15-situ', wrong: ['u15-sitemps', 'u2-jeviens'] },
+    ],
+    'u15-l4': [
+      { context: 'Llevas seis meses con el francés y lo tienes claro.', npc: L('Et ton français ?', '¿Y tu francés?'), answer: 'u15-dans', wrong: ['u12-depuis', 'u13-avant'] },
+      { context: 'Mañana tu amigo tiene un examen importante.', npc: L('Demain , j’ai mon examen …', 'Mañana tengo el examen…'), answer: 'u15-chance', wrong: ['u15-verra', 'u1-derien'] },
+    ],
+  },
+  turns: {
+    'u15-c': [
+      { npc: L('C’est fini ! Qu’est-ce que tu feras l’année prochaine ?', '¡Se acabó! ¿Qué harás el año que viene?') },
+      { me: { answer: 'u15-travaillerai', wrong: ['u13-petit', 'u10-suisalle'] } },
+      { npc: L('À Paris ? Super ! Tu continueras le français ?', '¿En París? ¡Genial! ¿Seguirás con el francés?') },
+      { me: { answer: 'u15-dans', wrong: ['u12-depuis', 'u13-ecole'] } },
+      { npc: L('Moi , j’irai au Québec en septembre .', 'Yo iré a Quebec en septiembre.') },
+      { me: { answer: L('Génial ! Et tu partiras avec qui ?', '¡Genial! ¿Y con quién te irás?'), wrong: ['u15-verra', 'u11-ou'], phrase: null } },
+      { npc: L('Avec mon copain . Et toi , tu viendras me voir ?', 'Con mi novio. Y tú, ¿vendrás a verme?') },
+      { me: { answer: L('Si j’ai le temps , oui !', 'Si tengo tiempo, ¡sí!'), wrong: ['u15-sibeau', 'u14-nyena'], phrase: 'u15-sitemps' } },
+      { npc: L('J’espère ! Bon , on garde le contact ?', '¡Eso espero! Bueno, ¿seguimos en contacto?') },
+      { me: { answer: L('Bien sûr ! Bonne chance au Québec !', '¡Claro! ¡Buena suerte en Quebec!'), wrong: ['u1-bonsoir', 'u15-irai'], phrase: 'u15-chance' } },
+    ],
+  },
+};
+
+export default text;

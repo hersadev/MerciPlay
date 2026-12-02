@@ -8,7 +8,7 @@ La ruta es un plano de metro de París: cada nivel del MCER es una **zona** (A1,
 unidad una **línea** numerada con el color de una línea real (1, 2, 3…) y cada lección una
 **estación** (1·01, 1·02…). Al terminar, un billete *Validé* (o *Sans faute* si no hubo fallos).
 
-**Ahora mismo:** zona A1 completa con 8 líneas · 40 estaciones · 115 frases · 2 historias ·
+**Ahora mismo:** zonas A1 y A2 completas · 16 líneas · 80 estaciones · 235 frases · 2 historias ·
 6 curiosidades · 31 fiestas y temas del calendario francés · 40 expresiones del día.
 
 ```bash
@@ -40,6 +40,14 @@ Cada `push` a `main` comprueba tipos, ejecuta `verify`, compila y publica en Git
 | 6 | *En ville* | Preguntar dónde está algo, indicaciones, el metro | *aller*, *au / à la / aux*, *il y a*, imperativo, *il faut* |
 | 7 | *Faire les courses* | El mercado, ropa y colores, tallas y precios | *ce / cet / cette / ces*, cantidades con *de*, concordancia de los colores, *trop / très / assez* |
 | 8 | *Le week-end* | Gustos, deportes y aficiones, el tiempo, planes | *aimer* + infinitivo, *jouer à / de*, *faire de*, *il fait*, futuro próximo |
+| 9 | *En voyage* | Billetes de tren, el hotel, problemas en el viaje | *passé composé* con *avoir*, participios, negación en pasado |
+| 10 | *Le week-end dernier* | Contar adónde fuiste y qué hiciste | *passé composé* con *être*, concordancia, pronominales en pasado, *hier / dernier / il y a* |
+| 11 | *Chez le médecin* | Pedir cita, qué te duele, síntomas, consejos | *avoir mal à*, *depuis* + presente, *il faut*, imperativo de los pronominales |
+| 12 | *Chercher un appart* | Describir un piso, el alquiler, comparar | *plus / moins / aussi… que*, *meilleur / mieux*, *depuis / il y a / pendant* |
+| 13 | *Quand j’étais petit* | La infancia, costumbres, antes y ahora | *imparfait*, *il y avait*, *c’était*, *ne… plus* |
+| 14 | *Au restaurant* | Reservar, pedir, un error en la cuenta | *le / la / les*, *lui / leur*, *en* |
+| 3bis | *Les projets* | Planes, condiciones, sueños | futuro simple y sus irregulares, *si* + presente, *dans* + tiempo |
+| 7bis | *Raconter une histoire* | Contar una anécdota y reaccionar | *imparfait* frente a *passé composé*, *y*, *ne… jamais* |
 
 Cada línea tiene 4 lecciones y una **conversación** final, y una **guía** con lo que trabaja
 («Lo que trabaja esta línea») y la gramática con ejemplos que se pueden escuchar.
@@ -49,21 +57,10 @@ Sus frases entran en el repaso repartidas en los días siguientes.
 
 ### Hoja de ruta
 
-La zona A1 está completa. Lo siguiente, por zonas (cada tema es una línea con 4 estaciones y una
-conversación):
-
-**A2**
-
-| Línea | Situación | Gramática prevista |
-|---|---|---|
-| *En voyage* | Tren, hotel, equipaje, problemas en el viaje | *passé composé* con *avoir* |
-| *Le week-end dernier* | Contar lo que hiciste | *passé composé* con *être*, concordancia del participio |
-| *Chez le médecin* | Síntomas, farmacia, pedir cita | *avoir mal à*, *il faut*, imperativo con pronombres |
-| *Chercher un appart* | Vivienda, habitaciones, muebles, el casero | comparativos y superlativos, *depuis* |
-| *Quand j’étais petit* | La infancia, cómo era todo antes | *imparfait* (descripción y costumbres) |
-| *Au restaurant* | Reservar, la carta, quejarse con educación | COD y COI (*le, la, lui, leur*), *en* |
-| *Les projets* | Planes, el año que viene, sueños realistas | futuro simple, *si* + presente |
-| *Raconter une histoire* | Una anécdota con su contexto | *imparfait* frente a *passé composé*, *y* |
+Las líneas siguen el plano de París. El A1 y el A2 recorren las 16 líneas del metro (de la 1 a la
+14, más la 3bis y la 7bis). El B1 pasa al RER (A–E) y lo que queda del B1 y el B2 va en tranvía
+(T1, T2…): cada línea lleva su nombre en `line` (ver `src/types.ts`). Cada tema es una línea con 4
+estaciones y una conversación.
 
 **B1**
 
@@ -126,6 +123,7 @@ las tildes.
 - Rachas, tréboles, repaso espaciado, copias de seguridad y un recorrido completo con sus hitos y
   logros.
 - El contraste del color de cada línea en los temas claro y oscuro.
+- Que cada línea tenga un nombre único en el plano (1, 2… 3bis, A, T1) y un color distinto.
 
 ## Estructura
 
