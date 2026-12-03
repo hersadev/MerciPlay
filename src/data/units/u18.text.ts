@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { L, P, W } from '../line';
+import { F, L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -54,9 +54,13 @@ const text: LineText = {
       { context: 'Un cliente te da las gracias.', npc: L('Merci beaucoup pour votre réponse rapide .', 'Muchas gracias por su rápida respuesta.'), answer: 'u18-disposition', wrong: ['u18-sujet', 'u16-incroyable'] },
     ],
     'u18-l4': [
-      { context: 'Tienes demasiado trabajo y pasa una compañera.', npc: L('Ça va ? Tu as l’air stressé .', '¿Estás bien? Pareces estresado.'), answer: 'u18-coupdemain', wrong: ['u18-cordialement', 'u17-merci'] },
+      { context: 'Tienes demasiado trabajo y pasa una compañera.', npc: L('Ça va ? Tu as l’air stressé .', '¿Estás bien? Pareces estresado.', F('Ça va ? Tu as l’air stressée .', '¿Estás bien? Pareces estresada.')), answer: 'u18-coupdemain', wrong: ['u18-cordialement', 'u17-merci'] },
       { context: 'Tu compañera te ha ayudado con el informe.', npc: L('Voilà , c’est fini !', '¡Listo, ya está!'), answer: 'u18-revaudrai', wrong: ['u18-deranger', 'u18-salle'] },
     ],
+  },
+  // Si quien aprende es mujer (Profile → Hablas de ti en): ver Line.fem.
+  fem: {
+    'u18-jour': F('Le jour {où|que|dont} je suis arrivée , il pleuvait .'),
   },
   turns: {
     'u18-c': [

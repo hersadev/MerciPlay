@@ -1,4 +1,5 @@
-import type { Cefr, Lesson, Line, LineRef, LineText, Phrase, Unit } from '../types';
+import type { Cefr, Gender, Lesson, Line, LineRef, LineText, Phrase, Unit } from '../types';
+import { applyGender } from './gender';
 import { u1 } from './units/u1';
 import { u2 } from './units/u2';
 import { u3 } from './units/u3';
@@ -85,6 +86,22 @@ const TEXT: Record<string, () => Promise<{ default: LineText }>> = {
 
 let loading: Promise<void> | null = null;
 let ready = false;
+
+/** Líneas con forma en femenino (frases, respuestas y turnos), para cambiarlas de golpe. */
+const GENDERED: Line[] = [];
+let gender: Gender = 'm';
+
+/**
+ * Pone en el género de quien aprende las frases que concuerdan con él («je suis allée»). Se
+ * puede llamar antes de cargar el texto: se aplica al cargarlo.
+ */
+export function setGender(g: Gender) {
+  if (g === gender) return;
+  gender = g;
+  for (const line of GENDERED) applyGender(line, g);
+}
+
+const refLines = (refs: LineRef[]) => refs.filter((r): r is Line => typeof r !== 'string');
 /** Ya está cargado el texto de las líneas (se puede generar cualquier lección). */
 export const linesReady = () => ready;
 
@@ -106,11 +123,19 @@ export function loadLines(): Promise<void> {
           PHRASE_UNIT[p.id] = unit.id;
         }
         for (const [id, spoken] of Object.entries(text.oral ?? {})) if (PHRASES[id]) PHRASES[id].oral = spoken;
+        for (const [id, fem] of Object.entries(text.fem ?? {})) if (PHRASES[id]) PHRASES[id].fem = fem;
         for (const l of unit.lessons) {
           if (text.respond[l.id]) l.respond = text.respond[l.id];
           if (l.conversation) l.conversation.turns = text.turns[l.id] ?? [];
         }
+        const lines: Line[] = [
+          ...text.phrases,
+          ...Object.values(text.respond).flat().flatMap((r) => refLines([r.npc, r.answer, ...r.wrong])),
+          ...Object.values(text.turns).flat().flatMap((t) => refLines('npc' in t ? [t.npc] : [t.me.answer, ...t.me.wrong])),
+        ];
+        GENDERED.push(...lines.filter((x) => x.fem));
       });
+      for (const line of GENDERED) applyGender(line, gender);
       ready = true;
     },
     (e) => {

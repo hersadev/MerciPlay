@@ -4,9 +4,9 @@
  *   - genera cada lección con muchas semillas y comprueba que cada ejercicio tiene solución única
  *   - casos de racha (tréboles, días saltados)
  *   - simula un recorrido completo, día a día, comprobando puntos, hitos y logros
- * Uso: npm run verify
+ * Uso: npm run verify (pasa dos veces: con las frases en masculino y, con GENDER=f, en femenino)
  */
-import { isWord, WORD_IDS, LESSON_UNIT, LESSONS, lessonIndex, LEVELS, lineNumber, linesReady, loadContent, loadLines, PHRASES, UNITS, phrasesBefore, resolve, sessionKind } from '../src/data';
+import { isWord, WORD_IDS, LESSON_UNIT, LESSONS, lessonIndex, LEVELS, lineNumber, linesReady, loadContent, loadLines, PHRASES, UNITS, phrasesBefore, resolve, sessionKind, setGender } from '../src/data';
 import { ACHIEVEMENTS } from '../src/data/achievements';
 import { frText, L, wordTokens } from '../src/data/line';
 import { addDays, dayKey, diffDays } from '../src/engine/dates';
@@ -26,7 +26,7 @@ import { applySession, duePhrases, examLine, initialProgress, migrate, nextRevie
 import { seeded } from '../src/engine/random';
 import { registerActivity, reconcile, emptyStreak, type StreakState } from '../src/engine/streak';
 import { reminderText, streakAtRisk } from '../src/engine/reminder';
-import type { Exercise, LineRef, Practiced, Token } from '../src/types';
+import type { Exercise, Line, LineRef, Practiced, Token } from '../src/types';
 import { loadStory, STORIES } from '../src/data/stories';
 import { FULL_STORIES } from '../src/data/stories/all';
 import { readFileSync } from 'node:fs';
@@ -85,6 +85,37 @@ await loadContent();
 await loadContent(); // dos veces no debe duplicar nada
 await loadLines();
 check(linesReady() && UNITS.every((u) => u.phrases.length > 0), 'el texto de las líneas no se ha cargado');
+
+// ---------- 0b. Género ----------
+// Las frases que concuerdan con quien aprende tienen forma en femenino (Line.fem). Cambiar de
+// género y volver deja cada línea como estaba; el resto del script se pasa en un género o en otro.
+const GENDER = process.env.GENDER === 'f' ? 'f' : 'm';
+console.log(`• Género (${GENDER === 'f' ? 'femenino' : 'masculino'})`);
+{
+  const lines = UNITS.flatMap((u) => [
+    ...u.phrases,
+    ...u.lessons.flatMap((l) => [
+      ...(l.respond ?? []).flatMap((r) => [r.npc, r.answer, ...r.wrong]),
+      ...(l.conversation?.turns ?? []).flatMap((t) => ('npc' in t ? [t.npc] : [t.me.answer, ...t.me.wrong])),
+    ]),
+  ]).filter((x): x is Line => typeof x !== 'string' && !!x.fem);
+  check(lines.length > 0, 'ninguna frase tiene forma en femenino');
+  const snap = (x: Line) => JSON.stringify({ ...x, fem: undefined });
+  const before = lines.map(snap);
+  const masc = lines.map((x) => ({ fr: normalizeFr(frText(x)), es: x.es }));
+  setGender('f');
+  lines.forEach((x, i) => {
+    const where = 'id' in x ? String(x.id) : `«${frText(x)}»`;
+    check(masc[i].fr !== normalizeFr(frText(x)) || masc[i].es !== x.es, `${where}: la forma en femenino es igual que la masculina`);
+    if (masc[i].fr !== normalizeFr(frText(x))) check(matchesLine(x, masc[i].fr), `${where}: en femenino ya no acepta la forma masculina`);
+    if ('id' in x) check(!/\.$/.test(x.es), `${where}: la traducción en femenino no lleva punto final`);
+    const gaps = (y: Line) => y.tokens.filter((t) => t.gap).length;
+    check(!x.fem!.tokens || gaps({ tokens: x.fem!.tokens, es: '' }) === gaps(lines[i]), `${where}: el femenino tiene otros huecos`);
+  });
+  setGender('m');
+  check(lines.every((x, i) => snap(x) === before[i]), 'volver a masculino no deja las frases como estaban');
+  setGender(GENDER);
+}
 for (const st of STORIES) {
   const full = await loadStory(st.id);
   check(full && full.steps.length > 0 && full.title === st.title, `${st.id}: no se carga su texto`);
@@ -1013,7 +1044,13 @@ console.log('• Vocabulario');
   check(words.every((w) => w.phrases.length > 0 && !FUNCTION_GLOSS[w.fr.toLowerCase()]), 'cada palabra debe venir de alguna frase y no ser gramatical');
   const missing = words.filter((w) => !w.es).map((w) => w.fr);
   check(!missing.length, `vocabulario: ${missing.length} palabras sin significado (p. ej. ${missing.slice(0, 5).join(', ')}): añádelas a src/data/glossary.ts`);
-  const keys = new Set(Object.values(PHRASES).flatMap((ph) => wordTokens(ph).filter(isContentWord).map((t) => t.fr.toLowerCase().replace(/[’‘]/g, "'"))));
+  // Las palabras de las frases en los dos géneros: el glosario sirve para los dos.
+  const keys = new Set<string>();
+  for (const g of ['m', 'f'] as const) {
+    setGender(g);
+    for (const ph of Object.values(PHRASES)) for (const t of wordTokens(ph).filter(isContentWord)) keys.add(t.fr.toLowerCase().replace(/[’‘]/g, "'"));
+  }
+  setGender(GENDER);
   const unused = Object.keys(GLOSSARY).filter((k) => !keys.has(k));
   check(!unused.length, `glossary.ts: palabras que no salen en ninguna frase (${unused.slice(0, 5).join(', ')})`);
   check(Object.keys(GLOSSARY).every((k) => k === k.toLowerCase() && !k.includes('’')), 'glossary.ts: las claves van en minúscula y con apóstrofo recto');

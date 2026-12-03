@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { L, P, W } from '../line';
+import { F, L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -62,6 +62,10 @@ const text: LineText = {
   oral: {
     'u19-pasdaccord': { fr: 'Chuis pas d’accord .', note: 'Je suis se reduce a chuis y el ne desaparece: chuis pas d’accord. Muy coloquial.' },
     'u19-fautque': { fr: 'Faut que tu viennes .', note: 'Al hablar, il faut pierde el il: faut que tu viennes, faut y aller.' },
+  },
+  // Si quien aprende es mujer (Profile → Hablas de ti en): ver Line.fem.
+  fem: {
+    'u19-ladessus': F('Là-dessus , je ne suis pas sûre .', 'En eso no estoy segura'),
   },
   turns: {
     'u19-c': [

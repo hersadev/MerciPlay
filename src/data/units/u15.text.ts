@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { L, P, W } from '../line';
+import { F, L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -71,6 +71,11 @@ const text: LineText = {
     'u15-libre': { fr: 'T’es libre samedi soir ?', note: 'Tu es se queda en «t’es»: tu pierde la u delante de vocal.' },
     'u15-volontiers': { fr: 'Ouais , volontiers ! C’est gentil .', note: 'Entre amigos, oui suena muchas veces «ouais» [wɛ]. No lo escribas en un examen.' },
     'u15-desole': { fr: 'Désolé , je peux pas , je dois travailler .', note: 'Sin ne: je peux pas. Muchas veces incluso «j’peux pas».' },
+  },
+  // Si quien aprende es mujer (Profile → Hablas de ti en): ver Line.fem.
+  fem: {
+    'u15-serai': F(null, 'Algún día seré médica'),
+    'u15-desole': F('Désolée , je ne peux pas , je {dois|doit|devez} travailler .', undefined, { note: 'Para decir que no: désolée (désolé si lo dice un hombre), je ne peux pas y una razón con devoir. Se suele añadir: une autre fois ?' }),
   },
   turns: {
     'u15-c': [

@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { L, P, W } from '../line';
+import { F, L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -61,10 +61,15 @@ const text: LineText = {
   oral: {
     'u11-ilfaut': { fr: 'Faut boire beaucoup d’eau .', note: 'El il de il faut se cae casi siempre: faut y aller, faut voir.' },
   },
+  // Si quien aprende es mujer (Profile → Hablas de ti en): ver Line.fem.
+  fem: {
+    'u11-rhume': F(null, 'Estoy resfriada'),
+    'u11-malade': F(null, 'Estoy enferma'),
+  },
   turns: {
     'u11-c': [
       { npc: L('Bonjour . Alors , qu’est-ce qui ne va pas ?', 'Buenos días. A ver, ¿qué le pasa?') },
-      { me: { answer: L('Je suis malade . J’ai de la fièvre .', 'Estoy enfermo. Tengo fiebre.'), wrong: ['u11-rdv', 'u9-valise'], phrase: 'u11-fievre' } },
+      { me: { answer: L('Je suis malade . J’ai de la fièvre .', 'Estoy enfermo. Tengo fiebre.', F(null, 'Estoy enferma. Tengo fiebre.')), wrong: ['u11-rdv', 'u9-valise'], phrase: 'u11-fievre' } },
       { npc: L('Depuis quand ?', '¿Desde cuándo?') },
       { me: { answer: L('Depuis trois jours .', 'Desde hace tres días.'), wrong: ['u10-ilya', 'u5-midi'], phrase: null, hint: 'Sigues con fiebre: depuis, no il y a.' } },
       { npc: L('Vous avez mal où ?', '¿Dónde le duele?') },

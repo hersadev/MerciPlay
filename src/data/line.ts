@@ -1,4 +1,4 @@
-import type { Line, Phrase, Token } from '../types';
+import type { GenderForm, Line, Phrase, Spoken, Token } from '../types';
 
 /** Signos que van sueltos en la notación y se pegan a la palabra al mostrarlos. */
 const PUNCT = new Set([',', '.', '!', '?', ':', ';', '…']);
@@ -36,7 +36,19 @@ export function parseTokens(src: string): Token[] {
     });
 }
 
-export const L = (src: string, es: string): Line => ({ tokens: parseTokens(src), es });
+export const L = (src: string, es: string, fem?: GenderForm): Line => ({ tokens: parseTokens(src), es, ...(fem ? { fem } : {}) });
+
+/**
+ * La forma en femenino de una frase o línea (ver Line.fem), en la misma notación. `src` null:
+ * el francés no cambia y solo cambia la traducción («Je suis malade»: «Estoy enferma»).
+ *   F('Je suis {allée|ai|es} à Bordeaux .')
+ *   F(null, 'Estoy enferma')
+ */
+export const F = (src: string | null, es?: string, more?: { note?: string; accept?: string[]; oral?: Spoken }): GenderForm => ({
+  ...(src ? { tokens: parseTokens(src) } : {}),
+  ...(es ? { es } : {}),
+  ...more,
+});
 
 export const P = (id: string, src: string, es: string, note?: string, accept?: string[]): Phrase => ({
   id,

@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { L, P, W } from '../line';
+import { F, L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -74,7 +74,7 @@ const text: LineText = {
       { npc: L('On va au cinéma ? Il y a un bon film .', '¿Vamos al cine? Hay una buena película.') },
       { me: { answer: L('Bonne idée ! J’aime le cinéma .', '¡Buena idea! Me gusta el cine.'), wrong: ['u8-sport', 'u7-cesttout'], phrase: 'u8-cinema' } },
       { npc: L('Super ! Et dimanche , on fait du vélo ?', '¡Genial! ¿Y el domingo montamos en bici?') },
-      { me: { answer: L('Non , je vais rester à la maison . Je suis fatigué !', 'No, me voy a quedar en casa. ¡Estoy cansado!'), wrong: ['u8-guitare', 'u6-ticket'], phrase: 'u8-reste', hint: 'El domingo prefieres descansar.' } },
+      { me: { answer: L('Non , je vais rester à la maison . Je suis fatigué !', 'No, me voy a quedar en casa. ¡Estoy cansado!', F('Non , je vais rester à la maison . Je suis fatiguée !', 'No, me voy a quedar en casa. ¡Estoy cansada!')), wrong: ['u8-guitare', 'u6-ticket'], phrase: 'u8-reste', hint: 'El domingo prefieres descansar.' } },
       { npc: L('D’accord ! Alors , à samedi !', '¡Vale! Entonces, ¡hasta el sábado!') },
       { me: { answer: L('À samedi ! Salut !', '¡Hasta el sábado! ¡Chao!'), wrong: ['u1-ademain', 'u1-bonsoir'], phrase: 'u1-salut', hint: 'Hoy es jueves: no os veis mañana.' } },
     ],

@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { L, P, W } from '../line';
+import { F, L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -58,6 +58,12 @@ const text: LineText = {
       { context: 'Al final de la entrevista, te preguntan si tienes dudas.', npc: L('Vous avez des questions ?', '¿Tiene alguna pregunta?'), answer: 'u17-teletravail', wrong: ['u17-point', 'u16-tombe'] },
       { context: 'Te despides de la entrevistadora.', npc: L('Nous vous appellerons la semaine prochaine .', 'Le llamaremos la semana que viene.'), answer: 'u17-merci', wrong: ['u17-horaires', 'u17-depuis'] },
     ],
+  },
+  // Si quien aprende es mujer (Profile → Hablas de ti en): ver Line.fem.
+  fem: {
+    'u17-postuler': F('Je voudrais postuler pour le poste de vendeuse .', 'Querría presentarme al puesto de vendedora'),
+    'u17-qualites': F('Je suis sérieuse et j’aime travailler en équipe .', 'Soy seria y me gusta trabajar en equipo'),
+    'u17-merci': F('Merci de m’avoir reçue .', undefined, { note: 'Merci de + infinitivo pasado (avoir reçu): gracias por haber… Reçu es el participio de recevoir; concuerda con m’, que va delante: reçue.' }),
   },
   turns: {
     'u17-c': [

@@ -132,6 +132,27 @@ export function Profile() {
             ))}
           </div>
         </div>
+        <div className="setting">
+          <span>
+            <strong>Hablas de ti en</strong>
+            <small>Las frases concuerdan contigo: {progress.settings.gender === 'f' ? '«je suis allée», «je suis fatiguée»' : '«je suis allé», «je suis fatigué»'}</small>
+          </span>
+          <div className="theme-options" role="radiogroup" aria-label="Hablas de ti en">
+            {GENDERS.map(([value, label]) => (
+              <button
+                key={value}
+                type="button"
+                role="radio"
+                aria-checked={progress.settings.gender === value}
+                className={`theme-opt ${progress.settings.gender === value ? 'selected' : ''}`}
+                // Alex, el de las historias, eres tú: su voz cambia contigo (se puede cambiar aparte).
+                onClick={() => update((p) => ({ ...p, settings: { ...p.settings, gender: value, heroVoice: value } }))}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
         <Toggle label="Ejercicios de escribir" detail="Escribir frases con el teclado (con teclas para las tildes)" checked={progress.settings.writing} onChange={(v) => setSetting('writing', v)} />
         {recognitionSupported() && (
           <Toggle
@@ -304,6 +325,11 @@ export function Profile() {
     </div>
   );
 }
+
+const GENDERS: [Settings['gender'], string][] = [
+  ['f', 'Femenino'],
+  ['m', 'Masculino'],
+];
 
 const HERO_VOICES: [Settings['heroVoice'], string][] = [
   ['f', 'Femenina'],

@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { L, P, W } from '../line';
+import { F, L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -52,7 +52,7 @@ const text: LineText = {
     ],
     'u23-l3': [
       { context: 'Sales tarde: el último autobús ya ha pasado.', npc: L('Tu rentres comment ?', '¿Cómo vuelves a casa?'), answer: 'u23-plusdebus', wrong: ['u23-cestpourquoi', 'u22-etsi'] },
-      { context: 'Es agosto en París y no tienes aire acondicionado.', npc: L('Tu as l’air fatigué …', 'Pareces cansado…'), answer: 'u23-tellement', wrong: ['u23-sibienque', 'u22-taplace'] },
+      { context: 'Es agosto en París y no tienes aire acondicionado.', npc: L('Tu as l’air fatigué …', 'Pareces cansado…', F('Tu as l’air fatiguée …', 'Pareces cansada…')), answer: 'u23-tellement', wrong: ['u23-sibienque', 'u22-taplace'] },
     ],
     'u23-l4': [
       { context: 'Tu compañera de piso sale y lo deja todo encendido.', npc: L('J’y vais , à ce soir !', '¡Me voy, hasta la noche!'), answer: 'u23-eteins', wrong: ['u23-mieux', 'u22-espere'] },

@@ -700,6 +700,28 @@ export const GLOSSARY: Record<string, string> = {
   "l'ai": 'lo he (le + ai)',
   trouvé: 'encontrado; parecido (de trouver)',
   ennuyeux: 'aburrido',
+  // En femenino: las frases que concuerdan con quien aprende, si su perfil está en femenino
+  lucía: 'Lucía (nombre)',
+  enchanté: 'encantado',
+  enchantée: 'encantada',
+  espagnole: 'española',
+  étudiante: 'estudiante (mujer)',
+  mariée: 'casada',
+  fatiguée: 'cansada',
+  allée: 'ida (de aller, en femenino)',
+  promenée: 'paseado (de se promener, en femenino)',
+  restée: 'quedado (de rester, en femenino)',
+  venue: 'venido (de venir, en femenino)',
+  sortie: 'salido (de sortir, en femenino); también la salida',
+  désolée: 'lo siento (lo dice una mujer)',
+  tombée: 'caído (de tomber, en femenino)',
+  aidée: 'ayudado (de aider, en femenino)',
+  vendeuse: 'vendedora',
+  sérieuse: 'seria',
+  reçue: 'recibido (de recevoir, en femenino)',
+  arrivée: 'llegado (de arriver, en femenino); también la llegada',
+  sûre: 'segura',
+  remboursée: 'reembolsada (de rembourser)',
 };
 
 /**

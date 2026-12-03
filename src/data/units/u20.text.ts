@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { L, P, W } from '../line';
+import { F, L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -62,6 +62,11 @@ const text: LineText = {
   oral: {
     'u20-marche': { fr: 'Ce téléphone marche pas .', note: 'Sin ne, como casi siempre al hablar: ça marche pas, il marche plus.' },
   },
+  // Si quien aprende es mujer (Profile → Hablas de ti en): ver Line.fem.
+  fem: {
+    'u20-rembourser': F('Je voudrais être remboursée .', undefined, { note: 'Être remboursée: que te devuelvan el dinero (un hombre dice remboursé). Le remboursement: el reembolso.' }),
+    'u20-ferme': F('Quand je suis arrivée , le magasin {avait|avais|avaient} déjà fermé .'),
+  },
   turns: {
     'u20-c': [
       { npc: L('Service client , bonjour . Que puis-je faire pour vous ?', 'Atención al cliente, buenos días. ¿En qué puedo ayudarle?') },
@@ -69,11 +74,11 @@ const text: LineText = {
       { npc: L('Depuis quand ?', '¿Desde cuándo?') },
       { me: { answer: 'u20-attends', wrong: ['u20-echanger', 'u17-ilya'] } },
       { npc: L('Je vois . Un technicien est venu chez vous ?', 'Ya veo. ¿Ha ido un técnico a su casa?') },
-      { me: { answer: L('Oui , mais quand je suis rentré , il était déjà parti .', 'Sí, pero cuando volví ya se había ido.'), wrong: ['u20-rembourser', 'u19-crois'], phrase: 'u20-parti' } },
+      { me: { answer: L('Oui , mais quand je suis rentré , il était déjà parti .', 'Sí, pero cuando volví ya se había ido.', F('Oui , mais quand je suis rentrée , il était déjà parti .')), wrong: ['u20-rembourser', 'u19-crois'], phrase: 'u20-parti' } },
       { npc: L('Je suis désolé . Le technicien dit que tout marche .', 'Lo siento. El técnico dice que todo funciona.') },
       { me: { answer: 'u20-inadmissible', wrong: ['u20-demande', 'u18-cordialement'] } },
       { npc: L('Je comprends . Je vous envoie un autre technicien demain .', 'Lo entiendo. Le envío otro técnico mañana.') },
-      { me: { answer: L('Et je voudrais être remboursé pour ces deux semaines .', 'Y quiero que me devuelvan el dinero de estas dos semanas.'), wrong: ['u20-ticket', 'u18-jour'], phrase: 'u20-rembourser' } },
+      { me: { answer: L('Et je voudrais être remboursé pour ces deux semaines .', 'Y quiero que me devuelvan el dinero de estas dos semanas.', F('Et je voudrais être remboursée pour ces deux semaines .')), wrong: ['u20-ticket', 'u18-jour'], phrase: 'u20-rembourser' } },
       { npc: L('Bien sûr . Je fais la demande tout de suite .', 'Por supuesto. Hago la solicitud ahora mismo.') },
     ],
   },

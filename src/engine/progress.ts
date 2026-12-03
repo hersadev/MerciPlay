@@ -6,7 +6,7 @@ import { addDays, dayKey, diffDays } from './dates';
 import { INTERVALS, isDue, overdue, reschedule, type Schedule } from './srs';
 import { addFreeze, emptyStreak, reconcile, registerActivity, type StreakState } from './streak';
 import { FULL_XP_TIMES, levelOf, sessionXp } from './xp';
-import type { Cefr, Unit, Voice } from '../types';
+import type { Cefr, Gender, Unit, Voice } from '../types';
 
 export interface Settings {
   voice: boolean;
@@ -25,6 +25,8 @@ export interface Settings {
   theme: 'auto' | 'light' | 'dark';
   /** Voz con la que habla Alex, el protagonista de las historias. */
   heroVoice: Voice;
+  /** Cómo hablas de ti: con él concuerdan las frases («je suis allé» o «je suis allée»). */
+  gender: Gender;
   /**
    * Conversaciones en modo difícil: tu turno se dice en voz alta o se escribe, sin opciones
    * (que siguen a mano si no sale).
@@ -149,6 +151,7 @@ export function initialProgress(): Progress {
       micPausedUntil: 0,
       theme: 'auto',
       heroVoice: 'f',
+      gender: 'm',
       hardConversations: false,
     },
     writings: {},

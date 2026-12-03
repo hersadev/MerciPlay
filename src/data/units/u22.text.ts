@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { L, P, W } from '../line';
+import { F, L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -58,6 +58,10 @@ const text: LineText = {
       { context: 'Tu amiga quiere ver la exposición nueva, pero hoy no puede.', npc: L('Je n’ai pas le temps aujourd’hui …', 'Hoy no tengo tiempo…'), answer: 'u22-situveux', wrong: ['u22-siseulement', 'u21-etonne'] },
       { context: 'Planeáis la excursión del domingo, pero dan lluvia.', npc: L('Et s’il pleut , dimanche ?', '¿Y si llueve el domingo?'), answer: 'u22-silpleut', wrong: ['u22-etsi', 'u21-infos'] },
     ],
+  },
+  // Si quien aprende es mujer (Profile → Hablas de ti en): ver Line.fem.
+  fem: {
+    'u22-sietais': F(null, 'Si fuera rica, daría la vuelta al mundo'),
   },
   turns: {
     'u22-c': [

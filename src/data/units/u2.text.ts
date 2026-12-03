@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { L, P, W } from '../line';
+import { F, L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -70,12 +70,19 @@ const text: LineText = {
     'u2-tufaisquoi': { fr: 'Tu fais quoi dans la vie ?', note: 'Al hablar casi nadie dice qu’est-ce que: la pregunta va con quoi al final.' },
     'u2-saispas': { fr: 'Chais pas comment ça s’écrit .', note: 'Je ne sais pas se queda en «chais pas» [ʃɛpa]: el ne desaparece y je sais se funde en «ché».' },
   },
+  // Si quien aprende es mujer (Profile → Hablas de ti en): ver Line.fem.
+  fem: {
+    'u2-jemappelle': F('Je m’appelle Lucía .', 'Me llamo Lucía', { note: 'También se puede decir «Je suis Lucía». La e de je desaparece delante de vocal: j’, m’, t’… se llama elisión.', accept: ['Je suis Lucía .'] }),
+    'u2-enchante': F('Enchantée !', '¡Encantada!', { note: 'Lo dice una mujer, así que lleva otra e; un hombre escribe enchanté. Suenan igual.' }),
+    'u2-jesuisespagnol': F('Je suis {espagnole|Espagne|espagnols} .', 'Soy española'),
+    'u2-jesuisetudiant': F('Je {suis|es|est} étudiante .', undefined, { note: 'Sin artículo: «Je suis étudiante», no «une étudiante». En masculino, étudiant.' }),
+  },
   turns: {
     'u2-c': [
       { npc: L('Salut ! Je m’appelle Antoine . Et toi ?', '¡Hola! Me llamo Antoine. ¿Y tú?') },
       { me: { answer: 'u2-jemappelle', wrong: ['u2-commenttutappelles', 'u1-derien'] } },
       { npc: L('Enchanté ! Tu viens d’où ?', '¡Encantado! ¿De dónde eres?') },
-      { me: { answer: L('Je suis espagnol . Je viens de Madrid .', 'Soy español. Soy de Madrid.'), wrong: ['u2-tuparles', 'u2-japprends'], phrase: 'u2-jeviens' } },
+      { me: { answer: L('Je suis espagnol . Je viens de Madrid .', 'Soy español. Soy de Madrid.', F('Je suis espagnole . Je viens de Madrid .', 'Soy española. Soy de Madrid.')), wrong: ['u2-tuparles', 'u2-japprends'], phrase: 'u2-jeviens' } },
       { npc: L('Ah , super ! Et qu’est-ce que tu fais dans la vie ?', '¡Ah, genial! ¿Y a qué te dedicas?') },
       { me: { answer: 'u2-jesuisetudiant', wrong: ['u2-tuviensdou', 'u1-aurevoir'] } },
       { npc: L('Moi aussi ! Tu parles quelles langues ?', '¡Yo también! ¿Qué idiomas hablas?') },

@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { L, P, W } from '../line';
+import { F, L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -54,7 +54,7 @@ const text: LineText = {
       { context: 'De pequeño vivías en el campo.', npc: L('Et maintenant , tu habites où ?', 'Y ahora, ¿dónde vives?'), answer: 'u13-maintenant', wrong: ['u13-petit', 'u10-hier'] },
     ],
     'u13-l4': [
-      { npc: L('Tu étais comment , petit ?', '¿Cómo eras de pequeño?'), answer: 'u13-timide', wrong: ['u5-fatigue', 'u4-grand'] },
+      { npc: L('Tu étais comment , petit ?', '¿Cómo eras de pequeño?', F('Tu étais comment , petite ?', '¿Cómo eras de pequeña?')), answer: 'u13-timide', wrong: ['u5-fatigue', 'u4-grand'] },
       {
         context: 'Te enseñan una foto antigua: llevabas melena.',
         npc: L('C’est toi , sur la photo ?', '¿Eres tú el de la foto?'),
@@ -67,6 +67,11 @@ const text: LineText = {
   oral: {
     'u13-maison': { fr: 'On avait une grande maison .', note: 'Al hablar, nous casi no se usa: se dice on, con el verbo como para il.' },
     'u13-avant': { fr: 'Avant , y avait pas de portables .', note: 'Il y avait se queda en «y avait», y el ne desaparece.' },
+  },
+  // Si quien aprende es mujer (Profile → Hablas de ti en): ver Line.fem.
+  fem: {
+    'u13-petit': F('Quand {j’étais|j’ai_été|je_suis} petite , j’habitais à Valence .', 'Cuando era pequeña vivía en Valencia'),
+    'u13-timide': F(null, 'Era muy tímida'),
   },
   turns: {
     'u13-c': [

@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { L, P, W } from '../line';
+import { F, L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -46,12 +46,12 @@ const text: LineText = {
       { context: 'Ya sabes a qué hora sale tu tren; te falta saber dónde cogerlo.', npc: L('Votre train part à dix heures .', 'Su tren sale a las diez.'), answer: 'u9-voie', wrong: ['u9-train', 'u5-quelleheure'] },
     ],
     'u9-l2': [
-      { context: 'Llegas a la recepción del hotel. Reservaste por internet.', npc: L('Bonsoir , bienvenue !', 'Buenas noches, ¡bienvenido!'), answer: 'u9-reservation', wrong: ['u9-chambre', 'u3-unetable'] },
+      { context: 'Llegas a la recepción del hotel. Reservaste por internet.', npc: L('Bonsoir , bienvenue !', 'Buenas noches, ¡bienvenido!', F(null, 'Buenas noches, ¡bienvenida!')), answer: 'u9-reservation', wrong: ['u9-chambre', 'u3-unetable'] },
       { context: 'Te dan la llave. Mañana quieres desayunar en el hotel.', npc: L('Voilà votre clé . Chambre douze .', 'Aquí tiene su llave. Habitación doce.'), answer: 'u9-petitdej', wrong: ['u9-billet', 'u7-solde'] },
     ],
     'u9-l3': [
       { context: 'Ayer pasaste el día de turismo en la capital.', npc: 'u9-tuasfait', answer: 'u9-visite', wrong: ['u5-jemeleve', 'u8-jevais'] },
-      { context: 'Un amigo te ve con cara de sueño.', npc: L('Ça va ? Tu as l’air fatigué .', '¿Estás bien? Pareces cansado.'), answer: 'u9-pasdormi', wrong: ['u9-pris', 'u3-delicieux'] },
+      { context: 'Un amigo te ve con cara de sueño.', npc: L('Ça va ? Tu as l’air fatigué .', '¿Estás bien? Pareces cansado.', F('Ça va ? Tu as l’air fatiguée .', '¿Estás bien? Pareces cansada.')), answer: 'u9-pasdormi', wrong: ['u9-pris', 'u3-delicieux'] },
     ],
     'u9-l4': [
       { context: 'Llegas tarde a una cita porque el tren no llega.', npc: L('Tu es en retard !', '¡Llegas tarde!'), answer: 'u9-retard', wrong: ['u9-visite', 'u8-beau'] },
@@ -63,7 +63,7 @@ const text: LineText = {
   },
   turns: {
     'u9-c': [
-      { npc: L('Bonsoir et bienvenue !', '¡Buenas noches y bienvenido!') },
+      { npc: L('Bonsoir et bienvenue !', '¡Buenas noches y bienvenido!', F(null, '¡Buenas noches y bienvenida!')) },
       { me: { answer: 'u9-reservation', wrong: ['u9-billet', 'u9-voie'] } },
       { npc: L('Oui , une chambre pour deux nuits . Vous avez fait bon voyage ?', 'Sí, una habitación para dos noches. ¿Ha tenido buen viaje?') },
       { me: { answer: 'u9-rate', wrong: ['u9-wifi', 'u8-reste'], hint: 'El viaje ha ido mal desde el principio.' } },

@@ -16,6 +16,25 @@ export interface Token {
 export interface Line {
   tokens: Token[];
   es: string;
+  /**
+   * Cómo es la línea si quien habla de sí mismo (o a quien se habla) es mujer: «Je suis
+   * allée», «Tu as l’air fatiguée». Se muestra cuando el perfil está en femenino (ver
+   * data/gender.ts); la forma escrita en tokens y es es la masculina.
+   */
+  fem?: GenderForm;
+}
+
+/** Género gramatical de quien aprende: con él concuerdan las frases en primera persona. */
+export type Gender = 'f' | 'm';
+
+/** Lo que cambia de una línea en femenino; lo que falta es igual que en masculino. */
+export interface GenderForm {
+  tokens?: Token[];
+  es?: string;
+  note?: string;
+  /** Otras formas que valen en femenino (la masculina vale siempre, como antes). */
+  accept?: string[];
+  oral?: Spoken;
 }
 
 /** Frase que se aprende: tiene id para seguir su progreso. */
@@ -113,6 +132,8 @@ export interface LineText {
   turns: Record<string, Turn[]>;
   /** «Así se dice de verdad»: la forma hablada de algunas frases de la línea, por id. */
   oral?: Record<string, Spoken>;
+  /** Frases que cambian si quien habla es mujer, por id (ver Line.fem). */
+  fem?: Record<string, GenderForm>;
 }
 
 export interface GuideSection {

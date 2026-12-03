@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { applyChallengeWin, applySession, applyStats, audioActive, AUDIO_PAUSE_MINUTES, micActive, reconcileOnOpen, type PhraseStat, type Progress, type SessionResult, type SessionSummary } from '../engine/progress';
 import { dayKey } from '../engine/dates';
+import { setGender } from '../data';
 import { configureFeedback } from '../services/feedback';
 import { configureSpeech } from '../services/speech';
 import { applyTheme, watchSystemTheme } from '../services/theme';
@@ -48,6 +49,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     if (boot.lost > 1) return { emoji: '🥲', text: `Has perdido tu racha de ${boot.lost} días. ¡Empieza una nueva hoy!` };
     return null;
   });
+
+  // Las frases en el género de quien aprende. Durante el render, no en un efecto: así ya están
+  // en su sitio cuando una pantalla genera la lección (no hace nada si no ha cambiado).
+  setGender(progress.settings.gender);
 
   // Progreso que acaba de llegar de otra pestaña: ya está guardado, no se vuelve a escribir.
   const external = useRef<Progress | null>(null);

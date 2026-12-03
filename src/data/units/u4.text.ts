@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { L, P, W } from '../line';
+import { F, L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -54,7 +54,7 @@ const text: LineText = {
     ],
     'u4-l3': [
       { npc: 'u4-enfants', answer: 'u4-fille', wrong: ['u4-quelage', 'u4-marie'] },
-      { npc: L('Tu es marié ?', '¿Estás casado?'), answer: 'u4-marie', wrong: ['u4-pasdenfants', 'u2-enchante'] },
+      { npc: L('Tu es marié ?', '¿Estás casado?', F('Tu es mariée ?', '¿Estás casada?')), answer: 'u4-marie', wrong: ['u4-pasdenfants', 'u2-enchante'] },
     ],
     'u4-l4': [
       { npc: L('Il est comment , ton copain ?', '¿Cómo es tu novio?'), answer: 'u4-grand', wrong: ['u4-retraite', 'u4-enfants'] },
@@ -69,6 +69,12 @@ const text: LineText = {
   oral: {
     'u4-quelage': { fr: 'T’as quel âge ?', note: 'Al hablar, tu pierde la u delante de vocal: t’as, t’es, t’habites. Por escrito, siempre tu as.' },
     'u4-pasdenfants': { fr: 'J’ai pas d’enfants .', note: 'En la conversación el ne casi siempre desaparece: la negación la lleva pas.' },
+  },
+  // Si quien aprende es mujer (Profile → Hablas de ti en): ver Line.fem.
+  fem: {
+    'u4-marie': F('Je suis mariée .', 'Estoy casada', { note: 'En masculino, marié (suena igual). Para decir que no: «Je suis célibataire».' }),
+    'u4-cestmoi': F(null, 'La de la foto soy yo'),
+    'u4-moije': F('Moi , je suis fille unique .', 'Yo soy hija única', { note: 'Moi delante de je sirve para resaltar, como el «yo» del español: je no puede ir solo, moi sí. Hijo único: fils unique.' }),
   },
   turns: {
     'u4-c': [

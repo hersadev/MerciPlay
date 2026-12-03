@@ -1,5 +1,5 @@
 import type { LineText } from '../../types';
-import { L, P, W } from '../line';
+import { F, L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
@@ -77,7 +77,7 @@ const text: LineText = {
       {
         context: 'Son las once de la noche y tu vecina te invita a tomar algo.',
         npc: L('Tu viens boire un verre ?', '¿Vienes a tomar algo?'),
-        answer: L('Non merci , je suis fatigué .', 'No, gracias, estoy cansado.'),
+        answer: L('Non merci , je suis fatigué .', 'No, gracias, estoy cansado.', F('Non merci , je suis fatiguée .', 'No, gracias, estoy cansada.')),
         wrong: ['u5-midi', 'u1-bonjour'],
         phrase: 'u5-fatigue',
       },
@@ -88,6 +88,10 @@ const text: LineText = {
       { context: 'Una compañera nueva quiere llamarte para quedar.', npc: L('Tu me donnes ton numéro ?', '¿Me das tu número?'), answer: 'u5-numero', wrong: ['u5-anniversaire', 'u5-quelleheure'] },
     ],
   },
+  // Si quien aprende es mujer (Profile → Hablas de ti en): ver Line.fem.
+  fem: {
+    'u5-fatigue': F('Le soir , je suis fatiguée .', 'Por la noche estoy cansada', { note: 'Le soir es la tarde-noche, de las seis más o menos en adelante. En masculino, fatigué (suena igual).' }),
+  },
   turns: {
     'u5-c': [
       { npc: L('Salut ! Dis , tu te lèves à quelle heure le matin ?', '¡Hola! Oye, ¿a qué hora te levantas por la mañana?') },
@@ -97,7 +101,7 @@ const text: LineText = {
       { npc: L('D’accord . Et tu commences à quelle heure ?', 'Vale. ¿Y a qué hora empiezas?') },
       { me: { answer: 'u5-commence', wrong: ['u5-mecouche', 'u5-quelleheure'] } },
       { npc: L('Ah , moi je commence à dix heures . Tu dînes avec nous ce soir ?', 'Ah, yo empiezo a las diez. ¿Cenas con nosotros esta noche?') },
-      { me: { answer: L('Merci , mais je suis fatigué . Je me couche !', 'Gracias, pero estoy cansado. ¡Me voy a la cama!'), wrong: ['u5-lundi', 'u3-delicieux'], phrase: 'u5-fatigue' } },
+      { me: { answer: L('Merci , mais je suis fatigué . Je me couche !', 'Gracias, pero estoy cansado. ¡Me voy a la cama!', F('Merci , mais je suis fatiguée . Je me couche !', 'Gracias, pero estoy cansada. ¡Me voy a la cama!')), wrong: ['u5-lundi', 'u3-delicieux'], phrase: 'u5-fatigue' } },
       { npc: L('Pas de problème . Bonne nuit !', 'No pasa nada. ¡Buenas noches!') },
       { me: { answer: L('Bonne nuit , à demain !', '¡Buenas noches, hasta mañana!'), wrong: ['u1-bonsoir', 'u5-midi'], phrase: 'u1-ademain', hint: 'Te vas a dormir: bonsoir solo sirve para saludar.' } },
     ],
