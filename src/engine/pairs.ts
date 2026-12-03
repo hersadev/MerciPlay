@@ -7,11 +7,11 @@ const asLine = (p: PairOption): Line => ({ tokens: [{ fr: p.fr }], es: p.es });
 
 /**
  * «¿Cuál has oído?»: se oye una de las opciones de un par mínimo y hay que elegirla.
- * Con un grupo, todo sale de él; sin grupo, se reparten entre todos. No se repite el mismo
- * juego seguido, y cada vez suena una opción al azar.
+ * Salen de los grupos pedidos (o de todos, con null), por turnos. No se repite el mismo juego
+ * seguido, y cada vez suena una opción al azar.
  */
-export function buildPairs(groupId: string | null, rng: Rng = Math.random, n = PAIRS_LENGTH): Exercise[] {
-  const groups = groupId ? PAIR_GROUPS.filter((g) => g.id === groupId) : PAIR_GROUPS;
+export function buildPairs(groupIds: string[] | null, rng: Rng = Math.random, n = PAIRS_LENGTH): Exercise[] {
+  const groups = groupIds ? PAIR_GROUPS.filter((g) => groupIds.includes(g.id)) : PAIR_GROUPS;
   if (!groups.length) return [];
   // Cada grupo da sus juegos barajados; se va tomando uno de cada grupo por turnos.
   const decks = shuffle(groups, rng).map((g) => ({ g, sets: shuffle(g.sets, rng), next: 0 }));

@@ -46,7 +46,7 @@ import { PAIRS_LENGTH } from '../src/engine/sizes';
 import { BACKGROUNDS, contrastRatio, inkFor, MIN_CONTRAST, textOn } from '../src/engine/contrast';
 import { VERBS } from '../src/data/verbs';
 import { conjSentence, conjStatId, conjugate, subjectsOf, SUBJECTS, tableRows } from '../src/engine/conjugation';
-import { CONJ_PER_LESSON } from '../src/engine/lessonBuilder';
+import { CONJ_PER_LESSON, EAR_PER_LESSON } from '../src/engine/lessonBuilder';
 
 let errors = 0;
 let checks = 0;
@@ -376,9 +376,18 @@ console.log('• Pronunciación');
       check(set.every((o) => !/'/.test(o.fr) && !/[.?!]$/.test(o.es)), `${tag}: apóstrofo recto o punto final`);
     }
   }
+  // Lecciones con oído: grupos que existen, solo en lecciones de frases, y dos rondas si hay audio.
+  for (const l of LESSONS.filter((l) => l.ear)) {
+    check(l.kind === 'learn' && l.ear!.every((id) => gids.has(id)), `${l.id}: ear con un grupo que no existe o en una lección que no es de frases`);
+    for (let seed = 1; seed <= 10; seed++) {
+      const n = (audio: boolean) => buildLesson(l, { audio, speak: false, write: false, rng: seeded(seed) }).filter((e) => e.type === 'pair').length;
+      check(n(true) === EAR_PER_LESSON && n(false) === 0, `${l.id}: rondas de oído mal repartidas`);
+    }
+  }
+  check(LESSONS.some((l) => l.ear?.includes('pc-imparfait')), 'oído: ninguna lección entrena j’ai parlé / je parlais');
   for (const group of [null, ...PAIR_GROUPS.map((g) => g.id)]) {
     for (let seed = 1; seed <= 20; seed++) {
-      const exs = buildPairs(group, seeded(seed));
+      const exs = buildPairs(group ? [group] : null, seeded(seed));
       check(exs.length === PAIRS_LENGTH, `pares ${group ?? 'todo'}: ${exs.length} rondas`);
       let prev = '';
       for (const ex of exs) {
@@ -461,7 +470,7 @@ console.log('• Generación de ejercicios');
 function correctValue(ex: Exercise): unknown {
   switch (ex.type) {
     case 'pickMeaning': return ex.answer;
-    case 'pickFrench': case 'listen': case 'respond': return ex.answer;
+    case 'pickFrench': case 'listen': case 'respond': case 'pair': return ex.answer;
     case 'fill': return ex.line.tokens[ex.blank].fr;
     case 'build': case 'dictation': return wordTokens(ex.line);
     case 'trueFalse': return ex.answer;
@@ -498,6 +507,9 @@ function checkExercise(ex: Exercise, where: string) {
       }
       break;
     }
+    case 'pair':
+      check(ex.options[ex.answer]?.line === ex.line && ex.options.every((_, i) => i === ex.answer || !isCorrect(ex, i)), `${where} pair: respuesta mal corregida`);
+      break;
     case 'trueFalse':
       check(ex.answer === (ex.es === ex.line.es), `${where} trueFalse: la respuesta no cuadra con la tarjeta`);
       check(!isCorrect(ex, !ex.answer), `${where} trueFalse: las dos respuestas valen`);

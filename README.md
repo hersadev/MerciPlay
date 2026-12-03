@@ -92,7 +92,9 @@ las nasales, la *liaison*, el *enchaînement* y los **pares mínimos**. Esos se 
 iguales y hay que elegirla. Son 8 grupos, cada uno con lo que hay que escuchar: *tu / tout*,
 *le / les*, *je / j’ai*, *j’ai parlé / je parlais* (sin oír la *é* cerrada y la *è* abierta no se
 distingue de oído el *passé composé* del *imparfait*), *vin / vent / vont*, *bon / bonne*,
-*petit / petite* e *il aime / ils aiment*.
+*petit / petite* e *il aime / ils aiment*. Además, las cuatro lecciones de frases de la línea 13
+(la del *imparfait*) traen dos rondas de *j’ai parlé / je parlais* cada una, en lugar de dos
+repasos sueltos de frases anteriores y solo si hay audio (campo `ear` de la lección).
 
 Quien ya sabe algo puede **saltar una línea con un examen**: 12 preguntas, con 2 fallos como mucho.
 Sus frases y palabras entran en el repaso repartidas en los días siguientes.

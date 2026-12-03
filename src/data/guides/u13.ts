@@ -19,6 +19,14 @@ const guide: GuideSection[] = [
     ],
   },
   {
+    title: 'Oírlo: j’ai parlé o je parlais',
+    body: 'El passé composé y el imparfait se parecen mucho al oído. Hay dos pistas: al principio, j’ai [ʒe] frente a je [ʒə]; al final, la é cerrada de parlé [e], con los labios estirados, frente a la è abierta de parlais [ɛ]. Por eso las lecciones de esta línea traen rondas de «¿Cuál has oído?», y en Pronunciación puedes practicarlo cuanto quieras.',
+    examples: [
+      { fr: 'j’ai parlé · je parlais', es: '[ʒe paʁle] · [ʒə paʁlɛ]: he hablado · hablaba' },
+      { fr: 'j’ai mangé · je mangeais', es: '[ʒe mɑ̃ʒe] · [ʒə mɑ̃ʒɛ]: he comido · comía' },
+    ],
+  },
+  {
     title: 'Il y avait y c’était',
     body: 'Il y a (hay) pasa a il y avait (había) y c’est (es) a c’était (era). Son de las formas que más se usan al recordar.',
     examples: [

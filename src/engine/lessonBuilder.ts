@@ -12,6 +12,7 @@ import { isDue, overdue } from './srs';
 import { reviewIds } from './reviewItems';
 import { curiosityReviewExercise } from './curiosityBuilder';
 import { CHALLENGE_LENGTH, PRACTICE_MAX, PRACTICE_MIN } from './sizes';
+import { buildPairs } from './pairs';
 
 export interface BuildOptions {
   /** Hay voz francesa disponible: se añaden ejercicios de escucha. */
@@ -296,7 +297,10 @@ export function buildLesson(lesson: Lesson, opts: BuildOptions): Exercise[] {
   const reviewOthers = reviewPool.filter((p) => !toWrite.includes(p));
   // El repaso de lo anterior ya no añade más frases para escribir: con dos basta.
   const reviewOpts = toWrite.length ? { ...opts, write: false } : opts;
-  for (const p of sample(reviewOthers.length >= 2 ? reviewOthers : reviewPool, 2, rng)) practice.push(practiceExercise(p, preferred, reviewOpts, rng));
+  // Con rondas de oído (que ya repasan lo anterior: j’ai parlé frente a je parlais), ocupan su sitio.
+  const ear = opts.audio && lesson.ear?.length ? buildPairs(lesson.ear, rng, EAR_PER_LESSON) : [];
+  for (const p of sample(reviewOthers.length >= 2 ? reviewOthers : reviewPool, 2 - ear.length, rng)) practice.push(practiceExercise(p, preferred, reviewOpts, rng));
+  practice.push(...ear);
 
   // Conjugar: las tablas nuevas se presentan tras las frases y se practican con otras personas.
   const { tables, drills } = conjugationFor(lesson, opts, rng);
@@ -308,6 +312,9 @@ export function buildLesson(lesson: Lesson, opts: BuildOptions): Exercise[] {
 
   return [...intro, ...tables, ...shuffle(practice, rng), ...(pairs.type === 'match' && pairs.pairs.length >= 3 ? [pairs] : []), ...respond];
 }
+
+/** Rondas de «¿Cuál has oído?» en una lección con `ear`. */
+export const EAR_PER_LESSON = 2;
 
 /** Ejercicios de conjugar en cada lección de frases (si ya hay verbos vistos). */
 export const CONJ_PER_LESSON = 2;

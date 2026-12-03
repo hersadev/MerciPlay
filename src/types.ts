@@ -96,6 +96,11 @@ export interface Lesson {
    * ninguno: «Tu veux venir ?» repasa vouloir, pouvoir y devoir.
    */
   drill?: string[];
+  /**
+   * Grupos de pares mínimos (ids de data/pairs.ts) que se oyen en esta lección: dos rondas de
+   * «¿Cuál has oído?» (si hay audio). La del imparfait entrena j’ai parlé / je parlais.
+   */
+  ear?: string[];
 }
 
 /**

@@ -43,7 +43,7 @@ export function LessonRoute({ id }: { id: string }) {
 /** «¿Cuál has oído?» de un grupo de pares mínimos, o de todos («todo»). */
 export function EarRoute({ group }: { group: string }) {
   const { audioOn } = useStore();
-  const exercises = useMemo(() => buildPairs(group === 'todo' ? null : group), [group]);
+  const exercises = useMemo(() => buildPairs(group === 'todo' ? null : [group]), [group]);
   // Sin audio al entrar no hay nada que oír: de vuelta a la lista, que explica cómo activarlo.
   // Si se pausa a mitad, la sesión sigue y cambia cada par por su traducción.
   const [hadAudio] = useState(audioOn);
