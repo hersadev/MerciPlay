@@ -31,7 +31,9 @@ import { loadStory, STORIES } from '../src/data/stories';
 import { FULL_STORIES } from '../src/data/stories/all';
 import { readFileSync } from 'node:fs';
 import { importProgress } from '../src/services/storage';
-import { CURIOSITIES } from '../src/data/curiosities';
+import { CURIOSITIES, CURIOSITY_COLOR } from '../src/data/curiosities';
+import { countWords, WRITING, WRITING_COLOR } from '../src/data/writing';
+import { WRITING_TEXTS, writingTask } from '../src/data/writingTexts';
 import { reviewIds } from '../src/engine/reviewItems';
 import { applyStats } from '../src/engine/progress';
 import { backupDue, BACKUP_EVERY_DAYS, lastBackupLabel } from '../src/engine/backup';
@@ -245,6 +247,37 @@ for (const st of FULL_STORIES) {
     }
   });
   check(st.steps.filter((x) => x.kind === 'question').length >= 2, `${st.id}: pocas preguntas de comprensión`);
+}
+
+// ---------- 1d. Redacciones ----------
+console.log('• Redacciones');
+{
+  const ids = new Set<string>();
+  // Largo de cada nivel, como en el DELF.
+  const RANGE: Record<string, [number, number]> = { A1: [40, 50], A2: [60, 80], B1: [160, 180], B2: [250, 280] };
+  check(Object.keys(WRITING_TEXTS).join() === WRITING.map((w) => w.id).join(), 'redacción: la lista y los textos no tienen las mismas redacciones');
+  for (const meta of WRITING) {
+    const w = writingTask(meta.id);
+    if (!w) {
+      check(false, `${meta.id}: no tiene texto`);
+      continue;
+    }
+    check(!ids.has(w.id) && !LESSONS.some((l) => l.id === w.id) && !STORIES.some((st) => st.id === w.id) && !CURIOSITIES.some((c) => c.id === w.id), `redacción: id repetido ${w.id}`);
+    ids.add(w.id);
+    check(LESSONS.some((l) => l.id === w.unlockAfter), `${w.id}: unlockAfter ${w.unlockAfter} no existe`);
+    check(LESSON_UNIT[w.unlockAfter]?.level === w.level, `${w.id}: es de ${w.level}, pero se desbloquea en una línea de ${LESSON_UNIT[w.unlockAfter]?.level}`);
+    check(w.words.join() === RANGE[w.level].join(), `${w.id}: el largo de ${w.level} es ${RANGE[w.level].join('–')} palabras`);
+    const n = countWords(w.model.join('\n'));
+    check(n >= w.words[0] && n <= w.words[1], `${w.id}: el modelo tiene ${n} palabras y pide ${w.words.join('–')}`);
+    check(w.model.length === w.modelEs.length, `${w.id}: el modelo y su traducción no tienen los mismos párrafos`);
+    check(w.checklist.length >= 4 && w.checklist.every((q) => /^¿.+\?$/.test(q) || /^.+, ¿.+\?$/.test(q)), `${w.id}: la lista necesita al menos 4 preguntas (¿…?)`);
+    check(w.promptFr && w.prompt && w.title && w.titleFr && w.genre, `${w.id}: falta la consigna, el título o el tipo de texto`);
+    check(![...w.promptFr, ...w.model.join('')].some((ch, i, all) => ch === ' ' && /[?!:;]/.test(all[i + 1] ?? '')), `${w.id}: espacio normal antes de ? ! : ;`);
+  }
+  // Por orden de la ruta, como se desbloquean.
+  const order = WRITING.map((w) => lessonIndex(w.unlockAfter));
+  check(order.every((x, i) => i === 0 || x > order[i - 1]), 'redacción: no están en el orden en que se desbloquean');
+  check(countWords('Bonjour à tous ! J’ai vingt-huit ans – c’est-à-dire…') === 7, 'redacción: countWords no cuenta como el DELF');
 }
 
 // ---------- 1c. Curiosidades ----------
@@ -724,6 +757,15 @@ check(!applySession(p, { kind: sessionKind(LESSONS[0]), lessonId: LESSONS[0].id,
   const practice = (from: Progress) => applySession(from, { kind: 'practice', graded: 5, mistakes: 0, phrases: { [id]: { seen: 1, wrong: 0 } }, finishedAt: today }).summary;
   check(!practice(due).reduced && practice(notDue).reduced && practice(notDue).xp < practice(due).xp, 'el repaso sin frases pendientes debe dar menos puntos');
 }
+// Una redacción da sus puntos y queda hecha, pero sin «sin fallos»: nadie la ha corregido.
+{
+  const w = applySession(initialProgress(), { kind: 'writing', lessonId: WRITING[0].id, graded: 1, mistakes: 0, phrases: {}, finishedAt: new Date() });
+  check(w.summary.xp > 0 && !w.summary.perfect && w.progress.completed[WRITING[0].id] && w.progress.counters.perfect === 0, 'una redacción terminada no se apunta bien');
+  check(migrate({ ...initialProgress(), writings: undefined }).writings && !migrate({}).settings.hardConversations, 'migrate: faltan los borradores o el modo difícil');
+}
+// Modo difícil: en cada turno se enseña en español lo que hay que decir.
+for (const l of LESSONS.filter((x) => x.conversation))
+  for (const t of l.conversation!.turns) if ('me' in t) check(resolve(t.me.answer).es.trim(), `${l.id}: un turno sin traducción (el modo difícil la enseña)`);
 // Las parejas y las conversaciones llevan la frase de cada pareja o respuesta, para el repaso.
 for (const l of LESSONS) {
   for (const ex of buildLesson(l, { audio: false, write: false, speak: false, rng: seeded(LESSONS.indexOf(l) + 1) })) {
@@ -747,7 +789,7 @@ check(personalize('¡Bien hecho{n}!', 'Ana') === '¡Bien hecho, Ana!' && persona
 check(cleanName('  Ana   María ') === 'Ana María' && cleanName('x'.repeat(50)).length === 20, 'el nombre no se limpia bien');
 {
   const rng = seeded(7);
-  for (const ev of ['learn', 'conversation', 'practice', 'story', 'curiosity', 'exam'] as CheerEvent[])
+  for (const ev of ['learn', 'conversation', 'practice', 'story', 'curiosity', 'exam', 'writing'] as CheerEvent[])
     for (const acc of [1, 0.9, 0.5])
       for (let i = 0; i < 20; i++)
         for (const name of ['Ana', '']) {
@@ -967,7 +1009,7 @@ for (const [bad, why] of [
   check(!(await accepts(bad)), `se acepta una copia con ${why}`);
 
 console.log('• Colores');
-for (const { id, color } of UNITS) {
+for (const { id, color } of [...UNITS, { id: 'curiosidades', color: CURIOSITY_COLOR }, { id: 'redacciones', color: WRITING_COLOR }]) {
   const ok = /^#[0-9a-f]{6}$/i.test(color);
   check(ok, `color: ${id} no es un hex de 6 cifras (${color})`);
   if (!ok) continue;

@@ -3,12 +3,15 @@ import { StoryCover } from '../components/StoryCover';
 import { LESSON_UNIT, lineNumber, UNITS } from '../data';
 import { CURIOSITIES, CURIOSITY_COLOR } from '../data/curiosities';
 import { STORIES } from '../data/stories';
+import { WRITING, WRITING_COLOR } from '../data/writing';
 import { navigate } from '../state/router';
 import { useStore } from '../state/store';
 import { unitVars } from '../engine/contrast';
 
-/** Pestaña de lectura: historias y curiosidades del mundo francófono. */
-export function Stories({ view }: { view: 'historias' | 'curiosidades' }) {
+export type StoriesView = 'historias' | 'curiosidades' | 'redaccion';
+
+/** Pestaña de lectura (historias y curiosidades del mundo francófono) y de escritura (redacciones). */
+export function Stories({ view }: { view: StoriesView }) {
   return (
     <div className="page">
       <div className="segmented">
@@ -18,8 +21,11 @@ export function Stories({ view }: { view: 'historias' | 'curiosidades' }) {
         <button type="button" className={view === 'curiosidades' ? 'active' : ''} onClick={() => navigate('/historias/curiosidades', { replace: true })}>
           Curiosidades
         </button>
+        <button type="button" className={view === 'redaccion' ? 'active' : ''} onClick={() => navigate('/historias/redaccion', { replace: true })}>
+          Escribir
+        </button>
       </div>
-      {view === 'historias' ? <Library /> : <Curiosities />}
+      {view === 'historias' ? <Library /> : view === 'curiosidades' ? <Curiosities /> : <Writings />}
     </div>
   );
 }
@@ -50,6 +56,46 @@ function Curiosities() {
             {progress.completed[c.id] ? <span className="curio-done" aria-label="Practicada">✓</span> : <span className="chev">›</span>}
           </button>
         ))}
+      </div>
+    </>
+  );
+}
+
+/** Redacciones del DELF: se desbloquean, como las historias, al terminar una línea. */
+function Writings() {
+  const { progress } = useStore();
+  const done = WRITING.filter((w) => progress.completed[w.id]).length;
+  return (
+    <>
+      <header className="page-head">
+        <span className="page-mark" aria-hidden="true">✍️</span>
+        <div>
+          <h1>Escribir</h1>
+          <p className="muted small">
+            Postales, correos e invitaciones como los del DELF. Escribes tu texto, lo revisas con una lista y lo comparas con un modelo. {done}/{WRITING.length} escritas.
+          </p>
+        </div>
+      </header>
+      <div className="conv-list curio-list" style={unitVars(WRITING_COLOR)}>
+        {WRITING.map((w) => {
+          const unit = LESSON_UNIT[w.unlockAfter];
+          const unlocked = !!progress.completed[w.unlockAfter];
+          const draft = !!progress.writings?.[w.id]?.trim();
+          return (
+            <button key={w.id} type="button" className={`conv-item ${unlocked ? '' : 'locked'}`} disabled={!unlocked} onClick={() => navigate(`/redaccion/${w.id}`)}>
+              <span className="conv-avatar" aria-hidden="true">{unlocked ? w.emoji : '🔒'}</span>
+              <span>
+                <strong>{w.title}</strong>
+                <small>
+                  {w.level} · {w.genre} · {w.words[0]}–{w.words[1]} palabras
+                  {!unlocked && ` · se desbloquea al terminar la línea ${lineNumber(UNITS.indexOf(unit))} (${unit.title})`}
+                  {unlocked && !progress.completed[w.id] && draft && ' · borrador guardado'}
+                </small>
+              </span>
+              {progress.completed[w.id] ? <span className="curio-done" aria-label="Escrita">✓</span> : unlocked && <span className="chev">›</span>}
+            </button>
+          );
+        })}
       </div>
     </>
   );

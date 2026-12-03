@@ -13,7 +13,7 @@ export interface Cheer {
   es: string;
 }
 
-export type CheerEvent = 'learn' | 'conversation' | 'practice' | 'story' | 'curiosity' | 'exam';
+export type CheerEvent = 'learn' | 'conversation' | 'practice' | 'story' | 'curiosity' | 'exam' | 'writing';
 
 /** Largo máximo del nombre: cabe en los títulos sin romper la maqueta. */
 export const NAME_MAX = 20;
@@ -53,6 +53,11 @@ const POOLS: Record<CheerEvent, Cheer[]> = {
     { fr: 'Impressionnant !', es: '¡Se nota que ya sabías{n}! Sigues el viaje unas estaciones más adelante.' },
     { es: 'Línea saltada{n}. Sus frases entran en tu repaso para que no se olviden.' },
   ],
+  writing: [
+    { fr: 'Bien écrit !', es: '¡Un texto entero escrito por ti{n}! Eso es lo que pide el DELF.' },
+    { fr: 'Quelle plume !', es: '¡Qué buena pluma{n}! Escribir es donde de verdad se fija la gramática.' },
+    { es: 'Otro texto para tu carpeta{n}. Relee el modelo dentro de unos días y compáralo.' },
+  ],
   story: [
     { fr: 'Tu as tout compris !', es: '¡Has leído una historia entera en francés{n}!' },
     { fr: 'Ça t’a plu ?', es: '¿Te ha gustado{n}? Leer historias es la mejor forma de fijar lo aprendido.' },
@@ -79,7 +84,7 @@ const TOUGH_BELOW = 0.7;
 
 /** Mensaje de ánimo al terminar una sesión. */
 export function sessionCheer(event: CheerEvent, accuracy: number, name: string, rng: Rng = Math.random): Cheer {
-  const pool = event !== 'story' && accuracy >= 1 ? PERFECT : event !== 'story' && accuracy < TOUGH_BELOW ? TOUGH : POOLS[event];
+  const pool = event === 'writing' ? POOLS.writing : event !== 'story' && accuracy >= 1 ? PERFECT : event !== 'story' && accuracy < TOUGH_BELOW ? TOUGH : POOLS[event];
   const c = pool[Math.floor(rng() * pool.length)];
   return { ...c, es: personalize(c.es, name) };
 }

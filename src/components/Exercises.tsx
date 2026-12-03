@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { frText } from '../data/line';
-import { spokenMatches } from '../engine/answer';
+import { accentSlip, matchesLine, spokenMatches } from '../engine/answer';
 import { shuffle } from '../engine/random';
 import { sfx } from '../services/feedback';
 import { scrollAboveFooter } from '../services/scroll';
-import { recognitionMessage, recognize, RecognitionError } from '../services/recognition';
+import { recognitionMessage, recognitionSupported, recognize, RecognitionError } from '../services/recognition';
 import { speakLine, speakToken, whenQuiet } from '../services/speech';
 import { useStore } from '../state/store';
 import type { Exercise, Line, Token, Voice } from '../types';
@@ -12,6 +12,7 @@ import { TENSE_LABEL } from '../data/verbs';
 import { ConjTable } from './ConjTable';
 import { FrLine, SpeakButton, SpeakerIcon } from './ui';
 import { SpokenNote } from './SpokenNote';
+import { AccentKeys, insertAtCursor } from './AccentKeys';
 
 type Of<T extends Exercise['type']> = Extract<Exercise, { type: T }>;
 
@@ -387,10 +388,19 @@ export function RespondEx({ ex, locked, value, onChange }: ExerciseProps<'respon
   );
 }
 
-type ChatItem = { who: 'npc' | 'me'; line: Line };
+/** En una conversación, `slip`: lo escribió bien salvo las tildes (vale, pero se avisa). */
+type ChatItem = { who: 'npc' | 'me'; line: Line; slip?: boolean };
 
 export function ConversationEx({ ex, onChange, onMistake, onProgress }: ExerciseProps<'conversation'>) {
   const conv = ex.conversation;
+  const { progress, update, micOn } = useStore();
+  const hard = progress.settings.hardConversations;
+  // Modo difícil: se dice si hay micrófono y se escribe si el teclado está activado. Sin ninguno
+  // de los dos, se elige como siempre.
+  const canSpeak = micOn && recognitionSupported() && navigator.onLine;
+  const canWrite = progress.settings.writing;
+  // «Ver las opciones» en un turno difícil: solo para ese turno.
+  const [showOptions, setShowOptions] = useState(false);
   const [step, setStep] = useState(0);
   const [log, setLog] = useState<ChatItem[]>([]);
   const [typing, setTyping] = useState(false);
@@ -434,17 +444,22 @@ export function ConversationEx({ ex, onChange, onMistake, onProgress }: Exercise
     scrollAboveFooter(endRef.current);
   }, [log, typing, step, hint]);
 
+  /** Tu turno, bien dicho (elegido, escrito o en voz alta): se añade al chat y se sigue. */
+  const say = (line: Line, slip = false) => {
+    sfx.correct();
+    speakLine(line);
+    setLog((l) => [...l, { who: 'me', line, slip }]);
+    setWrong(new Set());
+    setHint(null);
+    setShowOptions(false);
+    setStep((s) => s + 1);
+  };
+
   const choose = (i: number) => {
     if (!turn || !('me' in turn)) return;
     const opt = turn.me.options[i];
-    if (i === turn.me.answer) {
-      sfx.correct();
-      speakLine(opt);
-      setLog((l) => [...l, { who: 'me', line: opt }]);
-      setWrong(new Set());
-      setHint(null);
-      setStep((s) => s + 1);
-    } else {
+    if (i === turn.me.answer) say(opt);
+    else {
       sfx.wrong();
       onMistake([turn.me.phraseId]);
       setWrong((w) => new Set(w).add(i));
@@ -461,6 +476,8 @@ export function ConversationEx({ ex, onChange, onMistake, onProgress }: Exercise
       return n;
     });
 
+  const hardTurn = hard && (canSpeak || canWrite) && !showOptions && turn && 'me' in turn;
+
   return (
     <div className="ex ex-conv">
       <div className="scene">
@@ -469,6 +486,19 @@ export function ConversationEx({ ex, onChange, onMistake, onProgress }: Exercise
           <div className="scene-name">{conv.partner.name}</div>
           <div className="scene-text">{conv.scene}</div>
         </div>
+        <button
+          type="button"
+          className={`conv-mode ${hard ? 'on' : ''}`}
+          aria-pressed={hard}
+          title={hard ? 'Modo difícil: tu turno se dice o se escribe' : 'Modo fácil: eliges tu respuesta'}
+          onClick={() => {
+            sfx.tap();
+            setShowOptions(false);
+            update((p) => ({ ...p, settings: { ...p.settings, hardConversations: !p.settings.hardConversations } }));
+          }}
+        >
+          {hard ? '🔥 Difícil' : 'Fácil'}
+        </button>
       </div>
       <div className="chat">
         {log.map((m, i) => (
@@ -484,6 +514,7 @@ export function ConversationEx({ ex, onChange, onMistake, onProgress }: Exercise
             >
               <FrLine line={m.line} />
               {openEs.has(i) && <span className="bubble-es">{m.line.es}</span>}
+              {m.slip && <span className="bubble-slip">Ojo a las tildes: se escribe así.</span>}
             </button>
             <SpeakButton line={m.line} voice={m.who === 'npc' ? conv.partner.voice : 'f'} small />
           </div>
@@ -496,9 +527,22 @@ export function ConversationEx({ ex, onChange, onMistake, onProgress }: Exercise
         )}
       </div>
 
-      {turn && 'me' in turn && (
+      {hardTurn && (
+        <HardTurn
+          key={step}
+          answer={turn.me.options[turn.me.answer]}
+          hint={turn.me.hint}
+          canSpeak={canSpeak}
+          canWrite={canWrite}
+          onRight={(slip) => say(turn.me.options[turn.me.answer], slip)}
+          onMiss={() => onMistake([turn.me.phraseId])}
+          onShowOptions={() => setShowOptions(true)}
+        />
+      )}
+      {turn && 'me' in turn && !hardTurn && (
         <div className="conv-choices">
           <p className="conv-ask">Tu turno: ¿qué dices?</p>
+          {hard && !canSpeak && !canWrite && <p className="conv-hint">Para el modo difícil, activa en tu perfil los ejercicios de escribir o de hablar.</p>}
           {hint && <p className="conv-hint" aria-hidden="true">💡 {hint}</p>}
           {/* Siempre montada (posición absoluta: no ocupa hueco) para que el lector anuncie la pista. */}
           <p className="sr-only" aria-live="polite">
@@ -518,15 +562,151 @@ export function ConversationEx({ ex, onChange, onMistake, onProgress }: Exercise
   );
 }
 
-/** Teclas para las letras con tilde, que no todos los teclados tienen a mano. */
-const ACCENTS = ['é', 'è', 'ê', 'à', 'ç', 'ù', 'â', 'î', 'ô', 'œ'];
+/** Intentos fallidos de un turno difícil tras los que se enseña cómo se dice. */
+const HARD_TRIES = 2;
 
-/** Campo para escribir en francés, con las teclas de las tildes debajo. Enter comprueba. */
-function FrInput({ locked, onChange, placeholder, label, short }: { locked: boolean; onChange: (v: unknown) => void; placeholder: string; label: string; short?: boolean }) {
+/**
+ * Tu turno en modo difícil: sabes qué quieres decir (en español) y lo dices en voz alta o lo
+ * escribes. Se corrige como los ejercicios de hablar y de escribir. Tras un par de fallos se
+ * enseña la frase, y las opciones están siempre a mano.
+ */
+function HardTurn({
+  answer,
+  hint,
+  canSpeak,
+  canWrite,
+  onRight,
+  onMiss,
+  onShowOptions,
+}: {
+  answer: Line;
+  hint?: string;
+  canSpeak: boolean;
+  canWrite: boolean;
+  onRight: (slip: boolean) => void;
+  onMiss: () => void;
+  onShowOptions: () => void;
+}) {
+  const [text, setText] = useState('');
+  const [listening, setListening] = useState(false);
+  // Lo que ha fallado y, si se dijo en voz alta, lo que se entendió.
+  const [message, setMessage] = useState<string | null>(null);
+  const [heard, setHeard] = useState<string | null>(null);
+  const [misses, setMisses] = useState(0);
+  const rec = useRef<{ abort: () => void } | null>(null);
+  useEffect(() => () => rec.current?.abort(), []);
+
+  const miss = (said: string | null) => {
+    sfx.wrong();
+    onMiss();
+    setMisses((n) => n + 1);
+    setHeard(said);
+    setMessage(hint ?? (said ? 'No es lo que toca decir aquí.' : 'Eso no encaja aquí.'));
+  };
+
+  const send = () => {
+    if (!text.trim() || listening) return;
+    if (matchesLine(answer, text)) onRight(accentSlip(answer, text));
+    else miss(null);
+  };
+
+  const listen = () => {
+    if (listening) return rec.current?.abort();
+    setListening(true);
+    setMessage(null);
+    setHeard(null);
+    const r = recognize();
+    rec.current = r;
+    r.result.then(
+      (alts) => {
+        setListening(false);
+        if (spokenMatches(answer, alts)) onRight(false);
+        else miss(alts[0] ?? '');
+      },
+      (err: unknown) => {
+        setListening(false);
+        const code = err instanceof RecognitionError ? err.code : '';
+        if (code !== 'aborted') setMessage(recognitionMessage(code));
+      },
+    );
+  };
+
+  return (
+    <div className="conv-choices conv-hard">
+      <p className="conv-ask">
+        Tu turno: {canSpeak ? (canWrite ? 'dilo o escríbelo' : 'dilo') : 'escríbelo'} en francés
+      </p>
+      <p className="prompt-es">«{answer.es}»</p>
+      {canSpeak && (
+        <div className="listen-buttons listen-buttons-sm">
+          <button type="button" className={`listen-btn mic-btn ${listening ? 'mic-on' : ''}`} onClick={listen} aria-label={listening ? 'Dejar de escuchar' : 'Hablar'}>
+            <MicIcon />
+          </button>
+        </div>
+      )}
+      {listening && <p className="mic-status listening">Te escucho…</p>}
+      {canWrite && (
+        <div className="conv-write">
+          <FrInput
+            locked={listening}
+            onChange={(v) => setText(typeof v === 'string' ? v : '')}
+            placeholder="Tu respuesta…"
+            label="Tu respuesta en francés"
+            onEnter={send}
+            autoFocus={!canSpeak}
+          />
+          <button type="button" className="btn btn-ink btn-block" disabled={!text.trim() || listening} onClick={send}>
+            Enviar
+          </button>
+        </div>
+      )}
+      {heard !== null && (
+        <p className="mic-status miss">
+          He entendido «<span lang="fr">{heard}</span>».
+        </p>
+      )}
+      {message && <p className="conv-hint" aria-hidden="true">💡 {message}</p>}
+      {/* Siempre montada para que el lector anuncie cada fallo, aunque el mensaje se repita. */}
+      <p className="sr-only" aria-live="polite">
+        <span key={misses}>{message ?? ''}</span>
+      </p>
+      {misses >= HARD_TRIES && (
+        <p className="conv-solution">
+          Se dice: <FrLine line={answer} />
+        </p>
+      )}
+      <button type="button" className="skip-audio" onClick={onShowOptions}>
+        Ver las opciones
+      </button>
+    </div>
+  );
+}
+
+/**
+ * Campo para escribir en francés, con las teclas de las tildes debajo. Enter comprueba (pulsa el
+ * botón de abajo) o, con `onEnter`, hace lo que se le diga.
+ */
+export function FrInput({
+  locked,
+  onChange,
+  placeholder,
+  label,
+  short,
+  onEnter,
+  autoFocus = true,
+}: {
+  locked: boolean;
+  onChange: (v: unknown) => void;
+  placeholder: string;
+  label: string;
+  short?: boolean;
+  onEnter?: () => void;
+  autoFocus?: boolean;
+}) {
   const [text, setText] = useState('');
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    input.current?.focus({ preventScroll: true });
+    if (autoFocus) input.current?.focus({ preventScroll: true });
   }, []);
 
   const set = (v: string) => {
@@ -536,13 +716,7 @@ function FrInput({ locked, onChange, placeholder, label, short }: { locked: bool
   const insert = (ch: string) => {
     const el = input.current;
     if (!el || locked) return;
-    const start = el.selectionStart ?? text.length;
-    const end = el.selectionEnd ?? text.length;
-    set(text.slice(0, start) + ch + text.slice(end));
-    requestAnimationFrame(() => {
-      el.focus({ preventScroll: true });
-      el.setSelectionRange(start + ch.length, start + ch.length);
-    });
+    set(insertAtCursor(el, text, ch));
   };
 
   return (
@@ -564,16 +738,11 @@ function FrInput({ locked, onChange, placeholder, label, short }: { locked: bool
         onKeyDown={(e) => {
           if (e.key !== 'Enter' || e.nativeEvent.isComposing) return;
           e.preventDefault();
+          if (onEnter) return onEnter();
           document.querySelector<HTMLButtonElement>('.session-foot .btn:not(:disabled)')?.click();
         }}
       />
-      <div className="accent-keys" role="group" aria-label="Letras con tilde">
-        {ACCENTS.map((ch) => (
-          <button key={ch} type="button" className="accent-key" disabled={locked} onMouseDown={(e) => e.preventDefault()} onClick={() => insert(ch)}>
-            {ch}
-          </button>
-        ))}
-      </div>
+      <AccentKeys disabled={locked} onInsert={insert} />
     </>
   );
 }

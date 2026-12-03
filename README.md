@@ -9,7 +9,7 @@ unidad una **línea** numerada con el color de una línea real (1, 2, 3…) y ca
 **estación** (1·01, 1·02…). Al terminar, un billete *Validé* (o *Sans faute* si no hubo fallos).
 
 **Ahora mismo:** temario de A1 y A2 recorrido y el del B1 empezado · 24 líneas · 175 estaciones ·
-386 frases · 490 palabras de vocabulario · 83 tablas de conjugación · 8 historias · 15 curiosidades · 31 fiestas y temas del calendario
+386 frases · 490 palabras de vocabulario · 83 tablas de conjugación · 8 historias · 15 curiosidades · 11 redacciones · 31 fiestas y temas del calendario
 francés · 40 expresiones del día.
 
 Recorrer una zona es ver todo su temario, no tener ya ese nivel: un A2 de verdad pide entre 1.500 y
@@ -87,6 +87,21 @@ guía de su línea y en la guía de pronunciación; no se pide al escribir ni al
 
 Quien ya sabe algo puede **saltar una línea con un examen**: 12 preguntas, con 2 fallos como mucho.
 Sus frases y palabras entran en el repaso repartidas en los días siguientes.
+
+Las **conversaciones** tienen un **modo difícil** (se cambia en la propia conversación o en el
+perfil): en tu turno no hay opciones, sino lo que quieres decir en español, y lo dices en voz alta o
+lo escribes. Se corrige como los ejercicios de hablar y de escribir; tras dos fallos se enseña la
+frase, y las opciones siguen a mano («Ver las opciones»). Sin micrófono ni teclado, se elige como
+siempre.
+
+En **Historias → Escribir** están las **redacciones** del DELF: una postal, un correo, una
+invitación, una opinión, una reclamación… con el largo del examen (A1, 40–50 palabras; A2, 60–80;
+B1, 160–180). Como la app no puede corregir un texto libre, cada una trae la **consigna** (en
+francés, con su traducción), una **lista para revisar el propio texto** («¿Has usado el *passé
+composé* con *être*?») y un **modelo** de respuesta con su traducción. El texto se guarda como
+borrador mientras se escribe, y la redacción se da por terminada al llegar al mínimo de palabras y
+marcar toda la lista. Están en [src/data/writing.ts](src/data/writing.ts) y se desbloquean con la
+conversación de la línea que da lo necesario.
 
 ### Hoja de ruta
 
@@ -177,13 +192,15 @@ las tildes.
 - Lo del día: algo cada día del año y ninguna expresión repetida en un mes.
 - Rachas, tréboles, repaso espaciado, copias de seguridad y un recorrido completo con sus hitos y
   logros.
+- Las redacciones: el largo de su nivel, un modelo que cabe en él, la traducción párrafo a
+  párrafo y que se desbloqueen en una línea de su nivel.
 - El contraste del color de cada línea en los temas claro y oscuro.
 - Que cada línea tenga un nombre único en el plano (1, 2… 3bis, A, T1) y un color distinto.
 
 ## Estructura
 
 ```
-src/data/         contenido: líneas, guías, historias, curiosidades, lo del día, glosario
+src/data/         contenido: líneas, guías, historias, curiosidades, redacciones, lo del día, glosario
 src/engine/       lógica sin interfaz: generación de ejercicios, corrección, racha, repaso, puntos
 src/screens/      pantallas
 src/components/   piezas de interfaz y ejercicios

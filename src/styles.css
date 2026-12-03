@@ -488,6 +488,19 @@ p { margin: 0 0 10px; line-height: 1.5; }
 .conv-ask { font-weight: 800; margin: 0; }
 .conv-hint { margin: 0; border-left: 3px solid var(--kin); padding: 4px 0 4px 10px; font-size: 0.9rem; }
 .conv-end { text-align: center; font-weight: 700; color: var(--matcha); }
+.scene > div { flex: 1; }
+/* Modo de la conversación: fácil (eliges) o difícil (dices o escribes tu turno). */
+.conv-mode {
+  flex: none; align-self: flex-start; border: 1.5px solid var(--line-strong); background: var(--card); color: var(--muted);
+  border-radius: 999px; padding: 5px 12px; font-size: 0.82rem; font-weight: 800;
+}
+.conv-mode.on { border-color: var(--shu); background: var(--shu-bg); color: var(--shu); }
+.conv-hard .prompt-es { font-size: 1.05rem; }
+.conv-hard .listen-buttons { margin: 4px 0; }
+.conv-hard .mic-status { min-height: 0; }
+.conv-write { display: flex; flex-direction: column; gap: 10px; }
+.conv-solution { margin: 0; font-size: 0.95rem; }
+.bubble-slip { font-size: 0.8rem; color: var(--kin); }
 .shake { animation: shake 0.35s; }
 @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 
@@ -607,7 +620,7 @@ p { margin: 0 0 10px; line-height: 1.5; }
 .week-dot.frozen { border: 2px solid var(--ai); color: var(--ai); }
 
 /* ---------- Repaso / frases ---------- */
-.segmented { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+.segmented { display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
 .segmented button { border: 0; background: none; padding: 10px; font-weight: 700; color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -1px; }
 .segmented button.active { color: var(--ink); border-bottom-color: var(--shu); }
 .phrase-list { list-style: none; margin: 0; padding: 0; }
@@ -658,6 +671,7 @@ p { margin: 0 0 10px; line-height: 1.5; }
 .conv-item span:nth-child(2) { flex: 1; display: flex; flex-direction: column; }
 .conv-item small { color: var(--muted); }
 .conv-avatar { font-size: 1.7rem; }
+.conv-item.locked { opacity: 0.6; cursor: default; }
 .chev { font-size: 1.5rem; color: var(--muted); }
 .curio-done { font-weight: 900; color: var(--unit-text); font-size: 1.1rem; }
 .curiosity .card { border-left: 4px solid var(--unit); }
@@ -667,6 +681,35 @@ p { margin: 0 0 10px; line-height: 1.5; }
 @media (min-width: 900px) {
   .curiosity { max-width: 1000px; }
   .curiosity-cols { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; align-items: start; }
+}
+
+/* ---------- Redacción ---------- */
+.writing .card { border-left: 4px solid var(--unit); }
+.writing .card h3 { margin: 0 0 8px; }
+.writing-fr { font-size: 1.05rem; line-height: 1.55; margin: 0 0 8px; }
+.writing-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 6px; }
+.link-btn { background: none; border: 0; padding: 4px 0; color: var(--ai); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.writing-range { margin-left: auto; font-size: 0.82rem; font-weight: 800; color: var(--unit-text); }
+.writing-label { display: block; font-weight: 800; margin-bottom: 8px; }
+.writing-area {
+  width: 100%; min-height: 220px; resize: vertical; box-sizing: border-box; padding: 12px; border: 1.5px solid var(--line-strong);
+  border-radius: 10px; background: var(--paper); color: var(--ink); font: inherit; font-size: 1.05rem; line-height: 1.55;
+}
+.writing-area:focus { outline: none; border-color: var(--ink); }
+.writing-count { margin: 10px 0 8px; font-weight: 800; font-size: 0.92rem; color: var(--kin); }
+.writing-count.ok { color: var(--matcha); }
+.writing-count.long { color: var(--shu); }
+.checklist { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 6px; }
+.checklist label { display: flex; gap: 10px; align-items: flex-start; padding: 8px; border-radius: 8px; cursor: pointer; line-height: 1.4; }
+.checklist label.on { background: var(--matcha-bg); }
+.checklist input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--matcha); }
+.writing-model-p { margin-bottom: 10px; }
+.writing-model-p p { margin: 0; line-height: 1.55; }
+.writing-model-p p[lang] { font-size: 1.02rem; }
+.writing > .writing-cols .btn-block { margin-bottom: 8px; }
+@media (min-width: 900px) {
+  .writing { max-width: 1100px; }
+  .writing-cols { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; align-items: start; }
 }
 
 /* ---------- Guía ---------- */

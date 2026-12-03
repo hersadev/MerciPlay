@@ -25,6 +25,11 @@ export interface Settings {
   theme: 'auto' | 'light' | 'dark';
   /** Voz con la que habla Alex, el protagonista de las historias. */
   heroVoice: Voice;
+  /**
+   * Conversaciones en modo difícil: tu turno se dice en voz alta o se escribe, sin opciones
+   * (que siguen a mano si no sale).
+   */
+  hardConversations: boolean;
 }
 
 /** Minutos que dura la pausa de audio. */
@@ -88,6 +93,8 @@ export interface Progress {
     challenges: number;
   };
   settings: Settings;
+  /** Borradores de las redacciones (data/writing.ts), por id: se guardan mientras se escribe. */
+  writings: Record<string, string>;
 }
 
 /**
@@ -142,7 +149,9 @@ export function initialProgress(): Progress {
       micPausedUntil: 0,
       theme: 'auto',
       heroVoice: 'f',
+      hardConversations: false,
     },
+    writings: {},
   };
 }
 
@@ -158,6 +167,7 @@ export function migrate(raw: unknown): Progress {
     streak: { ...base.streak, ...p.streak },
     counters: { ...base.counters, ...p.counters },
     settings: { ...base.settings, ...p.settings },
+    writings: p.writings ?? {},
     version: 1,
   };
 }
@@ -205,7 +215,7 @@ export function nextReview(p: Pick<Progress, 'completed' | 'stats'>, today = day
 }
 
 export interface SessionResult {
-  kind: 'learn' | 'conversation' | 'practice' | 'story' | 'curiosity' | 'exam';
+  kind: 'learn' | 'conversation' | 'practice' | 'story' | 'curiosity' | 'exam' | 'writing';
   lessonId?: string;
   /** Examen de línea aprobado: estas lecciones quedan hechas sin hacerlas. */
   skipLessons?: string[];
@@ -260,7 +270,8 @@ export function newMilestones(before: Record<string, unknown>, after: Record<str
 
 export function applySession(p: Progress, r: SessionResult): { progress: Progress; summary: SessionSummary } {
   const today = dayKey(r.finishedAt);
-  const perfect = r.mistakes === 0;
+  // Una redacción no se corrige (se revisa con su lista): no hay «sin fallos» que premiar.
+  const perfect = r.mistakes === 0 && r.kind !== 'writing';
   const accuracy = r.graded ? Math.max(0, (r.graded - r.mistakes) / r.graded) : 1;
   // Menos puntos al repetir una y otra vez lo mismo, o al repasar sin nada pendiente.
   const reduced =

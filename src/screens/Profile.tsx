@@ -150,6 +150,12 @@ export function Profile() {
             <button type="button" className="btn btn-secondary btn-sm" onClick={resumeMic}>Reactivar</button>
           </div>
         )}
+        <Toggle
+          label="Conversaciones en modo difícil"
+          detail="En tu turno no hay opciones: dices o escribes la respuesta. Si no sale, puedes ver las opciones. También se cambia desde cada conversación."
+          checked={progress.settings.hardConversations}
+          onChange={(v) => setSetting('hardConversations', v)}
+        />
         <Toggle label="Voz francesa" detail="Leer en voz alta frases y ejercicios de escucha" checked={progress.settings.voice} onChange={(v) => setSetting('voice', v)} />
         {paused && (
           <div className="paused-line">

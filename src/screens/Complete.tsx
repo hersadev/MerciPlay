@@ -20,6 +20,7 @@ const KIND_LABEL: Record<SessionResult['kind'], string> = {
   story: 'Historia leída',
   curiosity: 'Curiosidad repasada',
   exam: 'Examen de línea aprobado',
+  writing: 'Redacción terminada',
 };
 
 export function Complete({
@@ -91,7 +92,7 @@ export function Complete({
                 </>
               ) : (
                 <>
-                  <b lang="fr">Validé</b>: billete validado, {kind === 'exam' ? 'examen aprobado' : 'estación superada'}.
+                  <b lang="fr">Validé</b>: billete validado, {kind === 'exam' ? 'examen aprobado' : kind === 'writing' ? 'texto terminado' : 'estación superada'}.
                 </>
               )}
             </p>
@@ -107,7 +108,7 @@ export function Complete({
               <p className="note-line">
                 {kind === 'practice'
                   ? 'No tenías frases pendientes de repaso: este repaso da la mitad de puntos.'
-                  : `Desde la ${FULL_XP_TIMES + 1}.ª vez, repetir ${kind === 'story' ? 'una historia' : kind === 'curiosity' ? 'una curiosidad' : 'una lección'} da la mitad de puntos.`}
+                  : `Desde la ${FULL_XP_TIMES + 1}.ª vez, repetir ${kind === 'story' ? 'una historia' : kind === 'curiosity' ? 'una curiosidad' : kind === 'writing' ? 'una redacción' : 'una lección'} da la mitad de puntos.`}
               </p>
             )}
             {summary.goalReachedNow &&<p className="note-line">{personalize('Objetivo del día cumplido{n}.', name)}</p>}

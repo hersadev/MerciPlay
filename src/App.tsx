@@ -13,6 +13,7 @@ import { Practice } from './screens/Practice';
 import { Stories } from './screens/Stories';
 import { curiosityById } from './data/curiosities';
 import { STORIES } from './data/stories';
+import { WRITING } from './data/writing';
 import { examLine } from './engine/progress';
 
 // Lo que no hace falta para pintar la ruta se descarga al abrirlo (las lecciones, además, en cuanto
@@ -25,6 +26,7 @@ const Guide = deferred(withContent(() => import('./screens/Guide')), (m) => m.Gu
 const Profile = deferred(() => import('./screens/Profile'), (m) => m.Profile);
 const StoryReader = deferred(withContent(() => import('./screens/StoryReader')), (m) => m.StoryReader);
 const CuriosityReader = deferred(withContent(() => import('./screens/Curiosity')), (m) => m.CuriosityReader);
+const WritingScreen = deferred(() => import('./screens/Writing'), (m) => m.WritingScreen);
 const LineExam = deferred(withContent(() => import('./screens/LineExam')), (m) => m.LineExam);
 const Challenge = deferred(withContent(() => import('./screens/Challenge')), (m) => m.Challenge);
 // Las sesiones de ejercicios (Session, Exercises y los generadores) tampoco hacen falta en la portada.
@@ -52,6 +54,7 @@ function Screen() {
   if (section === 'guia' && param) return <Guide unitId={param} />;
   if (section === 'basicos') return <Basics />;
   if (section === 'historia' && param) return <StoryRoute id={param} />;
+  if (section === 'redaccion' && param) return <WritingRoute id={param} />;
   if (section === 'desafio') return <ChallengeRoute />;
   if (section === 'examen' && param) return <ExamRoute key={param} unitId={param} />;
 
@@ -61,7 +64,7 @@ function Screen() {
       <TopBar />
       <TabPane current={tab}>
         {tab === '' && <Home />}
-        {tab === 'historias' && <Stories view={param === 'curiosidades' ? 'curiosidades' : 'historias'} />}
+        {tab === 'historias' && <Stories view={param === 'curiosidades' || param === 'redaccion' ? param : 'historias'} />}
         {tab === 'practica' && <Practice />}
         {tab === 'logros' && <Achievements />}
         {tab === 'perfil' && (
@@ -82,6 +85,15 @@ function StoryRoute({ id }: { id: string }) {
     return <Redirect to="/historias" />;
   }
   return <StoryReader key={id} id={id} onExit={() => goBack('/historias')} />;
+}
+
+function WritingRoute({ id }: { id: string }) {
+  const { progress } = useStore();
+  const task = WRITING.find((w) => w.id === id);
+  if (!task || !progress.completed[task.unlockAfter]) {
+    return <Redirect to="/historias/redaccion" />;
+  }
+  return <WritingScreen key={id} id={id} onExit={() => goBack('/historias/redaccion')} />;
 }
 
 function ChallengeRoute() {
