@@ -1121,9 +1121,20 @@ kbd {
 /* ---------- Francés: piezas propias ---------- */
 /* Zonas del plano (niveles del MCER) */
 .zone { margin-bottom: 26px; }
-.zone-head { display: flex; align-items: center; gap: 12px; margin: 0 2px 12px; }
+.zone:not(.zone-open) { margin-bottom: 12px; }
+.zone-head {
+  display: flex; align-items: center; gap: 12px; width: 100%; margin: 0 0 12px; padding: 10px 12px;
+  border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.zone-head:hover { border-color: var(--line-strong); }
+.zone-head .grow { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .zone-head strong { display: block; font-size: 1.02rem; }
 .zone-head small { color: var(--muted); font-size: 0.82rem; }
+.zone-head .zone-count { font-weight: 700; }
+.zone:not(.zone-open) .zone-head { margin-bottom: 0; }
+.zone-caret { flex: none; font-size: 1.1rem; color: var(--muted); transition: transform 0.15s; transform: rotate(-90deg); }
+.zone-open .zone-caret { transform: none; }
+@media (prefers-reduced-motion: reduce) { .zone-caret { transition: none; } }
 .zone-chip {
   flex: none; display: grid; place-items: center; min-width: 46px; height: 32px; padding: 0 8px; border-radius: 6px;
   background: var(--ai); color: var(--on-accent); font-weight: 900; letter-spacing: 0.04em;

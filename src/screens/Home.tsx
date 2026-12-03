@@ -53,6 +53,19 @@ export function Home() {
   // Al llegar a una línea nueva se ofrece el examen también arriba, junto a la próxima estación.
   const examAtStart = exam && !exam.lessons.some((l) => progress.completed[l.id]);
 
+  // Las zonas se pliegan para que la ruta no ocupe tanto: al entrar solo se abre la de la estación
+  // actual (o la última con líneas, si ya está todo hecho).
+  const [openZones, setOpenZones] = useState<Set<string>>(() => {
+    const level = current ? LESSON_UNIT[current.id].level : UNITS[UNITS.length - 1]?.level;
+    return new Set(level ? [level] : []);
+  });
+  const toggleZone = (id: string) =>
+    setOpenZones((prev) => {
+      const next = new Set(prev);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
+
   // Al entrar se centra la estación actual, una sola vez. Se espera a que aparezca lo del día
   // (llega aparte y empujaría la ruta hacia abajo), pero no más de un momento.
   const scrolled = useRef(false);
@@ -175,17 +188,28 @@ export function Home() {
       <div className="home-main">
       {LEVELS.map((level) => {
         const units = UNITS.filter((u) => u.level === level.id);
+        const total = units.reduce((n, u) => n + u.lessons.length, 0);
+        const zoneDone = units.reduce((n, u) => n + u.lessons.filter((l) => progress.completed[l.id]).length, 0);
+        const isOpen = openZones.has(level.id);
         return (
-          <section key={level.id} className={`zone ${units.length ? '' : 'zone-soon'}`} aria-label={`Zona ${level.id}`}>
-            <header className="zone-head">
+          <section key={level.id} className={`zone ${units.length ? '' : 'zone-soon'} ${isOpen ? 'zone-open' : ''}`} aria-label={`Zona ${level.id}`}>
+            <button type="button" className="zone-head" aria-expanded={isOpen} aria-controls={`zona-${level.id}`} onClick={() => toggleZone(level.id)}>
               <span className="zone-chip">{level.id}</span>
-              <div className="grow">
+              <span className="grow">
                 <strong>
                   Zona {level.id} · {level.name}
                 </strong>
                 <small className="muted">{level.detail}</small>
-              </div>
-            </header>
+                {total > 0 && (
+                  <small className="zone-count">
+                    {zoneDone}/{total} estaciones · {units.length} {units.length === 1 ? 'línea' : 'líneas'}
+                  </small>
+                )}
+              </span>
+              <span className="zone-caret" aria-hidden="true">▾</span>
+            </button>
+            {isOpen && (
+            <div id={`zona-${level.id}`}>
             {!units.length && <p className="zone-soon-note">🚧 En obras: estas líneas llegarán en próximas versiones.</p>}
             {units.map((unit) => {
         const ui = UNITS.indexOf(unit);
@@ -257,6 +281,8 @@ export function Home() {
           </section>
         );
             })}
+            </div>
+            )}
           </section>
         );
       })}
