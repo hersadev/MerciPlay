@@ -24,7 +24,7 @@ export const GLOSSARY: Record<string, string> = {
   "m'appelle": 'me llamo (de s’appeler)',
   "t'appelles": 'te llamas (de s’appeler)',
   "s'appelle": 'se llama (de s’appeler)',
-  lucía: 'Lucía (nombre)',
+  pablo: 'Pablo (nombre)',
   carmen: 'Carmen (nombre)',
   viens: 'vengo, vienes (de venir)',
   "d'où": 'de dónde',

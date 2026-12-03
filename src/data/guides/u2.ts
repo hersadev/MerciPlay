@@ -22,7 +22,7 @@ const guide: GuideSection[] = [
     body: 'Delante de vocal o de h muda, la e de je, me, te, de, le… desaparece y se cambia por un apóstrofo. No es opcional: «je habite» es incorrecto, se escribe y se dice «j’habite».',
     examples: [
       { fr: 'J’habite à Séville.', es: 'Vivo en Sevilla.' },
-      { fr: 'Je m’appelle Lucía.', es: 'Me llamo Lucía.' },
+      { fr: 'Je m’appelle Pablo.', es: 'Me llamo Pablo.' },
     ],
   },
   {

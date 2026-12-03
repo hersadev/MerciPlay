@@ -3,7 +3,7 @@ import { L, P, W } from '../line';
 
 const text: LineText = {
   phrases: [
-    P('u2-jemappelle', 'Je m’appelle Lucía .', 'Me llamo Lucía', 'También se puede decir «Je suis Lucía». La e de je desaparece delante de vocal: j’, m’, t’… se llama elisión.', ['Je suis Lucía .']),
+    P('u2-jemappelle', 'Je m’appelle Pablo .', 'Me llamo Pablo', 'También se puede decir «Je suis Pablo». La e de je desaparece delante de vocal: j’, m’, t’… se llama elisión.', ['Je suis Pablo .']),
     P('u2-commenttutappelles', 'Comment tu t’appelles ?', '¿Cómo te llamas?', 'Con vous: «Comment vous appelez-vous ?».', ['Tu t’appelles comment ?', 'Comment t’appelles-tu ?']),
     P('u2-enchante', 'Enchanté !', '¡Encantado!', 'Si lo dice una mujer se escribe enchantée, con otra e, pero suena igual.', ['Enchantée !']),
     P('u2-tuviensdou', 'Tu viens d’où ?', '¿De dónde eres?', 'Literalmente «¿de dónde vienes?». Es la forma más natural de preguntarlo.', ['D’où tu viens ?', 'D’où viens-tu ?']),
