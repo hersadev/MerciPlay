@@ -1,10 +1,11 @@
 /**
  * Ejercicio de conjugar: una frase con el verbo en hueco («Nous ___ le métro.») y el infinitivo
- * a la vista. Sale de las tablas de data/verbs.ts. En passé composé el hueco es el auxiliar,
- * con el participio ya escrito (y concordado, si va con être).
+ * a la vista. Sale de las tablas de data/verbs.ts. En los tiempos compuestos el hueco es el
+ * auxiliar, con el participio ya escrito (y concordado, si va con être). En subjuntivo el sujeto
+ * lleva que delante: «Il faut qu’il ___ tôt.».
  */
 import { frText, parseTokens } from '../data/line';
-import { AVOIR, ETRE, TENSE_LABEL, VERB_BY_ID } from '../data/verbs';
+import { auxForms, TENSE_LABEL, VERB_BY_ID } from '../data/verbs';
 import type { Exercise, Line, Token, Verb } from '../types';
 import { sample, shuffle, type Rng } from './random';
 
@@ -16,7 +17,7 @@ export const conjStatId = (v: Verb) => `conj-${v.id}`;
 export const verbOfStat = (id: string): Verb | undefined => (id.startsWith('conj-') ? VERB_BY_ID[id.slice(5)] : undefined);
 
 /**
- * Sujetos con los que se practica una persona. Con être en passé composé, sin on: su
+ * Sujetos con los que se practica una persona. Con être en un tiempo compuesto, sin on: su
  * participio puede ir en singular o en plural (on est allé / allés).
  */
 export const subjectsOf = (v: Verb, slot: number) => (v.aux === 'être' ? SUBJECTS[slot].filter((s) => s !== 'on') : SUBJECTS[slot]);
@@ -33,40 +34,54 @@ export function participle(v: Verb, subject: string): string {
 const elides = (form: string) => /^[aeiouyàâéèêîôûh]/i.test(form);
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
+/**
+ * El sujeto tal como se escribe delante del verbo: j’ ante vocal y, en subjuntivo, con que
+ * (que je, que j’, qu’il). `glue`: va pegado al verbo (j’).
+ */
+function subjectOf(v: Verb, slot: number, subject: string): { text: string; glue: boolean } {
+  const glue = slot === 0 && elides(v.forms[slot]);
+  const pron = glue ? 'j’' : subject;
+  if (v.tense !== 'subjonctif') return { text: pron, glue };
+  return { text: !glue && elides(pron) ? `qu’${pron}` : `que ${pron}`, glue };
+}
+
 /** La frase de un verbo con un sujeto: lo que va antes del hueco, el hueco y lo que sigue. */
 export function conjSentence(v: Verb, slot: number, subject: string) {
   const answer = v.forms[slot];
   const lead = v.lead ? parseTokens(v.lead) : [];
-  const elided = slot === 0 && elides(answer);
-  const subj = lead.length ? (elided ? 'j’' : subject) : cap(elided ? 'j’' : subject);
+  const { text, glue: elided } = subjectOf(v, slot, subject);
+  const words = text.split(' ');
+  const head: Token[] = [...lead, ...words.map((fr) => ({ fr }))];
+  if (!lead.length) head[0] = { fr: cap(head[0].fr) };
   const afterTokens: Token[] = [...(v.pp ? [{ fr: participle(v, subject) }] : []), ...parseTokens(v.rest)];
-  const before = frText({ tokens: [...lead, { fr: subj }], es: '' });
+  const before = frText({ tokens: head, es: '' });
   const after = frText({ tokens: afterTokens, es: '' });
-  const verb: Token[] = elided ? [{ fr: subj + answer }] : [{ fr: subj }, { fr: answer }];
-  const line: Line = { tokens: [...lead, ...verb, ...afterTokens], es: `${v.inf} (${v.es}), ${TENSE_LABEL[v.tense]}` };
+  const verb: Token[] = elided ? [...head.slice(0, -1), { fr: head[head.length - 1].fr + answer }] : [...head, { fr: answer }];
+  const line: Line = { tokens: [...verb, ...afterTokens], es: `${v.inf} (${v.es}), ${TENSE_LABEL[v.tense]}` };
   return { answer, before, elided, after, line };
 }
 
 /** Las seis filas de la tabla: quién, la forma (con el participio) y lo que se oye al tocarla. */
 export function tableRows(v: Verb): { who: string; form: string; glue: boolean; speak: string }[] {
-  return SUBJECTS.map((subjects, slot) => {
+  return SUBJECTS.map((all, slot) => {
     const form = v.forms[slot];
-    const glue = slot === 0 && elides(form);
-    const who = glue ? 'j’' : subjects.join(', ');
+    const subjects = v.aux === 'être' ? all.filter((s) => s !== 'on') : all;
+    const { glue } = subjectOf(v, slot, subjects[0]);
+    const who = subjects.map((s) => subjectOf(v, slot, s).text).join(', ');
     let pp = v.pp ?? '';
     if (v.aux === 'être') pp += ['(e)', '(e)', '(e)', '(e)s', '(e)(s)', '(e)s'][slot];
     const full = pp ? `${form} ${pp}` : form;
-    const first = subjects[0];
-    const spoken = `${glue ? 'j’' : `${first} `}${form}${v.pp ? ` ${participle(v, first)}` : ''}`;
-    return { who: v.aux === 'être' ? who.replace(', on', '') : who, form: full, glue, speak: spoken };
+    const first = subjectOf(v, slot, subjects[0]).text;
+    const spoken = `${first}${glue ? '' : ' '}${form}${v.pp ? ` ${participle(v, subjects[0])}` : ''}`;
+    return { who, form: full, glue, speak: spoken };
   });
 }
 
-/** Dos formas incorrectas: otras personas del mismo tiempo; en passé composé, también el otro auxiliar. */
+/** Dos formas incorrectas: otras personas del mismo tiempo; en los compuestos, también el otro auxiliar. */
 function distractors(v: Verb, slot: number, rng: Rng): string[] {
   const answer = v.forms[slot];
   const others = [...new Set(v.forms)].filter((f) => f !== answer);
-  if (v.aux) return [(v.aux === 'avoir' ? ETRE : AVOIR)[slot], sample(others, 1, rng)[0]];
+  if (v.aux) return [auxForms(v.aux === 'avoir' ? 'être' : 'avoir', v.tense)[slot], sample(others, 1, rng)[0]];
   return sample(others, 2, rng);
 }
 

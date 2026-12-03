@@ -8,9 +8,10 @@ import type { Tense, Verb } from '../types';
  * En los pronominales la forma lleva el pronombre (m’appelle, nous appelons). `rest` es lo que
  * sigue al verbo, en la notación de las frases (signos separados por espacios), y tiene que
  * valer para las seis personas; `lead`, lo que va delante del sujeto (un marcador de tiempo).
+ * En subjuntivo, `lead` es lo que lo pide, sin el que: con 'Il faut' sale «Il faut qu’il parte».
  */
 
-const V = (lesson: string, inf: string, es: string, tense: Exclude<Tense, 'pc'>, forms: string, rest: string, note: string, lead?: string): Verb => ({
+const V = (lesson: string, inf: string, es: string, tense: Exclude<Tense, 'pc' | 'pqp'>, forms: string, rest: string, note: string, lead?: string): Verb => ({
   id: verbId(inf, tense),
   lesson,
   inf,
@@ -23,22 +24,25 @@ const V = (lesson: string, inf: string, es: string, tense: Exclude<Tense, 'pc'>,
 });
 
 /** Passé composé: el hueco es el auxiliar; el participio (en masculino) va escrito detrás. */
-const PC = (lesson: string, inf: string, es: string, aux: 'avoir' | 'être', pp: string, rest: string, note: string, lead?: string): Verb => ({
-  id: verbId(inf, 'pc'),
-  lesson,
-  inf,
-  es,
-  tense: 'pc',
-  forms: aux === 'avoir' ? AVOIR : ETRE,
-  aux,
-  pp,
-  rest,
-  note,
-  ...(lead ? { lead } : {}),
-});
+const PC = (lesson: string, inf: string, es: string, aux: 'avoir' | 'être', pp: string, rest: string, note: string, lead?: string): Verb =>
+  compound('pc', lesson, inf, es, aux, pp, rest, note, lead);
+
+/** Plus-que-parfait: como el passé composé, con el auxiliar en imparfait (j’avais, j’étais). */
+const PQP = (lesson: string, inf: string, es: string, aux: 'avoir' | 'être', pp: string, rest: string, note: string, lead?: string): Verb =>
+  compound('pqp', lesson, inf, es, aux, pp, rest, note, lead);
+
+function compound(tense: 'pc' | 'pqp', lesson: string, inf: string, es: string, aux: 'avoir' | 'être', pp: string, rest: string, note: string, lead?: string): Verb {
+  return { id: verbId(inf, tense), lesson, inf, es, tense, forms: auxForms(aux, tense), aux, pp, rest, note, ...(lead ? { lead } : {}) };
+}
 
 export const AVOIR = ['ai', 'as', 'a', 'avons', 'avez', 'ont'];
 export const ETRE = ['suis', 'es', 'est', 'sommes', 'êtes', 'sont'];
+export const AVOIR_IMP = ['avais', 'avais', 'avait', 'avions', 'aviez', 'avaient'];
+export const ETRE_IMP = ['étais', 'étais', 'était', 'étions', 'étiez', 'étaient'];
+
+/** Las formas del auxiliar de un tiempo compuesto: en presente (passé composé) o en imparfait (plus-que-parfait). */
+export const auxForms = (aux: 'avoir' | 'être', tense: Tense) =>
+  tense === 'pqp' ? (aux === 'avoir' ? AVOIR_IMP : ETRE_IMP) : aux === 'avoir' ? AVOIR : ETRE;
 
 function verbId(inf: string, tense: Tense) {
   const base = inf
@@ -54,6 +58,9 @@ export const TENSE_LABEL: Record<Tense, string> = {
   pc: 'passé composé',
   imparfait: 'imparfait',
   futur: 'futuro simple',
+  conditionnel: 'condicional',
+  subjonctif: 'subjuntivo',
+  pqp: 'plus-que-parfait',
 };
 
 export const VERBS: Verb[] = [
@@ -127,6 +134,42 @@ export const VERBS: Verb[] = [
   PC('u16-l2', 'tomber', 'caerse', 'être', 'tombé', 'dans la rue .', 'Tomber va con être: elle est tombée. Se usa sin se: je suis tombé = me he caído.'),
   PC('u16-l2', 'oublier', 'olvidar', 'avoir', 'oublié', 'le parapluie .', 'Oublier va con avoir y sin se: j’ai oublié = se me ha olvidado, he olvidado.'),
   V('u16-l5', 'venir de', 'acabar de', 'present', 'viens de|viens de|vient de|venons de|venez de|viennent de', 'manger .', 'Venir de + infinitivo es el pasado reciente, «acabar de». Se conjuga venir en presente y el infinitivo no cambia.'),
+  // RER A: condicional
+  V('u17-l2', 'vouloir', 'querer', 'conditionnel', 'voudrais|voudrais|voudrait|voudrions|voudriez|voudraient', 'un rendez-vous .', 'Condicional: la raíz del futuro (voudr-) + las terminaciones del imparfait (-ais, -ait, -ions, -iez, -aient). Je voudrais es la forma educada de pedir.'),
+  V('u17-l2', 'pouvoir', 'poder', 'conditionnel', 'pourrais|pourrais|pourrait|pourrions|pourriez|pourraient', 'commencer lundi .', 'Raíz del futuro pourr- (con doble r) + -ais, -ait… Vous pourriez es la forma cortés de pedir algo.'),
+  V('u17-l4', 'être', 'ser, estar', 'conditionnel', 'serais|serais|serait|serions|seriez|seraient', 'en retard .', 'Raíz ser-, la del futuro (je serai), con las terminaciones del imparfait: je serais. Serai (futuro) y serais suenan casi igual.', 'Sans le métro ,'),
+  V('u17-l4', 'devoir', 'deber', 'conditionnel', 'devrais|devrais|devrait|devrions|devriez|devraient', 'envoyer une lettre .', 'Je devrais: debería, tendría que. Sirve para dar un consejo suave: tu devrais essayer.'),
+  // RER B
+  V('u18-l1', 'envoyer', 'enviar', 'present', 'envoie|envoies|envoie|envoyons|envoyez|envoient', 'le rapport .', 'La y pasa a i cuando la terminación no suena: j’envoie, ils envoient. En nous y vous se queda: envoyons.'),
+  V('u18-l2', 'recevoir', 'recibir', 'present', 'reçois|reçois|reçoit|recevons|recevez|reçoivent', 'beaucoup de mails .', 'Ç delante de o para que suene [s]: je reçois. Como boire, cambia de raíz en ils: ils reçoivent.'),
+  V('u18-l3', 'avoir', 'tener', 'conditionnel', 'aurais|aurais|aurait|aurions|auriez|auraient', 'besoin d’aide .', 'Raíz aur-, la del futuro. Auriez-vous… ? es muy cortés: Auriez-vous un moment ?'),
+  // RER C: subjuntivo
+  V('u19-l2', 'croire', 'creer', 'present', 'crois|crois|croit|croyons|croyez|croient', 'à cette histoire .', 'Como voir: la i pasa a y en nous y vous (croyons, croyez). Crois, croit y croient suenan igual.'),
+  V('u19-l3', 'partir', 'irse', 'subjonctif', 'parte|partes|parte|partions|partiez|partent', 'tôt .', 'Subjuntivo: la raíz de ils en presente (ils part-ent) + -e, -es, -e, -ions, -iez, -ent. En las tablas va con que delante.', 'Il faut'),
+  V('u19-l3', 'faire', 'hacer', 'subjonctif', 'fasse|fasses|fasse|fassions|fassiez|fassent', 'attention .', 'Faire tiene el subjuntivo irregular: raíz fass- en todas las personas, con las terminaciones de siempre.', 'Il faut'),
+  V('u19-l4', 'être', 'ser, estar', 'subjonctif', 'sois|sois|soit|soyons|soyez|soient', 'à l’heure .', 'Totalmente irregular: sois, soit, soyons. Nous soyons y vous soyez no llevan i tras la y.', 'Il faut'),
+  V('u19-l4', 'avoir', 'tener', 'subjonctif', 'aie|aies|ait|ayons|ayez|aient', 'confiance .', 'Irregular: que j’aie, qu’il ait. Aie, aies, ait y aient suenan igual: [ɛ].', 'Il faut'),
+  // RER D: plus-que-parfait
+  PQP('u20-l2', 'commander', 'pedir (un producto)', 'avoir', 'commandé', 'une pizza .', 'Plus-que-parfait: avoir en imparfait (j’avais) + el participio. Lo que había pasado antes de otro momento del pasado.'),
+  PQP('u20-l2', 'partir', 'irse', 'être', 'parti', 'avant midi .', 'Los verbos que van con être en passé composé también lo llevan aquí: j’étais parti, elle était partie.'),
+  V('u20-l3', 'dire', 'decir', 'present', 'dis|dis|dit|disons|dites|disent', 'la vérité .', 'Vous dites, como vous faites y vous êtes: de los pocos verbos con vous en -tes, nunca «disez».'),
+  V('u20-l4', 'attendre', 'esperar', 'present', 'attends|attends|attend|attendons|attendez|attendent', 'le bus .', 'Verbo en -re: la d no suena en singular (j’attends) y sí en plural (ils attendent).'),
+  // RER E
+  V('u21-l1', 'lire', 'leer', 'present', 'lis|lis|lit|lisons|lisez|lisent', 'le journal .', 'En plural aparece una s que suena [z]: nous lisons, ils lisent. Lis, lis y lit suenan igual.'),
+  PC('u21-l2', 'dire', 'decir', 'avoir', 'dit', 'au revoir .', 'El participio de dire es dit, y el de écrire, écrit. En estilo indirecto: il a dit que…'),
+  V('u21-l2', 'venir', 'venir', 'conditionnel', 'viendrais|viendrais|viendrait|viendrions|viendriez|viendraient', 'avec plaisir .', 'Raíz viendr-, la del futuro (je viendrai). En estilo indirecto, el futuro pasa a condicional: il a dit qu’il viendrait.'),
+  // T1: hipótesis y deseos
+  V('u22-l1', 'faire', 'hacer', 'conditionnel', 'ferais|ferais|ferait|ferions|feriez|feraient', 'le tour du monde .', 'Raíz fer-, la del futuro. Va en el resultado de una hipótesis: si j’avais de l’argent, je ferais…', 'Avec plus d’argent ,'),
+  V('u22-l2', 'aller', 'ir', 'conditionnel', 'irais|irais|irait|irions|iriez|iraient', 'à la mer .', 'Raíz ir-, como en el futuro (j’irai). Je irais se apostrofa: j’irais.'),
+  V('u22-l2', 'aimer', 'gustar', 'conditionnel', 'aimerais|aimerais|aimerait|aimerions|aimeriez|aimeraient', 'voyager plus .', 'Regular: el infinitivo entero + -ais, -ait… J’aimerais: me gustaría.'),
+  V('u22-l3', 'venir', 'venir', 'subjonctif', 'vienne|viennes|vienne|venions|veniez|viennent', 'demain .', 'Dos raíces: la de ils viennent para je, tu, il, ils, y la de nous venons para nous y vous: que nous venions.', 'Il faut'),
+  V('u22-l3', 'aller', 'ir', 'subjonctif', 'aille|ailles|aille|allions|alliez|aillent', 'chez le médecin .', 'Irregular: aill- (que j’aille), pero all- en nous y vous: que nous allions.', 'Il faut'),
+  // T2
+  V('u23-l1', 'jeter', 'tirar', 'present', 'jette|jettes|jette|jetons|jetez|jettent', 'les bouteilles ici .', 'Doble t cuando la terminación no suena: je jette, ils jettent. Una sola en nous y vous: jetons, jetez.'),
+  V('u23-l4', 'réduire', 'reducir', 'present', 'réduis|réduis|réduit|réduisons|réduisez|réduisent', 'les déchets .', 'Como conduire y produire: en plural aparece una s que suena [z]: nous réduisons, ils réduisent.'),
+  // T3a
+  V('u24-l1', 'voir', 'ver', 'subjonctif', 'voie|voies|voie|voyions|voyiez|voient', 'ce film .', 'Como en presente, la y vuelve en nous y vous: que nous voyions. Voie, voies, voie y voient suenan igual.', 'Il faut'),
+  V('u24-l4', 'écrire', 'escribir', 'present', 'écris|écris|écrit|écrivons|écrivez|écrivent', 'un roman .', 'En plural aparece una v: nous écrivons, ils écrivent. Lo mismo décrire (describir).'),
 ];
 
 /** Verbos por id. */

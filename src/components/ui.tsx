@@ -295,16 +295,16 @@ export function LoadError({ onExit }: { onExit: () => void }) {
 }
 
 /**
- * El nombre de la línea para las insignias redondas: «bis» va pequeño y encima, como en los
- * planos del metro (3bis, 7bis); lo demás (12, A, T1) se escribe tal cual.
+ * El nombre de la línea para las insignias redondas: «bis» y la letra de los tranvías van
+ * pequeños y arriba, como en los planos (3bis, 7bis, T3a); lo demás (12, A, T1) se escribe tal cual.
  */
 export function LineMark({ name }: { name: string }) {
-  const bis = /^(\d+)bis$/.exec(name);
-  if (!bis) return <>{name}</>;
+  const suffix = /^(\d+)(bis)$/.exec(name) ?? /^(T\d+)([ab])$/.exec(name);
+  if (!suffix) return <>{name}</>;
   return (
     <span className="line-mark" aria-label={name}>
-      {bis[1]}
-      <small>bis</small>
+      {suffix[1]}
+      <small>{suffix[2]}</small>
     </span>
   );
 }

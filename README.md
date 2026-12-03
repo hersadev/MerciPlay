@@ -8,12 +8,12 @@ La ruta es un plano de metro de París: cada nivel del MCER es una **zona** (A1,
 unidad una **línea** numerada con el color de una línea real (1, 2, 3…) y cada lección una
 **estación** (1·01, 1·02…). Al terminar, un billete *Validé* (o *Sans faute* si no hubo fallos).
 
-**Ahora mismo:** temario de A1 y A2 recorrido · 16 líneas · 119 estaciones · 259 frases ·
-330 palabras de vocabulario · 55 tablas de conjugación · 2 historias · 6 curiosidades · 31 fiestas y temas del calendario
+**Ahora mismo:** temario de A1 y A2 recorrido y el del B1 empezado · 24 líneas · 175 estaciones ·
+386 frases · 490 palabras de vocabulario · 83 tablas de conjugación · 2 historias · 6 curiosidades · 31 fiestas y temas del calendario
 francés · 40 expresiones del día.
 
 Recorrer una zona es ver todo su temario, no tener ya ese nivel: un A2 de verdad pide entre 1.500 y
-2.000 palabras, y la ruta enseña unas 590 entre frases y palabras sueltas. El vocabulario de cada
+2.000 palabras, y la ruta enseña unas 880 entre frases y palabras sueltas. El vocabulario de cada
 línea irá creciendo.
 
 ```bash
@@ -53,6 +53,14 @@ Cada `push` a `main` comprueba tipos, ejecuta `verify`, compila y publica en Git
 | 14 | *Au restaurant* | Reservar, pedir, un error en la cuenta | *le / la / les*, *lui / leur*, *en* | en la mesa · la comida |
 | 3bis | *Les projets* | Planes, condiciones, sueños, invitar | futuro simple y sus irregulares, *si* + presente, *dans* + tiempo, invitar, aceptar y rechazar con *vouloir / pouvoir / devoir* | estudios y trabajo · viajes y sueños |
 | 7bis | *Raconter une histoire* | Contar una anécdota y reaccionar | *imparfait* frente a *passé composé*, *y*, *ne… jamais*, *venir de*, *être en train de* | sucesos · palabras para contar |
+| A | *Chercher du travail* | Currículum, entrevista, tu experiencia | condicional de cortesía, *depuis / il y a / pendant* | el trabajo · formación |
+| B | *Au bureau* | Correos, reuniones, pedir algo a un compañero | relativos *qui, que, dont, où*, el correo formal, *tu / vous* en el trabajo | la oficina · tareas |
+| C | *À mon avis* | Dar tu opinión, estar de acuerdo o no | subjuntivo tras *il faut que*, *je pense que* + indicativo frente a *je ne pense pas que* + subjuntivo | opinar · temas de debate |
+| D | *Ça ne va pas !* | Reclamar en la tienda, al banco o a la compañía de teléfono | *plus-que-parfait*, estilo indirecto en presente, *ça fait… que* | compras y averías · banco y teléfono |
+| E | *Les infos* | Contar una noticia y lo que dijo alguien | estilo indirecto en pasado, *donc, pourtant, alors que, en plus* | la actualidad · verbos para contar |
+| T1 | *Et si… ?* | Hipótesis, consejos y deseos | *si* + *imparfait* → condicional, *j’aimerais que* + subjuntivo, *espérer que*, *pourvu que* | sueños · viajes soñados |
+| T2 | *La planète* | Ecología y costumbres | causa y consecuencia (*parce que, comme, grâce à, à cause de, si bien que*) | medio ambiente · verbos verdes |
+| T3a | *Ciné et lecture* | Recomendar una película o un libro | *ce qui / ce que*, *lequel / laquelle / auquel*, preposición + relativo | cine · libros |
 
 Cada línea tiene 7 estaciones: 4 lecciones de frases, 2 de **vocabulario** (10 palabras sueltas
 del tema cada una, con su artículo para fijar el género) y una **conversación** final. Algunas
@@ -63,7 +71,8 @@ además una **guía** con lo que trabaja («Lo que trabaja esta línea») y la g
 que se pueden escuchar.
 
 Las frases van casi siempre en *je*, así que la conjugación se practica aparte. Cuando una lección
-usa un verbo nuevo, presenta su **tabla** (presente, *passé composé*, *imparfait* o futuro), con una
+usa un verbo nuevo, presenta su **tabla** (presente, *passé composé*, *imparfait*, futuro, condicional, subjuntivo o
+*plus-que-parfait*; el subjuntivo, con *que* delante), con una
 nota sobre lo que hay que fijarse. Después pide **conjugarlo** con otras personas:
 «*Nous ___ le petit-déjeuner.* (prendre)», una vez eligiendo la forma y otra escribiéndola. Las
 lecciones sin verbos nuevos repasan dos de los ya vistos (los que pida la lección con `drill`, si
@@ -82,22 +91,9 @@ Sus frases y palabras entran en el repaso repartidas en los días siguientes.
 ### Hoja de ruta
 
 Las líneas siguen el plano de París. El A1 y el A2 recorren las 16 líneas del metro (de la 1 a la
-14, más la 3bis y la 7bis). El B1 pasa al RER (A–E) y lo que queda del B1 y el B2 va en tranvía
-(T1, T2…): cada línea lleva su nombre en `line` (ver `src/types.ts`). Cada tema es una línea con 4
-estaciones de frases, 2 de vocabulario y una conversación.
-
-**B1**
-
-| Línea | Situación | Gramática prevista |
-|---|---|---|
-| *Chercher du travail* | Currículum, entrevista, tu experiencia | condicional de cortesía, *depuis / il y a / pendant* |
-| *Au bureau* | Correos, reuniones, pedir algo a un compañero | relativos *qui, que, dont, où*, registro formal |
-| *À mon avis* | Dar tu opinión, estar de acuerdo o no | subjuntivo tras *il faut que* y *je ne pense pas que* |
-| *Ça ne va pas !* | Reclamaciones en tiendas, bancos y compañías | *plus-que-parfait*, estilo indirecto en presente |
-| *Les infos* | Contar una noticia y lo que dijo alguien | estilo indirecto en pasado, conectores |
-| *Et si… ?* | Hipótesis y deseos | *si* + *imparfait* → condicional, *j’aimerais que* + subjuntivo |
-| *La planète* | Ecología y costumbres | causa y consecuencia (*grâce à, à cause de, si bien que*) |
-| *Ciné et lecture* | Recomendar una película o un libro | *lequel / auquel*, *ce qui / ce que* |
+14, más la 3bis y la 7bis). El B1 sigue por el RER (A–E) y el tranvía (T1, T2, T3a); lo que queda
+del B1 y el B2 irá en tranvía (T3b, T4…): cada línea lleva su nombre en `line` (ver `src/types.ts`).
+Cada tema es una línea con 4 estaciones de frases, 2 de vocabulario y una conversación.
 
 **B2**
 

@@ -357,9 +357,11 @@ console.log('• Conjugación');
     check(v.es.length > 0 && v.inf.length > 0, `${v.id}: falta el infinitivo o su significado`);
     check(v.note.length >= 40 && v.note.length <= 200, `${v.id}: la nota debería tener entre 40 y 200 caracteres (${v.note.length})`);
     check(![v.inf, v.rest, v.lead ?? '', v.pp ?? '', ...v.forms].some((t) => t.includes("'")), `${v.id}: apóstrofo recto`);
-    check(v.tense === 'pc' ? !!(v.aux && v.pp) : !v.aux && !v.pp, `${v.id}: el passé composé (y solo él) lleva auxiliar y participio`);
+    check(v.tense === 'pc' || v.tense === 'pqp' ? !!(v.aux && v.pp) : !v.aux && !v.pp, `${v.id}: los tiempos compuestos (y solo ellos) llevan auxiliar y participio`);
     check(/[.?!]$/.test(v.rest), `${v.id}: la frase debe terminar con su signo`);
-    check(!v.lead || /,$/.test(v.lead), `${v.id}: lo que va delante del sujeto termina en coma`);
+    // El subjuntivo va siempre tras lo que lo pide («Il faut»), sin el que y sin coma; lo demás, tras un marcador con coma.
+    if (v.tense === 'subjonctif') check(!!v.lead && !/[,.]$|\bque?$/.test(v.lead), `${v.id}: el subjuntivo necesita lo que lo pide («Il faut»), sin que ni coma`);
+    else check(!v.lead || /,$/.test(v.lead), `${v.id}: lo que va delante del sujeto termina en coma`);
     check(tableRows(v).length === 6, `${v.id}: la tabla debe tener seis filas`);
     // Cada persona y cada sujeto forman una frase, y cada ejercicio tiene una sola respuesta.
     for (let slot = 0; slot < 6; slot++) {
@@ -367,7 +369,8 @@ console.log('• Conjugación');
         const s = conjSentence(v, slot, subject);
         const text = normalizeFr(frText(s.line));
         check(text === normalizeFr(`${s.before}${s.elided ? '' : ' '}${s.answer} ${s.after}`), `${v.id}: la frase no cuadra con el hueco (${text})`);
-        check(!/\bje [aeiouhéèêâîôû]/i.test(text), `${v.id}: falta la elisión en «${text}»`);
+        check(!/\b(je|que) [aeiouhéèêâîôû]/i.test(text), `${v.id}: falta la elisión en «${text}»`);
+        check(v.tense !== 'subjonctif' || /\bqu(e |’)/.test(s.before), `${v.id}: el subjuntivo va con que («${s.before}»)`);
       }
     }
     check(subjectsOf(v, 2).length >= 2, `${v.id}: faltan sujetos para il`);

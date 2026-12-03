@@ -143,8 +143,11 @@ export interface Unit {
 
 // ---------- Conjugación ----------
 
-/** Tiempos que se conjugan en la ruta. pc = passé composé. */
-export type Tense = 'present' | 'pc' | 'imparfait' | 'futur';
+/**
+ * Tiempos que se conjugan en la ruta. pc = passé composé y pqp = plus-que-parfait (los dos
+ * compuestos: auxiliar + participio). El subjuntivo se practica con que delante: «Il faut que je parte».
+ */
+export type Tense = 'present' | 'pc' | 'imparfait' | 'futur' | 'conditionnel' | 'subjonctif' | 'pqp';
 
 /** Un verbo en un tiempo, con su tabla y la frase en la que se practica (data/verbs.ts). */
 export interface Verb {
@@ -155,12 +158,15 @@ export interface Verb {
   /** Significado del infinitivo. */
   es: string;
   tense: Tense;
-  /** Las seis formas sin sujeto (je, tu, il, nous, vous, ils). En passé composé, las del auxiliar. */
+  /** Las seis formas sin sujeto (je, tu, il, nous, vous, ils). En los tiempos compuestos, las del auxiliar. */
   forms: string[];
-  /** Passé composé: auxiliar y participio (en masculino singular). */
+  /** Tiempos compuestos (passé composé, plus-que-parfait): auxiliar y participio (en masculino singular). */
   aux?: 'avoir' | 'être';
   pp?: string;
-  /** Lo que va delante del sujeto («Avant ,»), en la notación de las frases. */
+  /**
+   * Lo que va delante del sujeto («Avant ,»), en la notación de las frases. En subjuntivo, lo que
+   * lo pide, sin el que («Il faut»).
+   */
   lead?: string;
   /** Lo que sigue al verbo, en la notación de las frases. Vale para las seis personas. */
   rest: string;
