@@ -18,6 +18,10 @@ const text: LineText = {
     P('u16-incroyable', 'C’est incroyable !', '¡Es increíble!'),
     P('u16-pauvre', 'Oh là là , mon pauvre !', '¡Ay, pobrecito!', 'Oh là là expresa sorpresa o pena. Mon pauvre, ma pauvre: «pobrecito», «pobrecita», a la persona con la que hablas.', ['Oh là là , ma pauvre !']),
     P('u16-etalors', 'Et alors , qu’est-ce qui s’est passé ?', '¿Y entonces qué pasó?', 'Qu’est-ce qui s’est passé ?: «¿qué pasó?». Se passer (pasar, ocurrir) va con être.'),
+    P('u16-viensdarriver', 'Je viens {d’arriver|de_arriver|d’arrivé} .', 'Acabo de llegar', 'Venir de + infinitivo es «acabar de»: lo que ha pasado hace un momento. Venir va en presente y lo que sigue, en infinitivo.'),
+    P('u16-vientdepartir', 'Le train vient de partir .', 'El tren acaba de salir', 'Con il y elle, vient de. Es el pasado más cercano: hace un minuto.'),
+    P('u16-entrain', 'Je suis en train de travailler .', 'Estoy trabajando (ahora mismo)', 'Être en train de + infinitivo insiste en que algo está pasando justo ahora. Muchas veces basta el presente: je travaille.'),
+    P('u16-jetaisentrain', 'J’étais en train de dormir quand tu {as_appelé|appelais|appelles} .', 'Estaba durmiendo cuando llamaste', 'En una historia, être en imparfait (j’étais en train de…) es el decorado; quand + passé composé, lo que lo interrumpe.'),
     // Vocabulario: palabras sueltas, con su artículo.
     W('u16-w-voleur', 'le voleur', 'el ladrón', '«Au voleur !»: ¡al ladrón!'),
     W('u16-w-voler', 'voler', 'robar', 'También volar: «l’avion vole».'),
@@ -57,6 +61,14 @@ const text: LineText = {
       { context: 'A tu amigo le han robado la cartera en el metro.', npc: L('On m’a volé mon portefeuille !', '¡Me han robado la cartera!'), answer: 'u16-pauvre', wrong: ['u3-delicieux', 'u14-desserts'] },
       { context: 'Tu amiga empieza a contarte algo y se calla en lo mejor.', npc: L('Et là , tu ne vas pas me croire …', 'Y entonces, no te lo vas a creer…'), answer: 'u16-etalors', wrong: ['u16-pauvre', 'u15-verra'] },
     ],
+    'u16-l5': [
+      { context: 'Llegas a la cena de unos amigos.', npc: L('Tu es là depuis longtemps ?', '¿Llevas mucho rato aquí?'), answer: 'u16-viensdarriver', wrong: ['u16-entrain', 'u16-jysuis'] },
+      { context: 'Un amigo te llama, pero estás en una reunión.', npc: L('Allô ? Tu peux parler ?', '¿Diga? ¿Puedes hablar?'), answer: 'u16-entrain', wrong: ['u16-monde', 'u16-tuyes'] },
+      { npc: L('Pourquoi tu n’as pas répondu au téléphone ?', '¿Por qué no contestaste al teléfono?'), answer: 'u16-jetaisentrain', wrong: ['u16-vrai', 'u16-onyva'] },
+    ],
+  },
+  oral: {
+    'u16-jamais': { fr: 'Non , j’y suis jamais allé .', note: 'Sin ne, como casi siempre al hablar: j’y suis jamais allé, j’ai rien vu.' },
   },
   turns: {
     'u16-c': [

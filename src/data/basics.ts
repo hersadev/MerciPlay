@@ -91,4 +91,29 @@ export const SOUNDS: SoundSection[] = [
       { fr: 'restaurant', es: 'res-tau-RANT: nunca RES-tau-rant' },
     ],
   },
+  {
+    id: 'alfabeto',
+    emoji: '🔠',
+    title: 'El alfabeto, para deletrear',
+    body: 'Te pedirán que deletrees tu nombre o tu calle muchas veces. Las letras son masculinas (un a, un z) y casi todas se parecen a las nuestras, salvo unas pocas que despistan: la e suena casi como «eu», la g y la j se parecen mucho entre sí, y la i y la u también.',
+    examples: [
+      { fr: 'e · i · u', es: '[ə] · [i] · [y]: la e suena como «eu» y la u, con los labios de u y la lengua de i' },
+      { fr: 'g · j', es: '[ʒe] · [ʒi]: las dos con el sonido de jour, como la y de «yo» en Argentina' },
+      { fr: 'w · y · z', es: '«double vé» · «i grec» · «zède»' },
+      { fr: 'deux l · e accent aigu', es: 'dos eles · e con tilde (é)' },
+    ],
+  },
+  {
+    id: 'calle',
+    emoji: '💬',
+    title: 'El francés de la calle',
+    body: 'Al hablar, los franceses se comen sílabas y casi nunca dicen el ne de la negación. Las lecciones te enseñan la forma escrita, que es la que se pide en los exámenes; en algunas frases verás además «Así se dice de verdad», para que el primer audio auténtico no te pille por sorpresa.',
+    examples: [
+      { fr: 'Y a un problème.', es: 'Il y a un problème: il y a se queda en «y a»' },
+      { fr: 'Chais pas.', es: 'Je ne sais pas: sin ne, y je sais se funde en «ché»' },
+      { fr: 'T’as faim ?', es: 'Tu as faim ?: tu pierde la u delante de vocal (t’as, t’es)' },
+      { fr: 'C’est pas grave.', es: 'Ce n’est pas grave: el ne desaparece' },
+      { fr: 'Ouais !', es: 'Oui, entre amigos' },
+    ],
+  },
 ];

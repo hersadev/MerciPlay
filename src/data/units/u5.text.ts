@@ -17,6 +17,10 @@ const text: LineText = {
     P('u5-mecouche', 'Je me {couche|couches|coucher} vers minuit .', 'Me acuesto sobre las doce de la noche', 'Se coucher es acostarse. Vers + hora significa «hacia, sobre», cuando la hora no es exacta.'),
     P('u5-tutecouches', 'Tu te couches à quelle heure ?', '¿A qué hora te acuestas?', 'Quelle es el femenino de quel, porque heure es femenino.', ['À quelle heure tu te couches ?']),
     P('u5-fatigue', 'Le soir , je suis fatigué .', 'Por la noche estoy cansado', 'Le soir es la tarde-noche, de las seis más o menos en adelante. En femenino, fatiguée (suena igual).', ['Le soir , je suis fatiguée .']),
+    P('u5-combien', 'On est le combien aujourd’hui ?', '¿A qué día estamos hoy?', 'Literalmente «¿a cuántos estamos hoy?». Más formal: «Quelle est la date aujourd’hui ?».', ['Nous sommes le combien aujourd’hui ?', 'Quelle est la date aujourd’hui ?']),
+    P('u5-premier', 'On est le {premier|un|une} mars .', 'Estamos a uno de marzo', 'El día 1 es le premier; los demás, el número sin más: le deux mars. Mars (marzo) se pronuncia con la s: [maʁs].', ['Nous sommes le premier mars .']),
+    P('u5-anniversaire', 'Mon anniversaire , c’est le quinze août .', 'Mi cumpleaños es el quince de agosto', 'Sin «de» entre el día y el mes: le quinze août. Août (agosto) se dice [ut], sin la a. Bon anniversaire ! es «¡feliz cumpleaños!».', ['Mon anniversaire , c’est le 15 août .']),
+    P('u5-numero', 'Mon numéro , c’est le zéro six , douze , trente-quatre , cinquante , vingt .', 'Mi número es el 06 12 34 50 20', 'Los teléfonos se dicen de dos en dos: zéro six, douze, trente-quatre… Los móviles empiezan por 06 o 07.', ['Mon numéro , c’est le 06 12 34 50 20 .']),
     // Vocabulario: palabras sueltas, con su artículo.
     W('u5-w-lundi', 'lundi', 'lunes', 'Los días van en minúscula y son masculinos. «Lundi», sin artículo: este lunes.'),
     W('u5-w-mardi', 'mardi', 'martes'),
@@ -38,6 +42,16 @@ const text: LineText = {
     W('u5-w-fairelemenage', 'faire le ménage', 'limpiar la casa', '«Une femme de ménage»: una asistenta.'),
     W('u5-w-rentrer', 'rentrer', 'volver a casa', 'Rentrer es volver a donde vives; retourner, volver a cualquier otro sitio.'),
     W('u5-w-sendormir', 's’endormir', 'dormirse', 'Je m’endors. Dormir es solo «dormir».'),
+    W('u5-w-janvier', 'janvier', 'enero', 'Los meses son masculinos, van en minúscula y sin artículo: en janvier, «en enero».'),
+    W('u5-w-fevrier', 'février', 'febrero'),
+    W('u5-w-avril', 'avril', 'abril'),
+    W('u5-w-mai', 'mai', 'mayo', 'Suena como «me», con la e abierta.'),
+    W('u5-w-juin', 'juin', 'junio', 'No lo confundas con juillet: juin es nasal, [ʒɥɛ̃].'),
+    W('u5-w-juillet', 'juillet', 'julio', 'El 14 de julio, le quatorze juillet, es la fiesta nacional.'),
+    W('u5-w-septembre', 'septembre', 'septiembre', 'La p sí suena. Es el mes de la rentrée, la vuelta al cole y al trabajo.'),
+    W('u5-w-octobre', 'octobre', 'octubre'),
+    W('u5-w-novembre', 'novembre', 'noviembre'),
+    W('u5-w-decembre', 'décembre', 'diciembre'),
   ],
   respond: {
     'u5-l1': [
@@ -67,6 +81,11 @@ const text: LineText = {
         wrong: ['u5-midi', 'u1-bonjour'],
         phrase: 'u5-fatigue',
       },
+    ],
+    'u5-l5': [
+      { npc: 'u5-combien', answer: 'u5-premier', wrong: ['u5-huitheures', 'u5-lundi'] },
+      { npc: L('C’est quand , ton anniversaire ?', '¿Cuándo es tu cumpleaños?'), answer: 'u5-anniversaire', wrong: ['u5-numero', 'u5-midi'] },
+      { context: 'Una compañera nueva quiere llamarte para quedar.', npc: L('Tu me donnes ton numéro ?', '¿Me das tu número?'), answer: 'u5-numero', wrong: ['u5-anniversaire', 'u5-quelleheure'] },
     ],
   },
   turns: {

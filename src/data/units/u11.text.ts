@@ -58,6 +58,9 @@ const text: LineText = {
       { context: 'La médica termina la consulta.', npc: 'u11-ordonnance', answer: 'u1-merci', wrong: ['u1-derien', 'u11-rhume'] },
     ],
   },
+  oral: {
+    'u11-ilfaut': { fr: 'Faut boire beaucoup d’eau .', note: 'El il de il faut se cae casi siempre: faut y aller, faut voir.' },
+  },
   turns: {
     'u11-c': [
       { npc: L('Bonjour . Alors , qu’est-ce qui ne va pas ?', 'Buenos días. A ver, ¿qué le pasa?') },

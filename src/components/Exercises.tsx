@@ -11,6 +11,7 @@ import type { Exercise, Line, Token, Voice } from '../types';
 import { TENSE_LABEL } from '../data/verbs';
 import { ConjTable } from './ConjTable';
 import { FrLine, SpeakButton, SpeakerIcon } from './ui';
+import { SpokenNote } from './SpokenNote';
 
 type Of<T extends Exercise['type']> = Extract<Exercise, { type: T }>;
 
@@ -62,6 +63,7 @@ export function IntroEx({ ex }: ExerciseProps<'intro'>) {
         <FrLine line={ex.phrase} size="xl" />
         <div className="intro-es">{ex.phrase.es}</div>
         {ex.phrase.note && <p className="intro-note">💡 {ex.phrase.note}</p>}
+        <SpokenNote phrase={ex.phrase} />
       </div>
     </div>
   );

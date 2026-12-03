@@ -17,6 +17,10 @@ const text: LineText = {
     P('u4-sympa', 'Ma sœur est très {sympa|sympas|sympathie} .', 'Mi hermana es muy maja', 'Sympa (de sympathique) es igual en masculino y en femenino; en plural, sympas.'),
     P('u4-retraite', 'Mes parents {sont|est|ont} à la retraite .', 'Mis padres están jubilados', 'Être à la retraite, «estar jubilado». Parents son los padres; los parientes, la famille.'),
     P('u4-yeux', 'Elle a les yeux bleus .', 'Tiene los ojos azules', 'Un œil, des yeux: el plural de «ojo» es irregular. Los ojos se «tienen», con avoir.'),
+    P('u4-cestmoi', 'Sur la photo , c’est {moi|je|me} .', 'El de la foto soy yo', 'Detrás de c’est va la forma tónica: c’est moi, c’est toi, c’est lui, c’est elle. Nunca «c’est je».'),
+    P('u4-moije', 'Moi , je suis fils unique .', 'Yo soy hijo único', 'Moi delante de je sirve para resaltar, como el «yo» del español: je no puede ir solo, moi sí. Hija única: fille unique.', ['Moi , je suis fille unique .']),
+    P('u4-lui', 'Lui , c’est mon cousin Paul .', 'Él es mi primo Paul', 'Lui es «él» cuando va solo o para señalar a alguien. Ella es elle, igual que el pronombre sujeto.'),
+    P('u4-cheze', 'Le dimanche , je mange chez {eux|ils|leur} .', 'Los domingos como en su casa (de ellos)', 'Detrás de chez, avec o pour va la forma tónica: chez moi, avec toi, pour eux. Ellos es eux; ellas, elles.'),
     // Vocabulario: palabras sueltas, con su artículo.
     W('u4-w-grandpere', 'le grand-père', 'el abuelo', 'Con los nietos, papi o pépé.'),
     W('u4-w-grandmere', 'la grand-mère', 'la abuela', 'Con los nietos, mamie o mémé.'),
@@ -56,6 +60,15 @@ const text: LineText = {
       { npc: L('Il est comment , ton copain ?', '¿Cómo es tu novio?'), answer: 'u4-grand', wrong: ['u4-retraite', 'u4-enfants'] },
       { context: 'Hablas de tu familia con un amigo.', npc: L('Et ta sœur , elle est comment ?', '¿Y tu hermana, cómo es?'), answer: 'u4-sympa', wrong: ['u4-grand', 'u4-retraite'] },
     ],
+    'u4-l5': [
+      { context: 'Le enseñas a una amiga una foto de cuando eras pequeño.', npc: L('C’est qui , le petit garçon ?', '¿Quién es el niño?'), answer: 'u4-cestmoi', wrong: ['u4-cheze', 'u4-quelage'] },
+      { npc: L('J’ai deux frères . Et toi ?', 'Yo tengo dos hermanos. ¿Y tú?'), answer: 'u4-moije', wrong: ['u4-cheze', 'u4-enfants'] },
+      { context: 'Te preguntan dónde comes los domingos. Tus padres viven cerca.', npc: L('Et le dimanche , tu manges où ?', '¿Y los domingos dónde comes?'), answer: 'u4-cheze', wrong: ['u4-lui', 'u4-moije'] },
+    ],
+  },
+  oral: {
+    'u4-quelage': { fr: 'T’as quel âge ?', note: 'Al hablar, tu pierde la u delante de vocal: t’as, t’es, t’habites. Por escrito, siempre tu as.' },
+    'u4-pasdenfants': { fr: 'J’ai pas d’enfants .', note: 'En la conversación el ne casi siempre desaparece: la negación la lleva pas.' },
   },
   turns: {
     'u4-c': [

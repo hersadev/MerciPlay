@@ -64,6 +64,10 @@ const text: LineText = {
       },
     ],
   },
+  oral: {
+    'u13-maison': { fr: 'On avait une grande maison .', note: 'Al hablar, nous casi no se usa: se dice on, con el verbo como para il.' },
+    'u13-avant': { fr: 'Avant , y avait pas de portables .', note: 'Il y avait se queda en «y avait», y el ne desaparece.' },
+  },
   turns: {
     'u13-c': [
       { npc: L('Regarde , c’est Léo à six ans ! Et toi , tu habitais où quand tu étais petit ?', 'Mira, ¡es Léo con seis años! Y tú, ¿dónde vivías de pequeño?') },

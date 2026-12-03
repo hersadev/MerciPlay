@@ -25,6 +25,19 @@ export interface Phrase extends Line {
   note?: string;
   /** Otras formas que también valen al escribirla o decirla («Tu t'appelles comment ?»). */
   accept?: string[];
+  /** Cómo se dice de verdad al hablar, si cambia mucho de la forma escrita (ver LineText.oral). */
+  oral?: Spoken;
+}
+
+/**
+ * El francés que se oye en la calle: «Y a un balcon ?» por «Il y a un balcon ?». No se pide
+ * al escribir ni al hablar; se enseña para entenderlo cuando se oiga.
+ */
+export interface Spoken {
+  /** La frase como se dice, en la notación de las frases (signos separados por espacios). */
+  fr: string;
+  /** Qué cambia y por qué. */
+  note: string;
 }
 
 /** Referencia a una frase aprendida (por id) o una línea suelta. */
@@ -78,6 +91,11 @@ export interface Lesson {
   phrases?: string[];
   respond?: Respond[];
   conversation?: Conversation;
+  /**
+   * Verbos ya vistos (ids de data/verbs.ts) que se conjugan en esta lección cuando no presenta
+   * ninguno: «Tu veux venir ?» repasa vouloir, pouvoir y devoir.
+   */
+  drill?: string[];
 }
 
 /**
@@ -88,6 +106,8 @@ export interface LineText {
   phrases: Phrase[];
   respond: Record<string, Respond[]>;
   turns: Record<string, Turn[]>;
+  /** «Así se dice de verdad»: la forma hablada de algunas frases de la línea, por id. */
+  oral?: Record<string, Spoken>;
 }
 
 export interface GuideSection {

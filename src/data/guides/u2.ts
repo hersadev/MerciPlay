@@ -37,6 +37,15 @@ const guide: GuideSection[] = [
     title: 'Preguntar sin complicarse',
     body: 'En la conversación, para preguntar basta con subir la entonación: «Tu parles anglais ?». Las palabras interrogativas pueden ir al final: «Tu viens d’où ?». La inversión («Parlez-vous anglais ?») es más formal y escrita.',
   },
+  {
+    title: 'Deletrear',
+    body: 'En Francia te pedirán a menudo que deletrees tu nombre: «Ça s’écrit comment ?» o «Vous pouvez épeler ?». Las letras son masculinas (un z, deux l) y unas pocas suenan muy distinto: la e es [ə], la g [ʒe] y la j [ʒi] se parecen mucho, la w es «double vé», la y, «i grec», y la z, «zède». Para las tildes: e accent aigu (é), e accent grave (è), c cédille (ç).',
+    examples: [
+      { fr: 'P, É accent aigu, R, E, Z', es: 'Pérez, letra a letra' },
+      { fr: 'Ça s’écrit avec deux l.', es: 'Se escribe con dos eles.' },
+      { fr: 'Je ne sais pas comment ça s’écrit.', es: 'No sé cómo se escribe.' },
+    ],
+  },
 ];
 
 export default guide;

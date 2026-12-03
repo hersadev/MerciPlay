@@ -81,6 +81,7 @@ export function loadLines(): Promise<void> {
           PHRASES[p.id] = p;
           PHRASE_UNIT[p.id] = unit.id;
         }
+        for (const [id, spoken] of Object.entries(text.oral ?? {})) if (PHRASES[id]) PHRASES[id].oral = spoken;
         for (const l of unit.lessons) {
           if (text.respond[l.id]) l.respond = text.respond[l.id];
           if (l.conversation) l.conversation.turns = text.turns[l.id] ?? [];

@@ -18,6 +18,10 @@ const text: LineText = {
     P('u15-espere', 'J’espère que tout ira bien .', 'Espero que todo vaya bien', 'Detrás de espérer que va el indicativo (aquí, el futuro), no el subjuntivo como en español.'),
     P('u15-reve', 'Mon rêve , c’est d’ouvrir un restaurant .', 'Mi sueño es abrir un restaurante', 'Para presentar un plan o un deseo: «mon rêve, c’est de + infinitivo».'),
     P('u15-chance', 'Bonne chance !', '¡Buena suerte!', 'Chance es «suerte», no «oportunidad». En el teatro, en vez de bonne chance se dice «merde !».'),
+    P('u15-libre', 'Tu es libre samedi soir ?', '¿Estás libre el sábado por la noche?', 'Antes de invitar se pregunta esto. Libre es «libre, sin planes»; con vous: vous êtes libre ?'),
+    P('u15-tuveuxvenir', 'Tu {veux|veut|voulez} venir dîner à la maison ?', '¿Quieres venir a cenar a casa?', 'Para invitar, vouloir + infinitivo: tu veux venir ? Con alguien de usted: vous voulez venir ?'),
+    P('u15-volontiers', 'Oui , volontiers ! C’est gentil .', '¡Sí, con mucho gusto! Qué amable', 'Volontiers es «con mucho gusto»: la forma de aceptar. Avec plaisir significa lo mismo.', ['Oui , avec plaisir ! C’est gentil .']),
+    P('u15-desole', 'Désolé , je ne peux pas , je {dois|doit|devez} travailler .', 'Lo siento, no puedo, tengo que trabajar', 'Para decir que no: désolé (désolée si lo dice una mujer), je ne peux pas y una razón con devoir. Se suele añadir: une autre fois ?', ['Désolée , je ne peux pas , je dois travailler .']),
     // Vocabulario: palabras sueltas, con su artículo.
     W('u15-w-avenir', 'l’avenir', 'el futuro', 'Masculino: «à l’avenir», en el futuro.'),
     W('u15-w-permisdeconduire', 'le permis de conduire', 'el carné de conducir', 'En la calle, «le permis».'),
@@ -57,6 +61,16 @@ const text: LineText = {
       { context: 'Llevas seis meses con el francés y lo tienes claro.', npc: L('Et ton français ?', '¿Y tu francés?'), answer: 'u15-dans', wrong: ['u12-depuis', 'u13-avant'] },
       { context: 'Mañana tu amigo tiene un examen importante.', npc: L('Demain , j’ai mon examen …', 'Mañana tengo el examen…'), answer: 'u15-chance', wrong: ['u15-verra', 'u1-derien'] },
     ],
+    'u15-l5': [
+      { context: 'Una amiga francesa te invita. Te apetece mucho.', npc: 'u15-tuveuxvenir', answer: 'u15-volontiers', wrong: ['u15-libre', 'u15-reve'] },
+      { context: 'Te invitan, pero el sábado tienes turno en el trabajo.', npc: L('On va au cinéma samedi . Tu viens ?', 'El sábado vamos al cine. ¿Vienes?'), answer: 'u15-desole', wrong: ['u15-libre', 'u15-irai'] },
+      { context: 'Quieres invitar a cenar a un compañero, pero primero quieres saber si tiene planes.', npc: L('Salut ! Ça va ?', '¡Hola! ¿Qué tal?'), answer: L('Ça va ! Dis , tu es libre samedi soir ?', '¡Bien! Oye, ¿estás libre el sábado por la noche?'), wrong: ['u15-volontiers', 'u15-desole'], phrase: 'u15-libre' },
+    ],
+  },
+  oral: {
+    'u15-libre': { fr: 'T’es libre samedi soir ?', note: 'Tu es se queda en «t’es»: tu pierde la u delante de vocal.' },
+    'u15-volontiers': { fr: 'Ouais , volontiers ! C’est gentil .', note: 'Entre amigos, oui suena muchas veces «ouais» [wɛ]. No lo escribas en un examen.' },
+    'u15-desole': { fr: 'Désolé , je peux pas , je dois travailler .', note: 'Sin ne: je peux pas. Muchas veces incluso «j’peux pas».' },
   },
   turns: {
     'u15-c': [

@@ -58,6 +58,9 @@ const text: LineText = {
       { context: 'En la cuenta salen dos postres, pero no pediste ninguno.', npc: L('Tout va bien ?', '¿Todo bien?'), answer: 'u14-erreur', wrong: ['u14-desserts', 'u3-delicieux'] },
     ],
   },
+  oral: {
+    'u14-nyena': { fr: 'Y en a plus .', note: 'Sin il y sin ne: «y en a plus» [jɑ̃naply]. Es lo que dirá el camarero de verdad.' },
+  },
   turns: {
     'u14-c': [
       { npc: L('Bonsoir ! Vous avez réservé ?', '¡Buenas noches! ¿Tienen reserva?') },

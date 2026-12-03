@@ -8,12 +8,12 @@ La ruta es un plano de metro de París: cada nivel del MCER es una **zona** (A1,
 unidad una **línea** numerada con el color de una línea real (1, 2, 3…) y cada lección una
 **estación** (1·01, 1·02…). Al terminar, un billete *Validé* (o *Sans faute* si no hubo fallos).
 
-**Ahora mismo:** temario de A1 y A2 recorrido · 16 líneas · 112 estaciones · 235 frases ·
-320 palabras de vocabulario · 53 tablas de conjugación · 2 historias · 6 curiosidades · 31 fiestas y temas del calendario
+**Ahora mismo:** temario de A1 y A2 recorrido · 16 líneas · 119 estaciones · 259 frases ·
+330 palabras de vocabulario · 55 tablas de conjugación · 2 historias · 6 curiosidades · 31 fiestas y temas del calendario
 francés · 40 expresiones del día.
 
 Recorrer una zona es ver todo su temario, no tener ya ese nivel: un A2 de verdad pide entre 1.500 y
-2.000 palabras, y la ruta enseña unas 550 entre frases y palabras sueltas. El vocabulario de cada
+2.000 palabras, y la ruta enseña unas 590 entre frases y palabras sueltas. El vocabulario de cada
 línea irá creciendo.
 
 ```bash
@@ -38,24 +38,27 @@ Cada `push` a `main` comprueba tipos, ejecuta `verify`, compila y publica en Git
 | Línea | | Situación | Gramática de la guía | Vocabulario |
 |---|---|---|---|---|
 | 1 | *Bonjour !* | Saludar, preguntar qué tal, gracias y perdón, despedirse | tu / vous, *bonjour* / *bonsoir*, letras mudas, puntuación | personas y momentos del día · palabras de cortesía |
-| 2 | *Je m’appelle…* | Nombre, origen, idiomas, a qué te dedicas | *être*, verbos en -er, elisión, masculino y femenino, preguntas | países · profesiones |
+| 2 | *Je m’appelle…* | Nombre, origen, idiomas, a qué te dedicas, deletrear | *être*, verbos en -er, elisión, masculino y femenino, preguntas, el alfabeto | países · profesiones |
 | 3 | *Au café* | Pedir, preguntar el precio, pagar | artículos, partitivo, *ne… pas*, pedir con educación, *avoir faim* | bebidas y mesa · desayuno y merienda |
-| 4 | *Ma famille* | Familia, edades, descripciones | *avoir*, posesivos, números, concordancia del adjetivo | la familia · cómo es |
-| 5 | *Ma journée* | La hora, la rutina de la mañana a la noche | la hora con *il est*, verbos pronominales, *à* + hora, *le lundi*, *d’abord / ensuite* | los días de la semana · la rutina |
+| 4 | *Ma famille* | Familia, edades, descripciones | *avoir*, posesivos, números, concordancia del adjetivo, *moi / toi / lui / eux* | la familia · cómo es |
+| 5 | *Ma journée* | La hora, la rutina de la mañana a la noche, la fecha y el teléfono | la hora con *il est*, verbos pronominales, *à* + hora, *le lundi*, *d’abord / ensuite*, la fecha, el teléfono de dos en dos | los días de la semana · la rutina · los meses |
 | 6 | *En ville* | Preguntar dónde está algo, indicaciones, el metro | *aller*, *au / à la / aux*, *il y a*, imperativo, *il faut* | lugares de la ciudad · moverse por la ciudad |
 | 7 | *Faire les courses* | El mercado, ropa y colores, tallas y precios | *ce / cet / cette / ces*, cantidades con *de*, concordancia de los colores, *trop / très / assez* | la ropa · los colores |
 | 8 | *Le week-end* | Gustos, deportes y aficiones, el tiempo, planes | *aimer* + infinitivo, *jouer à / de*, *faire de*, *il fait*, futuro próximo | tiempo libre · el tiempo y las estaciones |
 | 9 | *En voyage* | Billetes de tren, el hotel, problemas en el viaje | *passé composé* con *avoir*, participios, negación en pasado | estación y aeropuerto · en el hotel |
-| 10 | *Le week-end dernier* | Contar adónde fuiste y qué hiciste | *passé composé* con *être*, concordancia, pronominales en pasado, *hier / dernier / il y a* | los verbos con être · salir y celebrar |
+| 10 | *Le week-end dernier* | Contar adónde fuiste y qué hiciste | *passé composé* con *être*, concordancia, pronominales en pasado, *hier / dernier / il y a*, *ne… rien / ne… personne* | los verbos con être · salir y celebrar |
 | 11 | *Chez le médecin* | Pedir cita, qué te duele, síntomas, consejos | *avoir mal à*, *depuis* + presente, *il faut*, imperativo de los pronominales | el cuerpo · la salud |
 | 12 | *Chercher un appart* | Describir un piso, el alquiler, comparar | *plus / moins / aussi… que*, *meilleur / mieux*, *depuis / il y a / pendant* | la casa · muebles y alquiler |
 | 13 | *Quand j’étais petit* | La infancia, costumbres, antes y ahora | *imparfait*, *il y avait*, *c’était*, *ne… plus* | el colegio · juegos y recuerdos |
 | 14 | *Au restaurant* | Reservar, pedir, un error en la cuenta | *le / la / les*, *lui / leur*, *en* | en la mesa · la comida |
-| 3bis | *Les projets* | Planes, condiciones, sueños | futuro simple y sus irregulares, *si* + presente, *dans* + tiempo | estudios y trabajo · viajes y sueños |
-| 7bis | *Raconter une histoire* | Contar una anécdota y reaccionar | *imparfait* frente a *passé composé*, *y*, *ne… jamais* | sucesos · palabras para contar |
+| 3bis | *Les projets* | Planes, condiciones, sueños, invitar | futuro simple y sus irregulares, *si* + presente, *dans* + tiempo, invitar, aceptar y rechazar con *vouloir / pouvoir / devoir* | estudios y trabajo · viajes y sueños |
+| 7bis | *Raconter une histoire* | Contar una anécdota y reaccionar | *imparfait* frente a *passé composé*, *y*, *ne… jamais*, *venir de*, *être en train de* | sucesos · palabras para contar |
 
 Cada línea tiene 7 estaciones: 4 lecciones de frases, 2 de **vocabulario** (10 palabras sueltas
-del tema cada una, con su artículo para fijar el género) y una **conversación** final. Tiene
+del tema cada una, con su artículo para fijar el género) y una **conversación** final. Algunas
+llevan una estación de frases más (y la 5, otra de vocabulario) con temas típicos del A1, el A2 y
+el DELF que no cabían: deletrear, la fecha y el teléfono, los pronombres tónicos, invitar,
+*ne… rien / personne*, *venir de* y *être en train de*. Tiene
 además una **guía** con lo que trabaja («Lo que trabaja esta línea») y la gramática con ejemplos
 que se pueden escuchar.
 
@@ -63,8 +66,15 @@ Las frases van casi siempre en *je*, así que la conjugación se practica aparte
 usa un verbo nuevo, presenta su **tabla** (presente, *passé composé*, *imparfait* o futuro), con una
 nota sobre lo que hay que fijarse. Después pide **conjugarlo** con otras personas:
 «*Nous ___ le petit-déjeuner.* (prendre)», una vez eligiendo la forma y otra escribiéndola. Las
-lecciones sin verbos nuevos repasan dos de los ya vistos. Los verbos también entran en el repaso
+lecciones sin verbos nuevos repasan dos de los ya vistos (los que pida la lección con `drill`, si
+los hay: la de invitar repasa *vouloir*, *pouvoir* y *devoir*). Los verbos también entran en el repaso
 espaciado, y la guía de cada línea muestra sus tablas.
+
+Las lecciones enseñan el francés escrito, que es el que se pide en los exámenes. Pero al hablar los
+franceses se comen sílabas y el *ne* de la negación, así que algunas frases traen además una nota
+**«Así se dice de verdad»** con la forma que se oye en la calle: *Y a une pharmacie près d’ici ?*,
+*Chais pas*, *T’as quel âge ?*, *J’aime pas le sport*, *Ouais*. Sale al presentar la frase, en la
+guía de su línea y en la guía de pronunciación; no se pide al escribir ni al hablar.
 
 Quien ya sabe algo puede **saltar una línea con un examen**: 12 preguntas, con 2 fallos como mucho.
 Sus frases y palabras entran en el repaso repartidas en los días siguientes.
@@ -114,6 +124,8 @@ P('u3-jevoudrais', 'Je {voudrais|voudrait|voudrons} un café , s’il_vous_plaî
   para que nunca haya dos respuestas válidas.
 - El último argumento (`accept`) son otras formas que valen al escribir.
 - En las historias, `palabra=significado` da el significado al tocar la palabra.
+- La forma hablada de una frase («Así se dice de verdad») va aparte, en `oral`, al final del texto
+  de la línea: `'u6-pharmacie': { fr: 'Y a une pharmacie près d’ici ?', note: 'Il y a se reduce a «y a».' }`.
 
 Las palabras de las estaciones de vocabulario van al final de `phrases`, cada una en una sola
 ficha y con su artículo; el esqueleto (`uN.ts`) las lista en una lección `kind: 'vocab'`:
@@ -159,7 +171,7 @@ las tildes.
 - Ids y traducciones únicas, huecos bien formados y frases que solo usan lo ya enseñado.
 - Genera cada lección, repaso, desafío y examen con 40 semillas y comprueba que cada ejercicio
   tiene una única solución (ningún hueco ni ficha forma otra frase del curso).
-- Cada línea tiene 4 lecciones de frases y 2 de vocabulario (de 8 a 10 palabras, una sola ficha
+- Cada línea tiene 4 o 5 lecciones de frases y 2 o 3 de vocabulario (de 8 a 10 palabras, una sola ficha
   cada una, con el género en la nota si el artículo no lo dice).
 - Cada tabla de conjugación forma una frase correcta con cada sujeto (con *j’* cuando toca) y
   cada ejercicio de conjugar tiene una sola respuesta. Las lecciones presentan la tabla antes de

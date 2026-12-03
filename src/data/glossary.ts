@@ -47,6 +47,14 @@ export const GLOSSARY: Record<string, string> = {
   hôtel: 'hotel',
   toi: 'tú (tras preposición o solo: «et toi ?»)',
 
+  "s'écrit": 'se escribe (de s’écrire)',
+  pouvez: 'puede usted, podéis (de pouvoir)',
+  épeler: 'deletrear',
+  pérez: 'Pérez (apellido)',
+  z: 'zeta (la letra, «zède»)',
+  fin: 'final, fin',
+  sais: 'sé, sabes (de savoir)',
+
   // Línea 3 · En el café
   voudrais: 'querría, quisiera (de vouloir)',
   café: 'café',
@@ -103,6 +111,14 @@ export const GLOSSARY: Record<string, string> = {
   retraite: 'jubilación',
   yeux: 'ojos',
   bleus: 'azules',
+  sur: 'sobre, en',
+  photo: 'foto',
+  unique: 'único; en «fils unique», hijo único',
+  cousin: 'primo',
+  paul: 'Paul (nombre)',
+  mange: 'como, come (de manger)',
+  eux: 'ellos (tras preposición: chez eux, avec eux)',
+
   // Línea 5 · Mi día
   quelle: 'qué, cuál (femenino)',
   heure: 'hora',
@@ -136,6 +152,15 @@ export const GLOSSARY: Record<string, string> = {
   minuit: 'medianoche',
   soir: 'tarde-noche',
   fatigué: 'cansado',
+
+  mars: 'marzo',
+  anniversaire: 'cumpleaños',
+  quinze: 'quince',
+  numéro: 'número',
+  zéro: 'cero',
+  'trente-quatre': 'treinta y cuatro',
+  cinquante: 'cincuenta',
+  vingt: 'veinte',
 
   // Línea 6 · La ciudad
   où: 'dónde, adónde',
@@ -262,6 +287,10 @@ export const GLOSSARY: Record<string, string> = {
   sorti: 'salido (de sortir)',
   allés: 'idos (de aller, en plural)',
   danser: 'bailar',
+
+  personne: 'nadie (con ne); persona',
+  "n'est": 'no es, no ha (ne + est)',
+  fête: 'fiesta',
 
   // Línea 11 · En el médico
   prendre: 'tomar; prendre rendez-vous: pedir cita',
@@ -400,6 +429,14 @@ export const GLOSSARY: Record<string, string> = {
   "d'ouvrir": 'de abrir (de ouvrir)',
   chance: 'suerte',
 
+  libre: 'libre',
+  venir: 'venir',
+  dîner: 'cenar',
+  volontiers: 'con mucho gusto',
+  gentil: 'amable',
+  dois: 'debo, tengo que (de devoir)',
+  travailler: 'trabajar',
+
   // Línea 7bis · Contar una historia
   pleuvait: 'llovía (de pleuvoir)',
   nuit: 'noche',
@@ -424,6 +461,10 @@ export const GLOSSARY: Record<string, string> = {
   oh: '¡oh!',
   pauvre: 'pobre',
   "s'est": 'se ha (se + est)',
+  "d'arriver": 'de llegar (en «venir de», acabar de llegar)',
+  vient: 'viene (de venir); en «vient de», acaba de',
+  dormir: 'dormir',
+  'as appelé': 'has llamado, llamaste (de appeler)',
 };
 
 /**

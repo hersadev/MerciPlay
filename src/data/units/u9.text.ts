@@ -58,6 +58,9 @@ const text: LineText = {
       { context: 'En el aeropuerto, la cinta se ha parado y tu maleta no ha salido.', npc: L('Je peux vous aider ?', '¿Le puedo ayudar?'), answer: 'u9-valise', wrong: ['u9-billet', 'u9-rate'] },
     ],
   },
+  oral: {
+    'u9-tuasfait': { fr: 'T’as fait quoi hier ?', note: 'Tu as se queda en «t’as», y la pregunta va con quoi al final en vez de qu’est-ce que.' },
+  },
   turns: {
     'u9-c': [
       { npc: L('Bonsoir et bienvenue !', '¡Buenas noches y bienvenido!') },

@@ -17,6 +17,10 @@ const text: LineText = {
     P('u2-jesuisetudiant', 'Je {suis|es|est} étudiant .', 'Soy estudiante', 'Sin artículo: «Je suis étudiant», no «un étudiant». En femenino, étudiante.', ['Je suis étudiante .']),
     P('u2-jetravaille', 'Je travaille {dans|à|en} un hôtel .', 'Trabajo en un hotel', 'Con un lugar cerrado (un hotel, una tienda), dans: «dentro de».'),
     P('u2-ettoi', 'Et toi ?', '¿Y tú?', 'Toi es la forma de tú que va sola, después de y o en respuestas cortas: «Moi aussi», «Et toi ?».'),
+    P('u2-secrit', 'Ça s’écrit comment ?', '¿Cómo se escribe?', 'S’écrire es «escribirse». Te lo preguntarán cada vez que des tu nombre o tu calle.', ['Comment ça s’écrit ?']),
+    P('u2-epeler', 'Vous pouvez épeler , s’il_vous_plaît ?', '¿Puede deletrearlo, por favor?', 'Épeler es «deletrear». En la recepción de un hotel o al teléfono lo oirás mucho.', ['Tu peux épeler , s’il te plaît ?']),
+    P('u2-avecunz', 'Pérez , avec un {z|s|c} à la fin .', 'Pérez, con zeta al final', 'Las letras son masculinas: un z, un a. La z se dice «zède», y la g [ʒe] y la j [ʒi] se parecen mucho: escúchalas bien.'),
+    P('u2-saispas', 'Je ne sais pas comment ça s’écrit .', 'No sé cómo se escribe', 'Je ne sais pas: «no sé», de savoir. Detrás, comment ça s’écrit va en el orden de siempre, sin inversión.'),
     // Vocabulario: palabras sueltas, con su artículo.
     W('u2-w-france', 'la France', 'Francia', 'Femenino: «en France». Los países en -e suelen ser femeninos.'),
     W('u2-w-espagne', 'l’Espagne', 'España', 'Femenino: «en Espagne», «je viens d’Espagne».'),
@@ -52,10 +56,19 @@ const text: LineText = {
       { npc: 'u2-tuparles', answer: 'u2-jeparle', wrong: ['u2-jhabite', 'u2-enchante'] },
       { context: 'En la cola de la prefectura, alguien te oye hablar con acento.', npc: L('Pourquoi tu es en France ?', '¿Por qué estás en Francia?'), answer: 'u2-japprends', wrong: ['u2-tuparles', 'u2-commenttutappelles'] },
     ],
+    'u2-l5': [
+      { context: 'Un compañero te da la dirección de su casa.', npc: L('J’habite rue Oberkampf .', 'Vivo en la calle Oberkampf.'), answer: 'u2-secrit', wrong: ['u2-jhabite', 'u2-tuviensdou'] },
+      { context: 'En la recepción de un hotel, con tu reserva.', npc: L('Votre nom , s’il_vous_plaît ?', 'Su nombre, por favor.'), answer: 'u2-avecunz', wrong: ['u2-jesuisespagnol', 'u2-jeparle'] },
+      { context: 'Al teléfono, no entiendes el apellido de la persona que llama.', npc: L('C’est Madame Vauquelin .', 'Soy la señora Vauquelin.'), answer: 'u2-epeler', wrong: ['u2-enchante', 'u2-jemappelle'] },
+    ],
     'u2-l4': [
       { npc: 'u2-tufaisquoi', answer: 'u2-jesuisetudiant', wrong: ['u2-ettoi', 'u2-tuviensdou'] },
       { context: 'Una amiga te acaba de contar a qué se dedica.', npc: L('Je suis infirmière .', 'Soy enfermera.'), answer: 'u2-ettoi', wrong: ['u1-derien', 'u2-enchante'] },
     ],
+  },
+  oral: {
+    'u2-tufaisquoi': { fr: 'Tu fais quoi dans la vie ?', note: 'Al hablar casi nadie dice qu’est-ce que: la pregunta va con quoi al final.' },
+    'u2-saispas': { fr: 'Chais pas comment ça s’écrit .', note: 'Je ne sais pas se queda en «chais pas» [ʃɛpa]: el ne desaparece y je sais se funde en «ché».' },
   },
   turns: {
     'u2-c': [

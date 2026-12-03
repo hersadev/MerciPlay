@@ -34,6 +34,16 @@ const guide: GuideSection[] = [
       { fr: 'J’espère que tu viendras.', es: 'Espero que vengas.' },
     ],
   },
+  {
+    title: 'Invitar, aceptar y rechazar',
+    body: 'Para invitar, primero se pregunta si la persona está libre y luego se propone con vouloir: «Tu veux venir ?». Para aceptar: volontiers, avec plaisir, d’accord. Para rechazar, se pide perdón y se da una razón con devoir: «Désolé, je ne peux pas, je dois travailler». Vouloir, pouvoir y devoir van seguidos de infinitivo, y los tres son irregulares.',
+    examples: [
+      { fr: 'Tu es libre samedi ? Tu veux venir dîner ?', es: '¿Estás libre el sábado? ¿Quieres venir a cenar?' },
+      { fr: 'Oui, volontiers ! · Avec plaisir !', es: '¡Sí, con mucho gusto! · ¡Con mucho gusto!' },
+      { fr: 'Désolé, je ne peux pas. Une autre fois ?', es: 'Lo siento, no puedo. ¿Otro día?' },
+      { fr: 'je veux · je peux · je dois', es: 'quiero · puedo · tengo que' },
+    ],
+  },
 ];
 
 export default guide;

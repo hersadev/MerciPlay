@@ -34,6 +34,16 @@ const guide: GuideSection[] = [
       { fr: 'Oh là là, ma pauvre !', es: '¡Ay, pobrecita!' },
     ],
   },
+  {
+    title: 'Venir de y être en train de',
+    body: 'Dos construcciones con infinitivo para situar una acción. Venir de es el pasado más reciente, «acabar de»: je viens d’arriver. Être en train de insiste en que algo está pasando ahora: je suis en train de travailler. En una historia, être va en imparfait: j’étais en train de dormir quand le téléphone a sonné. Con aller + infinitivo (línea 8) tienes las tres: lo que acaba de pasar, lo que está pasando y lo que va a pasar.',
+    examples: [
+      { fr: 'Je viens de manger.', es: 'Acabo de comer.' },
+      { fr: 'Je suis en train de manger.', es: 'Estoy comiendo.' },
+      { fr: 'Je vais manger.', es: 'Voy a comer.' },
+      { fr: 'J’étais en train de manger quand il est arrivé.', es: 'Estaba comiendo cuando llegó.' },
+    ],
+  },
 ];
 
 export default guide;

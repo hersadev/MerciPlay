@@ -35,6 +35,16 @@ const guide: GuideSection[] = [
       { fr: 'Je suis arrivé il y a deux heures.', es: 'Llegué hace dos horas.' },
     ],
   },
+  {
+    title: 'Ne… rien, ne… personne',
+    body: 'Funcionan como ne… pas, pero significan «nada» y «nadie», y no llevan pas. En passé composé, rien va delante del participio (je n’ai rien vu) y personne, detrás (je n’ai vu personne). También pueden ser el sujeto: van al principio, con ne: personne n’est venu, rien n’a changé.',
+    examples: [
+      { fr: 'Je ne mange rien. · Je ne connais personne.', es: 'No como nada. · No conozco a nadie.' },
+      { fr: 'Je n’ai rien fait. · Je n’ai vu personne.', es: 'No hice nada. · No vi a nadie.' },
+      { fr: 'Il n’y a personne.', es: 'No hay nadie.' },
+      { fr: 'Personne n’est venu.', es: 'No vino nadie.' },
+    ],
+  },
 ];
 
 export default guide;

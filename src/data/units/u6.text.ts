@@ -57,6 +57,9 @@ const text: LineText = {
       { context: 'Un turista quiere ir a Montmartre. Tú sabes que tiene que hacer transbordo.', npc: 'u6-ligne', answer: 'u6-changer', wrong: ['u6-ticket', 'u6-loin'] },
     ],
   },
+  oral: {
+    'u6-pharmacie': { fr: 'Y a une pharmacie près d’ici ?', note: 'Il y a se reduce casi siempre a «y a» [ja]. Es de lo primero que cuesta reconocer.' },
+  },
   turns: {
     'u6-c': [
       { npc: L('Oui ? Je peux vous aider ?', '¿Sí? ¿Le puedo ayudar?') },

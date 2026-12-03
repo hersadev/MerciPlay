@@ -34,6 +34,16 @@ const guide: GuideSection[] = [
       { fr: 'Elle a les yeux bleus.', es: 'Tiene los ojos azules.' },
     ],
   },
+  {
+    title: 'Moi, toi, lui: los pronombres tónicos',
+    body: 'Je, tu, il… solo van pegados a un verbo. Cuando el pronombre va solo, detrás de c’est o de una preposición (chez, avec, pour), o cuando se quiere resaltar, se usa la forma tónica: moi, toi, lui, elle, nous, vous, eux, elles. Es el «yo» de «¿quién? — yo» y el «mí» de «para mí».',
+    examples: [
+      { fr: 'moi · toi · lui · elle', es: 'yo, mí · tú, ti · él · ella' },
+      { fr: 'nous · vous · eux · elles', es: 'nosotros · vosotros, usted · ellos · ellas' },
+      { fr: 'C’est moi. · Et toi ? · Moi aussi.', es: 'Soy yo. · ¿Y tú? · Yo también.' },
+      { fr: 'chez eux · avec elle · pour lui', es: 'en su casa (de ellos) · con ella · para él' },
+    ],
+  },
 ];
 
 export default guide;

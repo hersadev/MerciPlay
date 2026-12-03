@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { FrLine, Loading, SpeakButton } from '../components/ui';
+import { frText } from '../data/line';
 import { loadGuide } from '../data/guides';
 import type { GuideSection } from '../types';
 import { LESSON_UNIT, UNITS } from '../data';
 import { TENSE_LABEL, VERBS } from '../data/verbs';
 import { ConjTable } from '../components/ConjTable';
+import { SpokenNote } from '../components/SpokenNote';
 import { goBack, navigate } from '../state/router';
 import { unitVars } from '../engine/contrast';
 
@@ -25,6 +27,7 @@ export function Guide({ unitId }: { unitId: string }) {
   }, [unitId]);
   if (!unit) return null;
   const verbs = VERBS.filter((v) => LESSON_UNIT[v.lesson].id === unit.id);
+  const spoken = unit.phrases.filter((p) => p.oral);
   return (
     <div className="page guide" style={unitVars(unit.color)}>
       <header className="guide-top">
@@ -82,11 +85,24 @@ export function Guide({ unitId }: { unitId: string }) {
         </div>
       )}
 
+      {spoken.length > 0 && (
+        <div className="card">
+          <h3>🗣️ Así se dice de verdad</h3>
+          <p>Lo que se oye en la calle no siempre es lo que se escribe. Para escribir, la forma de la lección; para entender a la gente, esta.</p>
+          {spoken.map((p) => (
+            <div key={p.id} className="example">
+              <div lang="fr" className="muted small">{frText(p)}</div>
+              <SpokenNote phrase={p} compact />
+            </div>
+          ))}
+        </div>
+      )}
+
       <button type="button" className="card basics-link" onClick={() => navigate('/basicos')}>
         <span aria-hidden="true">👄</span>
         <span className="grow">
           <strong>Pronunciación</strong>
-          <small className="muted">Letras que no suenan, vocales nasales, la liaison y la r francesa</small>
+          <small className="muted">Letras que no suenan, la liaison, el alfabeto y el francés de la calle</small>
         </span>
         <span aria-hidden="true">→</span>
       </button>

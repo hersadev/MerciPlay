@@ -37,6 +37,24 @@ const guide: GuideSection[] = [
       { fr: 'Le soir, je regarde la télé.', es: 'Por la noche veo la tele.' },
     ],
   },
+  {
+    title: 'La fecha',
+    body: 'Para preguntar: «On est le combien ?» (literalmente, «¿a cuántos estamos?»). La fecha va con le, el número y el mes, sin «de»: le quinze août. El día 1 es le premier; los demás, el número sin más. Los meses son masculinos, van en minúscula y sin artículo: en janvier, «en enero».',
+    examples: [
+      { fr: 'On est le premier mars.', es: 'Estamos a uno de marzo.' },
+      { fr: 'Mon anniversaire, c’est le douze mai.', es: 'Mi cumpleaños es el doce de mayo.' },
+      { fr: 'janvier, février, mars, avril, mai, juin', es: 'enero, febrero, marzo, abril, mayo, junio' },
+      { fr: 'juillet, août, septembre, octobre, novembre, décembre', es: 'julio, agosto, septiembre, octubre, noviembre, diciembre' },
+    ],
+  },
+  {
+    title: 'El teléfono, de dos en dos',
+    body: 'Los números de teléfono franceses tienen diez cifras y se dicen en cinco grupos de dos: 06 12 34 50 20 es «zéro six, douze, trente-quatre, cinquante, vingt». Los móviles empiezan por 06 o 07. Con los números de la línea 4 (vingt, trente… quatre-vingt-dix) ya puedes decir cualquiera.',
+    examples: [
+      { fr: 'zéro six, douze, trente-quatre, cinquante, vingt', es: '06 12 34 50 20' },
+      { fr: 'zéro sept, quatre-vingt-dix-neuf, soixante-dix, onze, deux', es: '07 99 70 11 02' },
+    ],
+  },
 ];
 
 export default guide;

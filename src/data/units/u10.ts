@@ -8,7 +8,7 @@ export const u10: Unit = {
   description: 'Cuenta adónde fuiste, qué hiciste y cuándo pasó.',
   color: '#c9910d',
   level: 'A2',
-  can: ['Contar lo que hice el fin de semana', 'Usar el passé composé con être (aller, partir, rester…)', 'Concordar el participio con être', 'Situar en el pasado: hier, dernier, il y a'],
+  can: ['Contar lo que hice el fin de semana', 'Usar el passé composé con être (aller, partir, rester…)', 'Concordar el participio con être', 'Situar en el pasado: hier, dernier, il y a', 'Decir que no hice nada o no vi a nadie (ne… rien, ne… personne)'],
   phrases: [],
   lessons: [
     { id: 'u10-l1', title: 'Ir y venir', kind: 'learn', phrases: ['u10-suisalle', 'u10-arrives', 'u10-partie', 'u10-rentre'] },
@@ -17,6 +17,7 @@ export const u10: Unit = {
     { id: 'u10-l3', title: 'Cuándo', kind: 'learn', phrases: ['u10-hier', 'u10-semaine', 'u10-ilya'] },
     { id: 'u10-l4', title: '¿Qué tal el fin de semana?', kind: 'learn', phrases: ['u10-weekend', 'u10-passorti', 'u10-avecqui', 'u10-danser'] },
     { id: 'u10-v2', title: 'Salir y celebrar', kind: 'vocab', phrases: ['u10-w-fete', 'u10-w-anniversaire', 'u10-w-concert', 'u10-w-mariage', 'u10-w-cadeau', 'u10-w-inviter', 'u10-w-boitedenuit', 'u10-w-exposition', 'u10-w-spectacle', 'u10-w-balade'] },
+    { id: 'u10-l5', title: 'Nada y nadie', kind: 'learn', phrases: ['u10-rien', 'u10-personne', 'u10-ilnyapersonne', 'u10-personnenest'] },
     {
       id: 'u10-c',
       title: 'El lunes en la oficina',

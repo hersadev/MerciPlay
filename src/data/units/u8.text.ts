@@ -64,6 +64,9 @@ const text: LineText = {
       { context: 'Llueve y no te apetece nada salir.', npc: L('On sort ce soir ?', '¿Salimos esta noche?'), answer: 'u8-reste', wrong: ['u7-cesttout', 'u6-jevais'] },
     ],
   },
+  oral: {
+    'u8-sport': { fr: 'J’aime pas le sport .', note: 'Sin ne. Ojo: j’aime y j’aime pas solo se distinguen por el pas, así que escúchalo bien.' },
+  },
   turns: {
     'u8-c': [
       { npc: L('Salut ! Qu’est-ce que tu vas faire samedi ?', '¡Hola! ¿Qué vas a hacer el sábado?') },

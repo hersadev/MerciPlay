@@ -17,6 +17,10 @@ const text: LineText = {
     P('u10-passorti', 'Je ne suis pas {sorti|sortir|sors} .', 'No salí', 'Con être, ne… pas rodea a être: je ne suis pas sorti. Sortir (salir) también va con être.', ['Je ne suis pas sortie .']),
     P('u10-avecqui', 'Tu es partie avec qui ?', '¿Con quién te fuiste?', 'Se lo preguntas a una chica, así que partie. Al hablar, la pregunta va al final: avec qui ?', ['Tu es parti avec qui ?', 'Avec qui tu es partie ?']),
     P('u10-danser', 'Et après , on est allés danser .', 'Y después fuimos a bailar', 'Con on, el participio suele concordar con quienes son de verdad: on est allés (nosotros), on est allées (nosotras).', ['Et après , on est allé danser .', 'Et après , on est allées danser .']),
+    P('u10-rien', 'Je n’ai {rien|personne|pas} fait ce week-end .', 'No hice nada este fin de semana', 'Ne… rien es «no… nada». Rodea al auxiliar, como ne… pas, y no lleva pas: rien ya es la negación.'),
+    P('u10-personne', 'Je n’ai vu {personne|rien|pas} .', 'No vi a nadie', 'Ne… personne es «no… nadie». Ojo con el orden: personne va detrás del participio (je n’ai vu personne) y rien, delante (je n’ai rien vu).'),
+    P('u10-ilnyapersonne', 'Il n’y a personne .', 'No hay nadie', 'Il y a en negativo: il n’y a personne, il n’y a rien, il n’y a pas de pain.'),
+    P('u10-personnenest', 'Personne n’est {venu|venir|viens} à la fête .', 'Nadie vino a la fiesta', 'Personne y rien también pueden ser el sujeto: van delante, con ne y sin pas. Rien n’a changé: «nada ha cambiado».'),
     // Vocabulario: palabras sueltas, con su artículo.
     W('u10-w-monter', 'monter', 'subir', 'Con être: «je suis monté(e)».'),
     W('u10-w-descendre', 'descendre', 'bajar', 'Con être: «je suis descendu(e)».'),
@@ -62,6 +66,15 @@ const text: LineText = {
       { context: 'Lunes en el trabajo. Tu fin de semana fue tranquilo: no pisaste la calle.', npc: 'u10-weekend', answer: 'u10-passorti', wrong: ['u10-avecqui', 'u8-tuvasfaire'] },
       { context: 'Tu amiga te cuenta que se ha ido de viaje.', npc: L('Je suis partie à Nice !', '¡Me fui a Niza!'), answer: 'u10-avecqui', wrong: ['u10-passorti', 'u6-tuvasou'] },
     ],
+    'u10-l5': [
+      { context: 'El lunes, un compañero te pregunta por tu fin de semana. Te quedaste en el sofá.', npc: L('Qu’est-ce que tu as fait ce week-end ?', '¿Qué hiciste este fin de semana?'), answer: 'u10-rien', wrong: ['u10-ilnyapersonne', 'u10-rentre'] },
+      { context: 'Has llamado al timbre de un amigo y nadie abre.', npc: L('Alors , il est là ?', 'Entonces, ¿está?'), answer: 'u10-ilnyapersonne', wrong: ['u10-rien', 'u10-arrives'] },
+      { context: 'Organizaste una fiesta y fue un desastre.', npc: L('Alors , cette fête ?', '¿Y qué tal la fiesta?'), answer: 'u10-personnenest', wrong: ['u10-semaine', 'u10-ilya'] },
+    ],
+  },
+  oral: {
+    'u10-passorti': { fr: 'Chuis pas sorti .', note: 'Je suis se queda en «chuis» [ʃɥi] y el ne desaparece. Lo oirás a todas horas: chuis fatigué, chuis là.' },
+    'u10-ilnyapersonne': { fr: 'Y a personne .', note: 'Il y a se reduce a «y a» [ja], y sin ne: y a personne, y a rien.' },
   },
   turns: {
     'u10-c': [

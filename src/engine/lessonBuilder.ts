@@ -316,17 +316,18 @@ export const CONJ_PER_LESSON = 2;
  * Conjugación de una lección de frases: dos ejercicios, uno de elegir la forma y otro de
  * escribirla (si el teclado está activado). Si la lección presenta verbos, antes va la tabla de
  * cada uno y los ejercicios son de ellos, con personas distintas; si no, repasan verbos ya
- * vistos, de esta línea si los hay.
+ * vistos: los que pida la lección (drill) y, si no, los de esta línea.
  */
 function conjugationFor(lesson: Lesson, opts: BuildOptions, rng: Rng): { tables: Exercise[]; drills: Exercise[] } {
   const fresh = VERBS.filter((v) => v.lesson === lesson.id);
   const idx = lessonIndex(lesson.id);
   const known = VERBS.filter((v) => lessonIndex(v.lesson) < idx);
   const unit = LESSON_UNIT[lesson.id].id;
-  const own = known.filter((v) => LESSON_UNIT[v.lesson].id === unit);
+  const drill = known.filter((v) => lesson.drill?.includes(v.id));
+  const own = known.filter((v) => LESSON_UNIT[v.lesson].id === unit && !drill.includes(v));
   const verbs = fresh.length
     ? [...shuffle(fresh, rng), ...sample(fresh, CONJ_PER_LESSON, rng)].slice(0, CONJ_PER_LESSON)
-    : [...shuffle(own, rng), ...shuffle(known.filter((v) => !own.includes(v)), rng)].slice(0, CONJ_PER_LESSON);
+    : [...shuffle(drill, rng), ...shuffle(own, rng), ...shuffle(known.filter((v) => !own.includes(v) && !drill.includes(v)), rng)].slice(0, CONJ_PER_LESSON);
   const persons = slots(CONJ_PER_LESSON, rng);
   return {
     tables: fresh.map((verb) => ({ type: 'conjTable', verb })),

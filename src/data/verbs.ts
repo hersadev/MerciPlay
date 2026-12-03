@@ -44,7 +44,8 @@ function verbId(inf: string, tense: Tense) {
   const base = inf
     .replace(/^s’|^se /, 'se-')
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '');
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/ /g, '-');
   return tense === 'present' ? base : `${base}-${tense}`;
 }
 
@@ -100,6 +101,7 @@ export const VERBS: Verb[] = [
   PC('u10-l3', 'rester', 'quedarse', 'être', 'resté', 'à la maison .', 'Rester va con être aunque no sea un movimiento: je suis resté, elle est restée.', 'Hier ,'),
   PC('u10-l3', 'venir', 'venir', 'être', 'venu', 'en France .', 'Venir y sus compuestos (revenir, devenir) van con être: elle est venue.', 'En 2020 ,'),
   PC('u10-l4', 'sortir', 'salir', 'être', 'sorti', 'avec des amis .', 'Sortir va con être cuando significa salir: elle est sortie, ils sont sortis.', 'Samedi ,'),
+  PC('u10-l5', 'faire', 'hacer', 'avoir', 'fait', 'les courses .', 'Faire va con avoir y su participio es irregular: fait. En negativo, rien va delante del participio: je n’ai rien fait.', 'Samedi ,'),
   // Línea 11
   V('u11-l3', 'dormir', 'dormir', 'present', 'dors|dors|dort|dormons|dormez|dorment', 'mal .', 'Pierde la m en singular: je dors, il dort; vuelve en plural: nous dormons, ils dorment.'),
   V('u11-l4', 'devoir', 'deber, tener que', 'present', 'dois|dois|doit|devons|devez|doivent', 'boire beaucoup d’eau .', 'Devoir + infinitivo = tener que. Es personal; il faut, en cambio, no cambia de persona.'),
@@ -124,6 +126,7 @@ export const VERBS: Verb[] = [
   // Línea 7bis
   PC('u16-l2', 'tomber', 'caerse', 'être', 'tombé', 'dans la rue .', 'Tomber va con être: elle est tombée. Se usa sin se: je suis tombé = me he caído.'),
   PC('u16-l2', 'oublier', 'olvidar', 'avoir', 'oublié', 'le parapluie .', 'Oublier va con avoir y sin se: j’ai oublié = se me ha olvidado, he olvidado.'),
+  V('u16-l5', 'venir de', 'acabar de', 'present', 'viens de|viens de|vient de|venons de|venez de|viennent de', 'manger .', 'Venir de + infinitivo es el pasado reciente, «acabar de». Se conjuga venir en presente y el infinitivo no cambia.'),
 ];
 
 /** Verbos por id. */

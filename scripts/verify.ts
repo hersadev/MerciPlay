@@ -6,7 +6,7 @@
  *   - simula un recorrido completo, día a día, comprobando puntos, hitos y logros
  * Uso: npm run verify
  */
-import { isWord, WORD_IDS, LESSON_UNIT, LESSONS, LEVELS, lineNumber, linesReady, loadContent, loadLines, PHRASES, UNITS, phrasesBefore, resolve, sessionKind } from '../src/data';
+import { isWord, WORD_IDS, LESSON_UNIT, LESSONS, lessonIndex, LEVELS, lineNumber, linesReady, loadContent, loadLines, PHRASES, UNITS, phrasesBefore, resolve, sessionKind } from '../src/data';
 import { ACHIEVEMENTS } from '../src/data/achievements';
 import { frText, L, wordTokens } from '../src/data/line';
 import { addDays, dayKey, diffDays } from '../src/engine/dates';
@@ -65,6 +65,15 @@ for (const u of UNITS) {
   check(Object.keys(text.respond).every((id) => learn.has(id)), `${u.id}.text: respuestas para una lección que no existe o no es de aprender`);
   check([...convs].every((id) => text.turns[id]?.length) && Object.keys(text.turns).every((id) => convs.has(id)), `${u.id}.text: diálogos que no encajan con las conversaciones de la línea`);
   const own = new Set(text.phrases.map((p) => p.id));
+  // «Así se dice de verdad»: de frases de la línea, distinta de la escrita y con su explicación.
+  for (const [id, o] of Object.entries(text.oral ?? {})) {
+    const p = text.phrases.find((x) => x.id === id);
+    check(p && !isWord(id), `${u.id}.text: nota oral de una frase que no es de la línea (${id})`);
+    check(p && normalizeFr(frText(L(o.fr, ''))) !== normalizeFr(frText(p)), `${id}: la forma hablada es igual que la escrita`);
+    check(/[.?!]$/.test(o.fr), `${id}: la forma hablada termina con su signo`);
+    check(o.note.length >= 20 && o.note.length <= 200, `${id}: la nota oral debería tener entre 20 y 200 caracteres`);
+    check(!/'/.test(o.fr + o.note), `${id}: apóstrofo recto en la nota oral`);
+  }
   check(u.lessons.flatMap((l) => l.phrases ?? []).every((id) => own.has(id)), `${u.id}: una lección presenta frases que no están en ${u.id}.text`);
 }
 await loadContent();
@@ -181,7 +190,10 @@ for (const l of LESSONS) {
 }
 for (const u of UNITS) {
   check(u.lessons.at(-1)?.kind === 'conversation', `${u.id}: debería terminar con una conversación`);
-  check(u.lessons.filter((l) => l.kind === 'learn').length === 4 && u.lessons.filter((l) => l.kind === 'vocab').length === 2, `${u.id}: cada línea lleva 4 lecciones de frases y 2 de vocabulario`);
+  // 4 de frases y 2 de vocabulario; algunas líneas llevan una más de cada para temas que faltaban.
+  const nLearn = u.lessons.filter((l) => l.kind === 'learn').length;
+  const nVocab = u.lessons.filter((l) => l.kind === 'vocab').length;
+  check(nLearn >= 4 && nLearn <= 5 && nVocab >= 2 && nVocab <= 3, `${u.id}: cada línea lleva 4 o 5 lecciones de frases y 2 o 3 de vocabulario`);
   check((await loadGuide(u.id)).length >= 2, `${u.id}: la guía está vacía`);
   check(u.can.length >= 2 && new Set(u.can).size === u.can.length, `${u.id}: faltan puntos de «lo que trabaja» o están repetidos`);
 }
@@ -363,6 +375,12 @@ console.log('• Conjugación');
     for (let slot = 0; slot < 6; slot++)
       for (const write of [false, true]) for (let seed = 1; seed <= 4; seed++) checkExercise(conjugate(v, write, seeded(seed * 7 + slot), slot), `${v.id}/${slot}`);
   }
+  // Lo que repasa una lección sin tablas propias: verbos que existen y ya se han visto.
+  for (const l of LESSONS) for (const id of l.drill ?? []) {
+    const v = VERBS.find((x) => x.id === id);
+    check(l.kind === 'learn' && !VERBS.some((x) => x.lesson === l.id), `${l.id}: drill solo en lecciones de frases sin tablas propias`);
+    check(v && lessonIndex(v.lesson) < lessonIndex(l.id), `${l.id}: drill con un verbo que no existe o aún no se ha visto (${id})`);
+  }
   // Las tablas que se presentan en una lección se aprenden en orden: ninguna antes de la línea 2.
   check(VERBS.every((v) => LESSON_UNIT[v.lesson].id !== 'u1'), 'verbos: la línea 1 no conjuga');
   check(SUBJECTS.flat().length === 9, 'conjugación: faltan sujetos');
@@ -489,6 +507,7 @@ for (const l of LESSONS) {
       // La tabla va antes que cualquier ejercicio de su verbo.
       for (const e of conj) if (e.type === 'conjugate' && fresh.includes(e.verb)) check(exs.indexOf(e) > exs.findIndex((t) => t.type === 'conjTable' && t.verb === e.verb), `${l.id}: se conjuga ${e.verb.id} antes de ver su tabla`);
       if (seed % 4 === 1) check(conj.every((e) => e.type === 'conjugate' && e.options), `${l.id}: sin teclado no se escribe`);
+      if (l.drill) check(conj.every((e) => e.type === 'conjugate' && l.drill!.includes(e.verb.id)), `${l.id}: no repasa los verbos que pide (drill)`);
     }
     if (l.kind !== 'conversation' && all) check(exs.some((e) => e.type === 'speak'), `${l.id}: falta el ejercicio de hablar`);
     if (l.kind === 'vocab') {
