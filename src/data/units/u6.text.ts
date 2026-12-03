@@ -14,7 +14,7 @@ const text: LineText = {
     P('u6-banque', 'C’est à côté {de_la|du|des} banque .', 'Está al lado del banco', 'À côté de, «al lado de»; en face de, «enfrente de». Banque es femenino en francés: de la banque.'),
     P('u6-loin', 'C’est loin d’ici ?', '¿Está lejos de aquí?', 'Loin, lejos; près, cerca.'),
     P('u6-metro', 'Je prends le métro .', 'Cojo el metro', 'Con los transportes, prendre: prendre le métro, le bus, le train. Si vas andando: «je vais à pied».'),
-    P('u6-ticket', 'Un ticket , s’il_vous_plaît .', 'Un billete de metro, por favor', 'El billete de metro y de autobús es un ticket; el de tren o de avión, un billet.'),
+    P('u6-ticket', 'Un ticket , s’il_vous_plaît .', 'Un billete de metro, por favor', 'El billete de metro y de autobús es un ticket; el de tren o de avión, un billet. En París ya no se venden billetes de papel: se cargan en la tarjeta Navigo Easy o en el móvil, pero en la taquilla se sigue pidiendo así.'),
     P('u6-ligne', 'C’est quelle ligne pour aller à Montmartre ?', '¿Qué línea va a Montmartre?', 'Las líneas del metro de París tienen número y color, y su dirección es la última estación.'),
     P('u6-changer', 'Il faut changer {à|dans|sur} Châtelet .', 'Hay que hacer transbordo en Châtelet', 'Il faut + infinitivo significa «hay que». Changer es «cambiar»; en el metro, hacer transbordo.'),
     // Vocabulario: palabras sueltas, con su artículo.
