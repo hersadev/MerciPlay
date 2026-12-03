@@ -9,7 +9,7 @@ unidad una **línea** numerada con el color de una línea real (1, 2, 3…) y ca
 **estación** (1·01, 1·02…). Al terminar, un billete *Validé* (o *Sans faute* si no hubo fallos).
 
 **Ahora mismo:** temario de A1 y A2 recorrido y el del B1 empezado · 24 líneas · 175 estaciones ·
-386 frases · 490 palabras de vocabulario · 83 tablas de conjugación · 2 historias · 6 curiosidades · 31 fiestas y temas del calendario
+386 frases · 490 palabras de vocabulario · 83 tablas de conjugación · 8 historias · 15 curiosidades · 31 fiestas y temas del calendario
 francés · 40 expresiones del día.
 
 Recorrer una zona es ver todo su temario, no tener ya ese nivel: un A2 de verdad pide entre 1.500 y

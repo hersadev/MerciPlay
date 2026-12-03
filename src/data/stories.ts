@@ -23,6 +23,54 @@ export const STORIES: StoryMeta[] = [
     summary: 'Sophie te invita a comer con su familia. Su abuela tiene muchas preguntas.',
     unlockAfter: 'u4-c',
   },
+  {
+    id: 's3',
+    title: 'Primer día en París',
+    titleFr: 'Premier jour à Paris',
+    emoji: '🚇',
+    summary: 'Has quedado en Montmartre a las diez. Entre el metro y las escaleras, no va a ser fácil llegar.',
+    unlockAfter: 'u6-c',
+  },
+  {
+    id: 's4',
+    title: 'El mercado del domingo',
+    titleFr: 'Le marché du dimanche',
+    emoji: '🧺',
+    summary: 'Sophie te lleva al mercado: fruta, queso, un jersey… y algo que se queda por el camino.',
+    unlockAfter: 'u7-c',
+  },
+  {
+    id: 's5',
+    title: 'Las llaves olvidadas',
+    titleFr: 'Les clés oubliées',
+    emoji: '🔑',
+    summary: 'Las once de la noche, las llaves dentro del piso y el vecino en pijama.',
+    unlockAfter: 'u12-c',
+  },
+  {
+    id: 's6',
+    title: 'Una carta de la abuela',
+    titleFr: 'Une lettre de Mamie',
+    emoji: '✉️',
+    summary: 'La abuela de Sophie te escribe para contarte cómo era su infancia en Bretaña.',
+    unlockAfter: 'u13-c',
+  },
+  {
+    id: 's7',
+    title: 'Un currículum que sale mal',
+    titleFr: 'Un CV catastrophique',
+    emoji: '📄',
+    summary: 'Mandas tu candidatura a medianoche. A la mañana siguiente, Antoine la relee contigo.',
+    unlockAfter: 'u17-c',
+  },
+  {
+    id: 's8',
+    title: 'La reunión de vecinos',
+    titleFr: 'La réunion des voisins',
+    emoji: '🏢',
+    summary: '¿Aparcamiento o huerto? El patio del edificio se decide esta noche, y te piden tu opinión.',
+    unlockAfter: 'u23-c',
+  },
 ];
 
 export const storyById = (id: string) => STORIES.find((st) => st.id === id);
@@ -31,6 +79,12 @@ export const storyById = (id: string) => STORIES.find((st) => st.id === id);
 const CONTENT = {
   s1: () => import('./stories/s1'),
   s2: () => import('./stories/s2'),
+  s3: () => import('./stories/s3'),
+  s4: () => import('./stories/s4'),
+  s5: () => import('./stories/s5'),
+  s6: () => import('./stories/s6'),
+  s7: () => import('./stories/s7'),
+  s8: () => import('./stories/s8'),
 };
 
 /** Carga una historia entera (lista + texto). */
