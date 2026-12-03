@@ -68,6 +68,15 @@ export function Practice() {
             </button>
           </div>
 
+          <button type="button" className="card basics-link" onClick={() => navigate('/oido')}>
+            <span aria-hidden="true">👂</span>
+            <span className="grow">
+              <strong>¿Cuál has oído?</strong>
+              <small className="muted">Entrena el oído con pares casi iguales: tu o tout, le o les, j’ai parlé o je parlais</small>
+            </span>
+            <span aria-hidden="true">→</span>
+          </button>
+
           {hardest.length > 0 && (
             <Deferred loading={null} failed={null}>
               <NeedsContent>

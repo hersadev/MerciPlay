@@ -9,6 +9,8 @@ export interface SoundSection {
   title: string;
   body: string;
   examples: { fr: string; es: string }[];
+  /** Lleva al ejercicio «¿Cuál has oído?». */
+  drill?: boolean;
 }
 
 export const SOUNDS: SoundSection[] = [
@@ -34,6 +36,19 @@ export const SOUNDS: SoundSection[] = [
       { fr: 'deux', es: 'e con los labios redondeados' },
       { fr: 'vous', es: 'ou suena como la u española' },
       { fr: 'café, mère', es: 'é cerrada, è abierta' },
+    ],
+  },
+  {
+    id: 'e-muda',
+    emoji: '🫥',
+    title: 'La e muda: la que desaparece',
+    body: 'La e sin tilde de je, me, te, se, le, de, ne, que, y la de en medio de muchas palabras (petit, samedi, maintenant), es una vocal floja [ə], casi una «eu» sin fuerza. Al hablar deprisa desaparece: je sais suena «j’sais» y petit, «p’tit». Se mantiene cuando, sin ella, se juntarían demasiadas consonantes. En los exámenes se escribe entera; al oído, cuenta con que no esté.',
+    examples: [
+      { fr: 'Je sais.', es: '«j’sais», que acaba sonando casi «ché»' },
+      { fr: 'un petit café', es: '«un p’tit café»: petit se queda en una sílaba' },
+      { fr: 'samedi', es: '«sam’di»: dos sílabas, no tres' },
+      { fr: 'Je ne sais pas.', es: '«j’n’sais pas», y en la calle, «chais pas»' },
+      { fr: 'Qu’est-ce que tu veux ?', es: '«kes k’tu veux»: la e de que también se pierde' },
     ],
   },
   {
@@ -68,6 +83,33 @@ export const SOUNDS: SoundSection[] = [
       { fr: 'vous avez', es: '[vu-za-ve]' },
       { fr: 'un petit enfant', es: '[œ̃ pə-ti-tɑ̃fɑ̃]' },
     ],
+  },
+  {
+    id: 'enchainement',
+    emoji: '🪢',
+    title: 'El enchaînement: todo seguido',
+    body: 'Una consonante que ya suena al final de una palabra se pega a la vocal de la siguiente, y las dos se dicen como si fueran una sola. No es la liaison: esa consonante suena siempre, también con la palabra sola. Por eso el francés hablado parece una sola palabra larga, y por eso cuesta tanto separar las palabras de oído: lo que se oye son sílabas, no palabras.',
+    examples: [
+      { fr: 'Il arrive.', es: '[i-la-ʁiv]: la l de il se pega a arrive' },
+      { fr: 'avec elle', es: '[a-vɛ-kɛl]: suena como una sola palabra' },
+      { fr: 'une amie', es: '[y-na-mi]: la n pasa a la sílaba siguiente' },
+      { fr: 'Elle habite à Paris.', es: '[ɛ-la-bi-ta-pa-ʁi]: la h no corta nada' },
+      { fr: 'quatre enfants', es: '[ka-tʁɑ̃-fɑ̃]: la tr de quatre se va con enfants' },
+    ],
+  },
+  {
+    id: 'pares',
+    emoji: '👂',
+    title: 'Pares mínimos: lo que hay que aprender a oír',
+    body: 'Hay palabras que solo se distinguen por un sonido que el español no tiene, y muchas veces ese sonido es la gramática. Le livre y les livres solo se diferencian en la vocal. Y j’ai parlé (passé composé, con é cerrada) y je parlais (imparfait, con è abierta) se parecen tanto que, si no oyes la diferencia, no sabrás de oído si la acción terminó o duraba. No basta con leerlo: hay que entrenar el oído.',
+    examples: [
+      { fr: 'tu · tout', es: '[ty] · [tu]: «tú» · «todo»' },
+      { fr: 'le · les', es: '[lə] · [le]: singular · plural' },
+      { fr: 'je · j’ai', es: '[ʒə] · [ʒe]: je fais «hago» · j’ai fait «he hecho»' },
+      { fr: 'vin · vent · vont', es: '[vɛ̃] · [vɑ̃] · [vɔ̃]: «vino» · «viento» · «van»' },
+      { fr: 'j’ai parlé · je parlais', es: '[ʒe paʁle] · [ʒə paʁlɛ]: «he hablado» · «hablaba»' },
+    ],
+    drill: true,
   },
   {
     id: 'combinaciones',

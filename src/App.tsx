@@ -33,6 +33,8 @@ const Challenge = deferred(withContent(() => import('./screens/Challenge')), (m)
 const lessonRoutes = withContent(() => import('./screens/LessonRoutes'));
 const LessonRoute = deferred(lessonRoutes, (m) => m.LessonRoute);
 const PracticeRoute = deferred(lessonRoutes, (m) => m.PracticeRoute);
+const EarRoute = deferred(lessonRoutes, (m) => m.EarRoute);
+const Ear = deferred(() => import('./screens/Ear'), (m) => m.Ear);
 
 export function App() {
   return (
@@ -53,6 +55,7 @@ function Screen() {
   if (section === 'practica' && param === 'sesion') return <PracticeRoute />;
   if (section === 'guia' && param) return <Guide unitId={param} />;
   if (section === 'basicos') return <Basics />;
+  if (section === 'oido') return param ? <EarRoute key={param} group={param} /> : <Ear />;
   if (section === 'historia' && param) return <StoryRoute id={param} />;
   if (section === 'redaccion' && param) return <WritingRoute id={param} />;
   if (section === 'desafio') return <ChallengeRoute />;

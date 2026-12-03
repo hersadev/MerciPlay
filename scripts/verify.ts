@@ -40,6 +40,9 @@ import { backupDue, BACKUP_EVERY_DAYS, lastBackupLabel } from '../src/engine/bac
 import { buildCuriosityPractice } from '../src/engine/curiosityBuilder';
 import { accentSlip, matchesLine, normalizeFr, spokenMatches, stripAccents } from '../src/engine/answer';
 import { SOUNDS } from '../src/data/basics';
+import { PAIR_GROUPS } from '../src/data/pairs';
+import { buildPairs } from '../src/engine/pairs';
+import { PAIRS_LENGTH } from '../src/engine/sizes';
 import { BACKGROUNDS, contrastRatio, inkFor, MIN_CONTRAST, textOn } from '../src/engine/contrast';
 import { VERBS } from '../src/data/verbs';
 import { conjSentence, conjStatId, conjugate, subjectsOf, SUBJECTS, tableRows } from '../src/engine/conjugation';
@@ -356,6 +359,37 @@ console.log('• Pronunciación');
     sids.add(sec.id);
     check(sec.body.length > 40 && sec.examples.length >= 2, `pronunciación ${sec.id}: texto corto o pocos ejemplos`);
     check(sec.examples.every((e) => e.fr && e.es), `pronunciación ${sec.id}: ejemplo sin francés o sin traducción`);
+  }
+  check(SOUNDS.some((s) => s.drill), 'pronunciación: ninguna sección lleva a «¿Cuál has oído?»');
+
+  // Pares mínimos: opciones distintas al oído (transcripción) y al leer (francés y traducción).
+  const gids = new Set<string>();
+  for (const g of PAIR_GROUPS) {
+    check(!gids.has(g.id) && g.id !== 'todo', `pares: id repetido o reservado ${g.id}`);
+    gids.add(g.id);
+    check(g.tip.length > 60 && g.sets.length >= 4, `pares ${g.id}: consejo corto o pocos juegos`);
+    for (const set of g.sets) {
+      const tag = `pares ${g.id} (${set.map((o) => o.fr).join(' / ')})`;
+      check(set.length >= 2 && set.length <= 3, `${tag}: 2 o 3 opciones`);
+      for (const k of ['fr', 'es', 'ipa'] as const) check(new Set(set.map((o) => o[k])).size === set.length, `${tag}: ${k} repetido`);
+      check(set.every((o) => /^\[[^\]]+\]$/.test(o.ipa)), `${tag}: transcripción sin corchetes`);
+      check(set.every((o) => !/'/.test(o.fr) && !/[.?!]$/.test(o.es)), `${tag}: apóstrofo recto o punto final`);
+    }
+  }
+  for (const group of [null, ...PAIR_GROUPS.map((g) => g.id)]) {
+    for (let seed = 1; seed <= 20; seed++) {
+      const exs = buildPairs(group, seeded(seed));
+      check(exs.length === PAIRS_LENGTH, `pares ${group ?? 'todo'}: ${exs.length} rondas`);
+      let prev = '';
+      for (const ex of exs) {
+        if (ex.type !== 'pair') continue;
+        const key = ex.options.map((o) => frText(o.line)).sort().join('|');
+        check(key !== prev, `pares ${group ?? 'todo'}: el mismo juego dos veces seguidas (semilla ${seed})`);
+        prev = key;
+        check(ex.options[ex.answer].line === ex.line && isCorrect(ex, ex.answer) && !isCorrect(ex, (ex.answer + 1) % ex.options.length), `pares: respuesta mal corregida`);
+      }
+      if (!group) check(new Set(exs.map((e) => (e.type === 'pair' ? e.tip : ''))).size === Math.min(PAIRS_LENGTH, PAIR_GROUPS.length), 'pares todo: no salen todos los grupos');
+    }
   }
 }
 

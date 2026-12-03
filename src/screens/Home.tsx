@@ -156,7 +156,7 @@ export function Home() {
         <span aria-hidden="true">👄</span>
         <span className="grow">
           <strong>Pronunciación</strong>
-          <small className="muted">Letras mudas, vocales nasales, la liaison y la r. Con audio.</small>
+          <small className="muted">Letras mudas, la e que desaparece, las nasales y la liaison. Con audio y ejercicios de oído.</small>
         </span>
         <span aria-hidden="true">→</span>
       </button>

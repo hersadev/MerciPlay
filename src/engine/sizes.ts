@@ -9,3 +9,6 @@ export const PRACTICE_MAX = 10;
 
 /** Preguntas seguidas que hay que acertar para ganar un trébol. */
 export const CHALLENGE_LENGTH = 10;
+
+/** Rondas de «¿Cuál has oído?». */
+export const PAIRS_LENGTH = 10;

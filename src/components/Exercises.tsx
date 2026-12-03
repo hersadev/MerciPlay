@@ -147,6 +147,62 @@ export function ListenEx({ ex, locked, value, onChange, onSkipAudio }: ExerciseP
   );
 }
 
+/**
+ * «¿Cuál has oído?»: dos o tres opciones casi idénticas. Al corregir se ven su transcripción y
+ * su traducción, y cada opción se puede volver a oír para compararlas.
+ */
+export function PairEx({ ex, locked, value, onChange, onSkipAudio }: ExerciseProps<'pair'>) {
+  useAutoSpeak(ex.line);
+  return (
+    <div className="ex">
+      <h2 className="ex-title">¿Cuál has oído?</h2>
+      <div className="listen-buttons">
+        <button type="button" className="listen-btn" onClick={() => speakLine(ex.line)} aria-label="Escuchar">
+          <SpeakerIcon />
+        </button>
+        <button type="button" className="listen-btn listen-slow" onClick={() => speakLine(ex.line, { slow: true })} aria-label="Escuchar despacio">
+          🐢
+        </button>
+      </div>
+      <div className="opts">
+        {ex.options.map((o, i) => (
+          <button
+            key={o.line.tokens[0].fr}
+            type="button"
+            className={optionClass(i, value, ex.answer, locked).replace(' dim', '') + ' opt-fr'}
+            aria-pressed={isPicked(i, value)}
+            onClick={() => {
+              // Corregido, sirve para oír cada opción y compararlas.
+              if (locked) return void speakLine(o.line);
+              sfx.tap();
+              onChange(i);
+            }}
+          >
+            <span lang="fr" className="pair-fr">{o.line.tokens[0].fr}</span>
+            {locked && (
+              <span className="opt-es">
+                <span lang="fr" className="pair-ipa">{o.ipa}</span> · {o.line.es}
+              </span>
+            )}
+          </button>
+        ))}
+      </div>
+      {locked ? (
+        <>
+          <p className="tap-hint center">Toca cada opción para oírla otra vez.</p>
+          <p className="intro-note">💡 {ex.tip}</p>
+        </>
+      ) : (
+        onSkipAudio && (
+          <button type="button" className="skip-audio" onClick={onSkipAudio}>
+            <MutedIcon /> No puedo escuchar ahora
+          </button>
+        )
+      )}
+    </div>
+  );
+}
+
 export function BuildEx({ ex, locked, value, onChange, onSkipAudio }: ExerciseProps<'build' | 'dictation'>) {
   const dictation = ex.type === 'dictation';
   useAutoSpeak(dictation ? ex.line : null);
@@ -921,6 +977,7 @@ export function ExerciseView(props: ExerciseProps) {
     case 'pickMeaning': return <PickMeaningEx {...(props as ExerciseProps<'pickMeaning'>)} />;
     case 'pickFrench': return <PickFrenchEx {...(props as ExerciseProps<'pickFrench'>)} />;
     case 'listen': return <ListenEx {...(props as ExerciseProps<'listen'>)} />;
+    case 'pair': return <PairEx {...(props as ExerciseProps<'pair'>)} />;
     case 'build':
     case 'dictation': return <BuildEx {...(props as ExerciseProps<'build' | 'dictation'>)} />;
     case 'trueFalse': return <TrueFalseEx {...(props as ExerciseProps<'trueFalse'>)} />;

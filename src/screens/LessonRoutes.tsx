@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { LESSON_UNIT, lessonById, lessonIndex, LESSONS, sessionKind } from '../data';
 import { buildLesson, buildPractice } from '../engine/lessonBuilder';
+import { buildPairs } from '../engine/pairs';
 import { exerciseOptions } from '../services/exerciseOptions';
 import { goBack, Redirect } from '../state/router';
 import { useStore } from '../state/store';
@@ -37,6 +38,17 @@ export function LessonRoute({ id }: { id: string }) {
       onRestart={() => setAttempt((a) => a + 1)}
     />
   );
+}
+
+/** «¿Cuál has oído?» de un grupo de pares mínimos, o de todos («todo»). */
+export function EarRoute({ group }: { group: string }) {
+  const { audioOn } = useStore();
+  const exercises = useMemo(() => buildPairs(group === 'todo' ? null : group), [group]);
+  // Sin audio al entrar no hay nada que oír: de vuelta a la lista, que explica cómo activarlo.
+  // Si se pausa a mitad, la sesión sigue y cambia cada par por su traducción.
+  const [hadAudio] = useState(audioOn);
+  if (!exercises.length || !hadAudio) return <Redirect to="/oido" />;
+  return <Session key={group} exercises={exercises} kind="practice" color="var(--ai)" title="¿Cuál has oído?" onExit={() => goBack('/oido')} />;
 }
 
 export function PracticeRoute() {

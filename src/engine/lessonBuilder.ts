@@ -444,6 +444,8 @@ export const withoutMic = (ex: Exercise): Exercise => (ex.type === 'speak' ? ex.
 /** Convierte un ejercicio de escucha en uno de lectura con las mismas opciones. */
 export function withoutAudio(ex: Exercise): Exercise {
   if (ex.type === 'dictation') return { type: 'build', es: ex.line.es, line: ex.line, tiles: ex.tiles, phraseId: ex.phraseId };
+  // Sin audio, el par mínimo se elige por su traducción.
+  if (ex.type === 'pair') return { type: 'pickFrench', es: ex.line.es, options: ex.options.map((o) => o.line), answer: ex.answer };
   if (ex.type !== 'listen') return ex;
   return { type: 'pickFrench', es: ex.line.es, options: ex.options, answer: ex.answer, phraseId: ex.phraseId };
 }
@@ -454,6 +456,7 @@ export function isCorrect(ex: Exercise, value: unknown): boolean {
     case 'pickMeaning':
     case 'pickFrench':
     case 'listen':
+    case 'pair':
     case 'respond':
     case 'trueFalse':
       return value === ex.answer;
@@ -482,6 +485,8 @@ export function solutionOf(ex: Exercise): Line | string | null {
     case 'listen':
     case 'respond':
       return ex.options[ex.answer];
+    case 'pair':
+      return ex.line;
     case 'fill':
     case 'build':
     case 'dictation':

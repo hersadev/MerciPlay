@@ -195,6 +195,11 @@ export type Exercise =
   | { type: 'write'; line: Phrase; phraseId?: string }
   /** Decir la frase en voz alta. Si no se puede hablar ahora, se cambia por `fallback`. */
   | { type: 'speak'; line: Phrase; fallback: Exercise; phraseId?: string }
+  /**
+   * «¿Cuál has oído?»: suena `line`, una de las opciones de un par mínimo (tu / tout).
+   * `tip` dice qué hay que escuchar y se ve al corregir.
+   */
+  | { type: 'pair'; line: Line; options: { line: Line; ipa: string }[]; answer: number; tip: string }
   /** Presentación de la tabla de un verbo. */
   | { type: 'conjTable'; verb: Verb }
   /**

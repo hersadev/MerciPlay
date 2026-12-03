@@ -102,7 +102,7 @@ export function Guide({ unitId }: { unitId: string }) {
         <span aria-hidden="true">👄</span>
         <span className="grow">
           <strong>Pronunciación</strong>
-          <small className="muted">Letras que no suenan, la liaison, el alfabeto y el francés de la calle</small>
+          <small className="muted">Letras que no suenan, la liaison, los pares mínimos y el francés de la calle</small>
         </span>
         <span aria-hidden="true">→</span>
       </button>
